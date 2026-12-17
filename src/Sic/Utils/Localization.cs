@@ -1,30 +1,44 @@
 using System.Globalization;
+using WxKit;
 using App = Oire.Sic.Utils.Constants.App;
-using GetText;
 
 namespace Oire.Sic.Utils;
 
+/// <summary>
+/// The UI language, and gettext's shortcuts over WxKit's translations. The catalogs are the
+/// <c>locale/&lt;code&gt;/Sic.po</c> files, which the build compiles and embeds in the executable,
+/// with wxWidgets' own catalogs for the same languages, so its stock labels and dialogs follow the
+/// same setting.
+/// </summary>
 internal static class Localization {
-    public static ICatalog Catalog => StringsCatalog;
+    /// <summary>The catalogs' domain, the name of <c>Sic.po</c>, which the build embeds as <c>Sic.mo</c>.</summary>
+    public const string Domain = "Sic";
+
     private static string? _languageOverride;
 
+    // SIC!'s own assembly, which its catalogs are embedded in, whatever runs it, such as the tests' host.
+    private static readonly EmbeddedTranslationsLoader Catalogs = new(typeof(Localization).Assembly);
+
     /// <summary>
-    /// Sets the language override from command-line options.
-    /// Should be called before any localization functions are used.
+    /// Sets the UI language, from Settings or the command line, and translates into it from here
+    /// on. Windows made before keep the text they were made with. Call it before the GUI starts,
+    /// or on its thread.
     /// </summary>
-    /// <param name="language">Language code (e.g., "en-US", "pl-PL") or "System" for system default</param>
+    /// <param name="language">A culture name, such as "de" or "pt-BR", or <see cref="App.SystemLanguageName"/> for the system's.</param>
     public static void SetLanguage(string? language) {
         _languageOverride = language;
-        // Reset the catalog to force re-initialization with new language
-        lock (_lock) {
-            _stringsCatalog = null;
-        }
-
         var culture = GetCurrentCulture();
         Thread.CurrentThread.CurrentUICulture = culture;
         Thread.CurrentThread.CurrentCulture = culture;
         CultureInfo.DefaultThreadCurrentUICulture = culture;
         CultureInfo.DefaultThreadCurrentCulture = culture;
+        var translations = new Translations(Catalogs) { Language = culture.Name.Replace('-', '_') };
+        translations.AddStandardCatalog();
+        translations.AddCatalog(Domain);
+        Translations.Current = translations;
+        // A window with nothing to take its direction from, such as a message box with no window
+        // under it, takes the application's.
+        Application.LayoutDirection = culture.TextInfo.IsRightToLeft ? LayoutDirection.RightToLeft : LayoutDirection.LeftToRight;
     }
 
     /// <summary>
@@ -48,20 +62,26 @@ internal static class Localization {
         }
     }
 
-    public static CultureInfo GetCurrentCulture() {
-        CultureInfo culture;
+    /// <summary>
+    /// The languages SIC! is translated into, by their culture names, such as "de", from the
+    /// catalogs embedded in it. English, which the strings are written in, has none.
+    /// </summary>
+    public static IReadOnlyList<string> AvailableLanguages { get; } = [.. Catalogs
+        .GetAvailableTranslations(Domain)
+        .Select(code => code.Replace('_', '-'))
+        .Order(StringComparer.OrdinalIgnoreCase)];
 
-        // Use the language override if set, otherwise use system culture
-        culture = String.IsNullOrWhiteSpace(_languageOverride) || _languageOverride == App.SystemLanguageName
+    public static CultureInfo GetCurrentCulture() {
+        // The language override if set, otherwise the system's.
+        var culture = string.IsNullOrWhiteSpace(_languageOverride) || _languageOverride == App.SystemLanguageName
             ? CultureInfo.InstalledUICulture
             : new CultureInfo(_languageOverride);
 
-        // Check if locale files exist for this culture
-        if (!HasLocaleFolder(culture.Name)) {
-            culture = HasLocaleFolder(culture.Parent.Name)
-                // Use parent culture (e.g., "de" instead of "de-AT")
+        if (!IsTranslatedInto(culture.Name)) {
+            culture = IsTranslatedInto(culture.Parent.Name)
+                // The parent culture, such as "de" for "de-AT".
                 ? new CultureInfo(culture.Parent.Name)
-                // Fall back to English if no locale files found
+                // English, when SIC! isn't translated into either.
                 : new CultureInfo("en-US");
         }
 
@@ -69,53 +89,25 @@ internal static class Localization {
     }
 
     /// <summary>
-    /// Whether <c>locale/&lt;cultureName&gt;</c> exists. The invariant culture, which is the parent
-    /// of a neutral culture such as "pl", has an empty name, and an empty name would otherwise
-    /// point at the locale folder itself.
+    /// Whether SIC! is translated into <paramref name="cultureName"/>. The invariant culture, which
+    /// is the parent of a neutral culture such as "pl", has an empty name, which never is.
     /// </summary>
-    private static bool HasLocaleFolder(string cultureName) {
-        return !string.IsNullOrEmpty(cultureName) && Directory.Exists(Path.Combine(App.LocalesFolder, cultureName));
-    }
+    private static bool IsTranslatedInto(string cultureName) =>
+        !string.IsNullOrEmpty(cultureName) && AvailableLanguages.Contains(cultureName, StringComparer.OrdinalIgnoreCase);
 
-    private static Catalog? _stringsCatalog;
-    private static readonly object _lock = new();
+    public static string _(string text) => Gettext._(text);
 
-    private static Catalog StringsCatalog {
-        get {
-            if (_stringsCatalog == null) {
-                lock (_lock) {
-                    if (_stringsCatalog == null) {
-                        // Use executable name (without extension) as the catalog name
-                        // Use Environment.ProcessPath which works with single-file apps
-                        var exePath = Environment.ProcessPath;
-                        if (string.IsNullOrEmpty(exePath)) {
-                            throw new InvalidOperationException("Unable to determine executable path for localization catalog");
-                        }
-                        var exeName = Path.GetFileNameWithoutExtension(exePath);
-                        if (string.IsNullOrEmpty(exeName)) {
-                            throw new InvalidOperationException("Unable to determine executable name for localization catalog");
-                        }
-                        _stringsCatalog = new Catalog(exeName, App.LocalesFolder, GetCurrentCulture());
-                    }
-                }
-            }
-            return _stringsCatalog;
-        }
-    }
+    public static string _(string text, params object?[] args) => Gettext._(text, args);
 
-    public static string _(string text) => StringsCatalog.GetString(text);
+    public static string _n(string text, string pluralText, long n) => Gettext._n(text, pluralText, n);
 
-    public static string _(string text, params object[] args) => StringsCatalog.GetString(text, args);
+    public static string _n(string text, string pluralText, long n, params object?[] args) => Gettext._n(text, pluralText, n, args);
 
-    public static string _n(string text, string pluralText, long n) => StringsCatalog.GetPluralString(text, pluralText, n);
+    public static string _p(string context, string text) => Gettext._p(context, text);
 
-    public static string _n(string text, string pluralText, long n, params object[] args) => StringsCatalog.GetPluralString(text, pluralText, n, args);
+    public static string _p(string context, string text, params object?[] args) => Gettext._p(context, text, args);
 
-    public static string _p(string context, string text) => StringsCatalog.GetParticularString(context, text);
+    public static string _pn(string context, string text, string pluralText, long n) => Gettext._pn(context, text, pluralText, n);
 
-    public static string _p(string context, string text, params object[] args) => StringsCatalog.GetParticularString(context, text, args);
-
-    public static string _pn(string context, string text, string pluralText, long n) => StringsCatalog.GetParticularPluralString(context, text, pluralText, n);
-
-    public static string _pn(string context, string text, string pluralText, long n, params object[] args) => StringsCatalog.GetParticularPluralString(context, text, pluralText, n, args);
+    public static string _pn(string context, string text, string pluralText, long n, params object?[] args) => Gettext._pn(context, text, pluralText, n, args);
 }

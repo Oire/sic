@@ -5,8 +5,10 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using Oire.Sic.Models;
 using Oire.Sic.Services;
+using Oire.Sic.Utils.Enums;
 using Serilog;
 using static Oire.Sic.Utils.Localization;
 using App = Oire.Sic.Utils.Constants.App;
@@ -28,9 +30,12 @@ internal static class ConfigSerializer {
     /// The options for every value in <c>sic.json</c>. Integers are refused for enums, because the
     /// default converter would take <c>99</c> and silently turn off update checks. The converter
     /// still combines a list such as <c>"Weekly, Never"</c> into a value no member has, so
-    /// <see cref="ReadGeneral"/> checks every enum it reads as well.
+    /// <see cref="ReadGeneral"/> checks every enum it reads as well. The types are described by
+    /// <see cref="ConfigJsonContext"/>, made when SIC! is built, as Native AOT can't look at them
+    /// while it runs.
     /// </summary>
     internal static readonly JsonSerializerOptions Options = new() {
+        TypeInfoResolver = ConfigJsonContext.Default,
         WriteIndented = true,
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         PropertyNameCaseInsensitive = true,
@@ -38,7 +43,10 @@ internal static class ConfigSerializer {
         ReadCommentHandling = JsonCommentHandling.Skip,
         AllowTrailingCommas = true,
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-        Converters = { new JsonStringEnumConverter(allowIntegerValues: false) },
+        Converters = {
+            new JsonStringEnumConverter<UpdateCheckInterval>(allowIntegerValues: false),
+            new JsonStringEnumConverter<ResizeMode>(allowIntegerValues: false),
+        },
     };
 
     /// <summary><see cref="Options"/> doesn't reach <see cref="JsonDocument"/>, so it gets its own.</summary>
@@ -113,7 +121,7 @@ internal static class ConfigSerializer {
         ArgumentNullException.ThrowIfNull(path);
         ArgumentNullException.ThrowIfNull(config);
 
-        var node = JsonSerializer.SerializeToNode(config, Options)
+        var node = JsonSerializer.SerializeToNode(config, Options.GetTypeInfo(typeof(AppConfig)))
             ?? throw new InvalidOperationException("The configuration serialized to null.");
 
         if (node[PropertyName(nameof(AppConfig.General))] is JsonObject general
@@ -429,7 +437,7 @@ internal static class ConfigSerializer {
 
         foreach (var entry in section.EnumerateArray()) {
             try {
-                entries.Add(entry.Deserialize<ConversionPreset>(Options));
+                entries.Add(entry.Deserialize((JsonTypeInfo<ConversionPreset>)Options.GetTypeInfo(typeof(ConversionPreset))));
             } catch (Exception ex) when (ex is JsonException or InvalidOperationException) {
                 Log.Warning("sic.json: dropping a preset that can't be read: {Error}", ex.Message);
                 failed++;
@@ -455,7 +463,7 @@ internal static class ConfigSerializer {
             object? parsed;
 
             try {
-                parsed = value.Value.Deserialize(property.PropertyType, Options);
+                parsed = value.Value.Deserialize(Options.GetTypeInfo(property.PropertyType));
             } catch (JsonException ex) {
                 Log.Warning("sic.json: invalid value for {Name}, keeping the default: {Error}", value.Name, ex.Message);
                 badValues++;
@@ -617,3 +625,15 @@ internal static class ConfigSerializer {
         !string.IsNullOrWhiteSpace(folder)
         && App.TrimSeparators(folder).EndsWith(@"\userdata\Converted", StringComparison.OrdinalIgnoreCase);
 }
+
+/// <summary>
+/// The types in <c>sic.json</c>, described when SIC! is built: the whole file, a preset, and each
+/// general setting's type, which <c>ReadGeneral</c> reads one at a time.
+/// </summary>
+[JsonSerializable(typeof(AppConfig))]
+[JsonSerializable(typeof(ConversionPreset))]
+[JsonSerializable(typeof(string))]
+[JsonSerializable(typeof(bool))]
+[JsonSerializable(typeof(List<string>))]
+[JsonSerializable(typeof(UpdateCheckInterval))]
+internal sealed partial class ConfigJsonContext: JsonSerializerContext;

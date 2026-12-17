@@ -1,5 +1,4 @@
 using System.Buffers.Binary;
-using System.Drawing;
 using System.Net.Http;
 using ImageMagick;
 using Oire.Sic.Models;
@@ -388,11 +387,13 @@ public static class ImageConverter {
         Log.Information("Converted {FileName} to {Format} at {OutputPath}", item.FileName, targetFormat, outputPath);
     }
 
-    public static Bitmap GeneratePreview(ImageItem item, int maxWidth, int maxHeight) {
+    /// <summary>The preview of <paramref name="item"/>, fitted into the size, as the bytes of a BMP file.</summary>
+    public static byte[] GeneratePreview(ImageItem item, int maxWidth, int maxHeight) {
         return GeneratePreview(item, maxWidth, maxHeight, null, null, ResizeMode.KeepProportions);
     }
 
-    public static Bitmap GeneratePreview(ImageItem item, int maxWidth, int maxHeight, int? resizeWidth, int? resizeHeight, ResizeMode resizeMode) {
+    /// <summary>The preview of <paramref name="item"/> resized as it will be, fitted into the size, as the bytes of a BMP file.</summary>
+    public static byte[] GeneratePreview(ImageItem item, int maxWidth, int maxHeight, int? resizeWidth, int? resizeHeight, ResizeMode resizeMode) {
         using var image = LoadMagickImage(item);
 
         if (resizeWidth.HasValue || resizeHeight.HasValue) {
@@ -421,10 +422,7 @@ public static class ImageConverter {
         };
         image.Resize(previewGeometry);
 
-        using var ms = new MemoryStream();
-        image.Write(ms, MagickFormat.Bmp);
-        ms.Position = 0;
-        return new Bitmap(ms);
+        return image.ToByteArray(MagickFormat.Bmp);
     }
 
     public static string GetFileExtension(string format) {

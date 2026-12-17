@@ -1,6 +1,5 @@
 using System.Text.RegularExpressions;
 using AwesomeAssertions;
-using Oire.WinForms.NativeControls;
 using Xunit;
 
 namespace Oire.Sic.Tests;
@@ -20,22 +19,22 @@ public sealed partial class TranslationCatalogTests {
     private static readonly string[] ConvertMenu =
         ["Convert &Selected", "Convert &All", "Create Multi-size &ICO...", "&Fit to File Size...", "&Presets"];
 
-    // Added by PresetMenuBuilder.AddTo. The saved presets listed above these have their ampersands
+    // Listed by PresetMenuBuilder.Items. The saved presets listed above these have their ampersands
     // escaped, so they never take a mnemonic.
     private static readonly string[] PresetsMenu = ["No presets yet", "&Add Preset...", "&Manage Presets..."];
 
     private static readonly string[] HelpMenu =
         ["Read User &Manual", "Check for &Updates...", "&Donate...", "&About SIC!..."];
 
-    // The texts with a mnemonic in each dialog's designer: a clash sends Alt+letter to the wrong
-    // control. DialogLists_MatchDesigners fails when these and the designers drift apart.
+    // The texts with a mnemonic in each dialog's source: a clash sends Alt+letter to the wrong
+    // control. DialogLists_MatchDialogs fails when these and the dialogs drift apart.
     private static readonly string[] PresetDialog =
         ["&Name:", "Target &Format:", "Resi&ze", "Resize &Mode:", "&Width:", "&Height:", "&OK", "&Cancel"];
 
     private static readonly string[] ManagePresetsDialog = ["Pre&sets:", "&Add...", "&Edit...", "&Remove", "&Close"];
 
-    // Every dialog whose mnemonics are tested, by the name of its form. To cover another dialog,
-    // add its array here and an InlineData row to DialogLists_MatchDesigners.
+    // Every dialog whose mnemonics are tested, by the name of its class. To cover another dialog,
+    // add its array here and an InlineData row to DialogLists_MatchDialogs.
     private static readonly Dictionary<string, string[]> DialogLists = new() {
         [nameof(PresetDialog)] = PresetDialog,
         [nameof(ManagePresetsDialog)] = ManagePresetsDialog,
@@ -43,9 +42,9 @@ public sealed partial class TranslationCatalogTests {
 
     public static TheoryData<string> Languages => [.. PoCatalog.Languages];
 
-    // One set per level of MainWindow.BuildMenuSpec: a duplicate mnemonic within a level makes
-    // NativeMenuSpec throw ArgumentException at startup. MenuLists_MatchBuildMenuSpec fails when
-    // the arrays above and the menu drift apart.
+    // One set per level of MainWindow.BuildMenuBar: a duplicate mnemonic within a level makes
+    // Alt and the letter reach the wrong item. MenuLists_MatchBuildMenuBar fails when the arrays
+    // above and the menu drift apart.
     public static TheoryData<string, string[]> TopLevelMenuStrings => ForEveryLanguage(TopLevelMenu);
 
     public static TheoryData<string, string[]> FileMenuStrings => ForEveryLanguage(FileMenu);
@@ -203,51 +202,57 @@ public sealed partial class TranslationCatalogTests {
     }
 
     [Fact]
-    public void MenuLists_MatchBuildMenuSpec() {
+    public void MenuLists_MatchBuildMenuBar() {
         var source = File.ReadAllText(Path.Combine(PoCatalog.RepositoryRoot, "src", "Sic", "MainWindow.cs"));
-        var start = source.IndexOf("NativeMenuSpec BuildMenuSpec()", StringComparison.Ordinal);
-        start.Should().BeGreaterThanOrEqualTo(0, "MainWindow.cs should still build its menu in BuildMenuSpec");
-        var end = source.IndexOf("ApplyMenuState(spec);", start, StringComparison.Ordinal);
-        end.Should().BeGreaterThan(start, "BuildMenuSpec should still end by applying the menu state");
+        var start = source.IndexOf("private MenuBar BuildMenuBar()", StringComparison.Ordinal);
+        start.Should().BeGreaterThanOrEqualTo(0, "MainWindow.cs should still build its menu in BuildMenuBar");
+        var end = source.IndexOf("return bar;", start, StringComparison.Ordinal);
+        end.Should().BeGreaterThan(start, "BuildMenuBar should still end by returning the menu bar");
 
-        // Each AddMenu call opens a level; the .Add calls after it are that level's items.
-        // PresetMenuBuilder.AddTo adds the Presets submenu to the level it is called in.
-        var levels = new List<(string Title, List<string> Items)>();
+        // Each menu is a variable, whose items are its Append calls in order, and the menu bar
+        // appends the menus with their titles. PresetMenuBuilder.AddTo adds the Presets submenu to
+        // the menu it is given.
+        var items = new Dictionary<string, List<string>>();
+        var titles = new List<(string Menu, string Title)>();
         var presetsMenu = new List<string>();
         foreach (Match call in MenuCallPattern().Matches(source[start..end])) {
-            if (call.Groups["call"].Value == "AddMenu") {
-                levels.Add((call.Groups["text"].Value, []));
+            var menu = call.Groups["menu"].Value;
+            if (call.Groups["title"].Success) {
+                titles.Add((menu, call.Groups["title"].Value));
                 continue;
             }
 
-            levels.Should().NotBeEmpty("menu items are added inside a menu");
+            if (!items.TryGetValue(menu, out var level)) {
+                items[menu] = level = [];
+            }
+
             if (call.Groups["builder"].Success) {
-                var (title, items) = ReadPresetMenuBuilder();
-                levels[^1].Items.Add(title);
-                presetsMenu.AddRange(items);
+                var (title, presetItems) = ReadPresetMenuBuilder();
+                level.Add(title);
+                presetsMenu.AddRange(presetItems);
             } else {
-                levels[^1].Items.Add(call.Groups["text"].Value);
+                level.Add(call.Groups["text"].Value);
             }
         }
 
-        levels.Select(level => level.Title).Should().Equal(TopLevelMenu);
-        levels.Select(level => level.Items).Should().BeEquivalentTo(
+        titles.Select(title => title.Title).Should().Equal(TopLevelMenu);
+        titles.Select(title => items.GetValueOrDefault(title.Menu) ?? []).Should().BeEquivalentTo(
             [FileMenu, EditMenu, ConvertMenu, HelpMenu],
             options => options.WithStrictOrdering());
         presetsMenu.Should().Equal(PresetsMenu);
     }
 
     [Theory]
-    [InlineData("PresetDialog.Designer.cs", nameof(PresetDialog))]
-    [InlineData("ManagePresetsDialog.Designer.cs", nameof(ManagePresetsDialog))]
-    public void DialogLists_MatchDesigners(string designerFile, string listName) {
-        var source = File.ReadAllText(Path.Combine(PoCatalog.RepositoryRoot, "src", "Sic", designerFile));
-        DialogLists.Should().ContainKey(listName, "every dialog checked against its designer needs its list in DialogLists");
+    [InlineData("PresetDialog.cs", nameof(PresetDialog))]
+    [InlineData("ManagePresetsDialog.cs", nameof(ManagePresetsDialog))]
+    public void DialogLists_MatchDialogs(string dialogFile, string listName) {
+        var source = File.ReadAllText(Path.Combine(PoCatalog.RepositoryRoot, "src", "Sic", dialogFile));
+        DialogLists.Should().ContainKey(listName, "every dialog checked against its source needs its list in DialogLists");
         var expected = DialogLists[listName];
 
-        var texts = DesignerTextPattern().Matches(source)
+        var texts = TranslatedTextPattern().Matches(source)
             .Select(match => match.Groups["text"].Value)
-            .Where(text => MenuTextFormatter.ExtractMnemonic(text) is not null);
+            .Where(text => Mnemonics.Extract(text) is not null);
 
         texts.Should().BeEquivalentTo(expected);
     }
@@ -273,29 +278,22 @@ public sealed partial class TranslationCatalogTests {
     }
 
     /// <summary>
-    /// The Presets submenu as <c>PresetMenuBuilder.AddTo</c> builds it: the submenu's title, and
-    /// the items with translated text inside it.
+    /// The Presets submenu as <c>PresetMenuBuilder</c> builds it: the submenu's title, and the items
+    /// with translated text in it, as <c>Items</c> lists them.
     /// </summary>
     private static (string Title, List<string> Items) ReadPresetMenuBuilder() {
         var source = File.ReadAllText(
             Path.Combine(PoCatalog.RepositoryRoot, "src", "Sic", "Utils", "PresetMenuBuilder.cs"));
-        var start = source.IndexOf("public static void AddTo(", StringComparison.Ordinal);
-        start.Should().BeGreaterThanOrEqualTo(0, "PresetMenuBuilder.cs should still build the submenu in AddTo");
+        var title = PresetTitlePattern().Match(source);
+        title.Success.Should().BeTrue("PresetMenuBuilder.cs should still give the submenu's title as Title");
+        var start = source.IndexOf("public static IReadOnlyList<PresetMenuItem> Items(", StringComparison.Ordinal);
+        start.Should().BeGreaterThanOrEqualTo(0, "PresetMenuBuilder.cs should still list the submenu in Items");
+        var end = source.IndexOf("return items;", start, StringComparison.Ordinal);
+        end.Should().BeGreaterThan(start, "Items should still end by returning the items");
 
-        string? title = null;
-        var items = new List<string>();
-        foreach (Match call in MenuCallPattern().Matches(source[start..])) {
-            if (call.Groups["call"].Value == "AddMenu") {
-                title.Should().BeNull("AddTo should add a single submenu");
-                title = call.Groups["text"].Value;
-            } else if (call.Groups["call"].Success) {
-                title.Should().NotBeNull("menu items are added inside a menu");
-                items.Add(call.Groups["text"].Value);
-            }
-        }
-
-        title.Should().NotBeNull("AddTo should add the Presets submenu");
-        return (title!, items);
+        List<string> items = [.. PresetItemPattern().Matches(source[start..end]).Select(match => match.Groups["text"].Value)];
+        items.Should().NotBeEmpty("Items should list the submenu's rows");
+        return (title.Groups["text"].Value, items);
     }
 
     private static List<string> Translate(string language, string[] msgIds) {
@@ -308,13 +306,7 @@ public sealed partial class TranslationCatalogTests {
         })];
     }
 
-    private static IEnumerable<string> DuplicateMnemonics(IEnumerable<string> labels) =>
-        labels
-            .Select(label => (Label: label, Mnemonic: MenuTextFormatter.ExtractMnemonic(label)))
-            .Where(item => item.Mnemonic is not null)
-            .GroupBy(item => item.Mnemonic)
-            .Where(group => group.Count() > 1)
-            .Select(group => $"{group.Key}: {string.Join(", ", group.Select(item => $"\"{item.Label}\""))}");
+    private static IEnumerable<string> DuplicateMnemonics(IEnumerable<string> labels) => Mnemonics.Duplicates(labels);
 
     /// <summary>The distinct <c>{0}</c>-style placeholders in a string, ignoring escaped braces.</summary>
     private static HashSet<string> Placeholders(string text) =>
@@ -327,13 +319,22 @@ public sealed partial class TranslationCatalogTests {
     private static partial Regex PlaceholderPattern();
 
     /// <summary>
-    /// The first <c>_("...")</c> argument of an <c>AddMenu</c> or <c>.Add</c> call, or a call to
-    /// <c>PresetMenuBuilder.AddTo</c>.
+    /// A menu item's <c>menu.Append(StandardId..., _("..."))</c>, with or without <c>Item(...)</c>
+    /// around the text, a menu's <c>bar.Append(menu, _("..."))</c>, or a call to
+    /// <c>PresetMenuBuilder.AddTo(menu, ...)</c>.
     /// </summary>
-    [GeneratedRegex(@"(?<call>AddMenu|\.Add)\(\s*_\(""(?<text>[^""]*)""\)|(?<builder>PresetMenuBuilder\.AddTo)\(")]
+    [GeneratedRegex(@"(?<menu>\w+)\.Append\(StandardId\.\w+, (?:Item\()?_\(""(?<text>[^""]*)""\)|bar\.Append\((?<menu>\w+), _\(""(?<title>[^""]*)""\)\)|(?<builder>PresetMenuBuilder\.AddTo)\((?<menu>\w+),")]
     private static partial Regex MenuCallPattern();
 
-    /// <summary>A qualified <c>control.Text = "...";</c> assignment in a designer file.</summary>
-    [GeneratedRegex(@"^\s*\w+\.Text = ""(?<text>[^""]*)"";", RegexOptions.Multiline)]
-    private static partial Regex DesignerTextPattern();
+    /// <summary>The submenu's <c>Title => _("...")</c> in <c>PresetMenuBuilder</c>.</summary>
+    [GeneratedRegex(@"Title => _\(""(?<text>[^""]*)""\)")]
+    private static partial Regex PresetTitlePattern();
+
+    /// <summary>A row's <c>new(_("..."), ...)</c> in <c>PresetMenuBuilder.Items</c>.</summary>
+    [GeneratedRegex(@"new\(_\(""(?<text>[^""]*)""\)")]
+    private static partial Regex PresetItemPattern();
+
+    /// <summary>A <c>_("...")</c> text in a dialog's source, with its escaped quotes.</summary>
+    [GeneratedRegex(@"_\(""(?<text>(?:[^""\\]|\\.)*)""")]
+    private static partial Regex TranslatedTextPattern();
 }

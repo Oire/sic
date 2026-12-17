@@ -19,8 +19,16 @@ public static class App {
     public const string AppcastUrl = "https://sic.oire.dev/appcast.xml";
     public const string UpdatePublicKey = "1Q9hfqwf3i6ZcncHvt08rqAO17iDrhHTvrjHAdCXw68=";
     public const string SystemLanguageName = "System";
-    public static readonly string LocalesFolder = Path.Combine(AppContext.BaseDirectory, "locale");
-    public static readonly string HelpFolder = Path.Combine(AppContext.BaseDirectory, "help");
+    /// <summary>
+    /// The manual's folder: beside the executable, or, for a published SIC!, which carries it
+    /// inside, where it was unpacked the first time it was asked for.
+    /// </summary>
+    public static string HelpFolder => HelpFolderOnce.Value;
+
+    private static readonly Lazy<string> HelpFolderOnce = new(() => {
+        var beside = Path.Combine(AppContext.BaseDirectory, "help");
+        return Directory.Exists(beside) ? beside : Bundled.Unpack("help") ?? beside;
+    });
 
     /// <summary>Whether <paramref name="folder"/> is <see cref="DefaultOutputFolder"/>, ignoring case and trailing separators.</summary>
     public static bool IsDefaultOutputFolder(string? folder) =>

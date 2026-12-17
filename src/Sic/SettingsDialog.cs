@@ -1,199 +1,201 @@
 using System.Globalization;
-using GetText.WindowsForms;
 using Oire.Sic.Models;
 using Oire.Sic.Utils;
 using Oire.Sic.Utils.Enums;
 using Serilog;
+using WxKit;
 using static Oire.Sic.Utils.Localization;
 using App = Oire.Sic.Utils.Constants.App;
 using ImageConverter = Oire.Sic.Services.ImageConverter;
 
 namespace Oire.Sic;
 
-public partial class SettingsDialog: Form {
-    private readonly Dictionary<string, string> _languageMap = new();
-    private readonly List<CheckBox> _formatCheckBoxes = new();
+/// <summary>
+/// Settings, a page each in a notebook: General, with the language and updates, and Images, with
+/// where converted images go, clipboard detection, and which formats the main window lists.
+/// Ctrl+Tab and Ctrl+Shift+Tab switch pages, and focus lands on the page's first field.
+/// </summary>
+internal sealed class SettingsDialog: Dialog {
+    private readonly List<string> _languageCodes = [];
+    private readonly List<CheckBox> _formatCheckBoxes = [];
+    private readonly Notebook _tabControl;
+    private readonly Choice _languageComboBox;
+    private readonly CheckBox _confirmExitCheckBox;
+    private readonly CheckBox _checkUpdatesOnStartupCheckBox;
+    private readonly Choice _updateIntervalComboBox;
+    private readonly TextCtrl _outputFolderTextBox;
+    private readonly Button _clearOutputFolderButton;
+    private readonly CheckBox _saveToSourceFolderCheckBox;
+    private readonly CheckBox _detectClipboardCheckBox;
+
+    // In the order of UpdateCheckInterval's declaration, most frequent first, "Never" last.
+    private static readonly UpdateCheckInterval[] UpdateIntervals = [
+        UpdateCheckInterval.Daily, UpdateCheckInterval.EveryThreeDays, UpdateCheckInterval.Weekly,
+        UpdateCheckInterval.Monthly, UpdateCheckInterval.Never,
+    ];
 
     /// <summary>Set when the background update-frequency preference changed; MainWindow starts,
     /// stops, or re-times the background update loop to match without waiting for a restart. The
     /// "on startup" preference has no live effect — it's read only at the next launch.</summary>
     public bool UpdatePeriodicCheckChanged { get; private set; }
 
-    public SettingsDialog() {
-        InitializeComponent();
-        Localizer.Localize(this, Localization.Catalog);
+    public SettingsDialog(Window parent) : base(parent, _("Settings")) {
         TextDirection.Apply(this);
-        Text = _("Settings");
-        PopulateUpdateIntervals();
+        _tabControl = new Notebook(this);
+
+        // General: a label just before each field, so a screen reader names the field after it.
+        var generalTab = new Panel(_tabControl);
+        var languageLabel = new StaticText(generalTab, _("&Language:"));
+        _languageComboBox = new Choice(generalTab);
+        _confirmExitCheckBox = new CheckBox(generalTab, _("Confirm on exit with non-empty &queue"));
+        _checkUpdatesOnStartupCheckBox = new CheckBox(generalTab, _("Check for &updates on startup"));
+        var updateIntervalLabel = new StaticText(generalTab, _("Check for updates in the back&ground:"));
+        _updateIntervalComboBox = new Choice(generalTab, [_("Once a day"), _("Every 3 days"), _("Once a week"), _("Once a month"), _("Never")]);
+        var general = new GridBagSizer(new Size(8, 8));
+        general.Add(languageLabel, new GridPosition(0, 0), flags: SizerFlags.Default.CenterVertical());
+        general.Add(_languageComboBox, new GridPosition(0, 1), flags: SizerFlags.Default.Expand());
+        general.Add(_confirmExitCheckBox, new GridPosition(1, 0), new GridSpan(1, 2));
+        general.Add(_checkUpdatesOnStartupCheckBox, new GridPosition(2, 0), new GridSpan(1, 2));
+        general.Add(updateIntervalLabel, new GridPosition(3, 0), flags: SizerFlags.Default.CenterVertical());
+        general.Add(_updateIntervalComboBox, new GridPosition(3, 1), flags: SizerFlags.Default.Expand());
+        general.AddGrowableColumn(1);
+        generalTab.Sizer = Bordered(general);
+        _tabControl.AddPage(generalTab, _("General"));
+
+        // Images: the output folder, which only Browse and Reset change, then the check boxes.
+        var imagesTab = new Panel(_tabControl);
+        var outputFolderLabel = new StaticText(imagesTab, _("Output &Folder:"));
+        _outputFolderTextBox = new TextCtrl(imagesTab, style: TextCtrlStyle.ReadOnly);
+        var browseButton = new Button(imagesTab, _("&Browse..."));
+        _clearOutputFolderButton = new Button(imagesTab, _("&Reset"));
+        _saveToSourceFolderCheckBox = new CheckBox(imagesTab, _("&Save converted images in the same folder as the original"));
+        _detectClipboardCheckBox = new CheckBox(imagesTab, _("&Detect images in clipboard"));
+        // One real check box per format, rather than a checklist, whose toggles screen readers
+        // don't reliably announce. The group's caption names the group for them.
+        var formatsGroup = new StaticBoxSizer(Orientation.Vertical, imagesTab, _("&Target formats to show in the list"));
+        var images = new GridBagSizer(new Size(8, 8));
+        images.Add(outputFolderLabel, new GridPosition(0, 0), flags: SizerFlags.Default.CenterVertical());
+        images.Add(_outputFolderTextBox, new GridPosition(0, 1), flags: SizerFlags.Default.Expand().CenterVertical());
+        images.Add(browseButton, new GridPosition(0, 2));
+        images.Add(_clearOutputFolderButton, new GridPosition(0, 3));
+        images.Add(_saveToSourceFolderCheckBox, new GridPosition(1, 0), new GridSpan(1, 4));
+        images.Add(_detectClipboardCheckBox, new GridPosition(2, 0), new GridSpan(1, 4));
+        images.Add(formatsGroup, new GridPosition(3, 0), new GridSpan(1, 4), SizerFlags.Default.Expand());
+        images.AddGrowableColumn(1);
+        images.AddGrowableRow(3);
+        imagesTab.Sizer = Bordered(images);
+        _tabControl.AddPage(imagesTab, _("Images"));
+        PopulateFormats(formatsGroup);
+
+        var okButton = new Button(this, _("&OK"), StandardId.Ok);
+        var cancelButton = new Button(this, _("&Cancel"), StandardId.Cancel);
+        okButton.SetDefault();
+        var buttons = new StdDialogButtonSizer();
+        buttons.AddButton(okButton);
+        buttons.AddButton(cancelButton);
+        buttons.Realize();
+        var layout = new BoxSizer(Orientation.Vertical);
+        layout.Add(_tabControl, new SizerFlags(1).Expand().Border(Direction.All, 12));
+        layout.Add(buttons, SizerFlags.Default.Expand().Border(Direction.Left | Direction.Right | Direction.Bottom, 12));
+        Sizer = layout;
+
         LoadSettings();
         browseButton.Click += BrowseButton_Click;
-        clearOutputFolderButton.Click += ClearOutputFolderButton_Click;
+        _clearOutputFolderButton.Click += (_, _) => _outputFolderTextBox.Value = App.DefaultOutputFolder;
         okButton.Click += OkButton_Click;
-        outputFolderTextBox.TextChanged += (_, _) => UpdateClearButtonState();
-        tabControl.Selected += TabControl_Selected;
+        _outputFolderTextBox.TextChanged += (_, _) => UpdateClearButtonState();
         UpdateClearButtonState();
 
-        // Land on the first field of the first tab when the dialog opens, instead of leaving
-        // focus on the tab strip. Tab switches are handled by TabControl_Selected.
-        ActiveControl = languageComboBox;
+        Fit();
+        MinSize = new Size(Math.Max(Size.Width, 470), Size.Height);
+        CenterOnParent();
+
+        // Land on the first field of the first tab when the dialog opens.
+        _languageComboBox.SetFocus();
     }
 
-    /// <summary>
-    /// Moves focus to the first focusable control on the newly selected tab, so keyboard and
-    /// screen-reader users who switch tabs with Ctrl+Tab land on a usable field rather than on
-    /// the tab page itself.
-    /// <para>
-    /// Restricted to Ctrl-modified switches (Ctrl+Tab, Ctrl+Shift+Tab, Ctrl+PgUp/PgDn). When the
-    /// strip is focused and the user browses tabs with the bare arrow keys, no modifier is held,
-    /// so we leave focus on the strip and the arrows keep moving between tabs instead of diving
-    /// into a field. <see cref="Control.ModifierKeys"/> is read synchronously here, while the
-    /// originating key is still down.
-    /// </para>
-    /// <para>
-    /// Deferred via <see cref="Control.BeginInvoke(Delegate)"/> because Ctrl+Tab places focus on
-    /// the tab strip <em>after</em> this event fires; selecting synchronously here would be
-    /// immediately overridden, leaving the user stranded on the tab strip.
-    /// </para>
-    /// </summary>
-    private void TabControl_Selected(object? sender, TabControlEventArgs e) {
-        var page = e.TabPage;
-        if (page == null || (ModifierKeys & Keys.Control) == 0)
-            return;
-        BeginInvoke(() => page.SelectNextControl(null, forward: true, tabStopOnly: true, nested: true, wrap: true));
+    /// <summary>A page's contents, with a border around them.</summary>
+    private static BoxSizer Bordered(Sizer contents) {
+        var border = new BoxSizer(Orientation.Vertical);
+        border.Add(contents, new SizerFlags(1).Expand().Border(Direction.All, 8));
+        return border;
     }
 
     private void LoadSettings() {
-        outputFolderTextBox.Text = Config.General.OutputFolder;
-        saveToSourceFolderCheckBox.Checked = Config.General.SaveToSourceFolder;
-        confirmExitCheckBox.Checked = Config.General.ConfirmExitWithQueue;
-        checkUpdatesOnStartupCheckBox.Checked = Config.General.CheckForUpdatesOnStartup;
-        detectClipboardCheckBox.Checked = Config.General.DetectClipboardData;
-        SelectUpdateInterval(Config.General.UpdateCheckInterval);
-        PopulateFormats();
+        _outputFolderTextBox.Value = Config.General.OutputFolder;
+        _saveToSourceFolderCheckBox.IsChecked = Config.General.SaveToSourceFolder;
+        _confirmExitCheckBox.IsChecked = Config.General.ConfirmExitWithQueue;
+        _checkUpdatesOnStartupCheckBox.IsChecked = Config.General.CheckForUpdatesOnStartup;
+        _detectClipboardCheckBox.IsChecked = Config.General.DetectClipboardData;
+        var interval = Array.IndexOf(UpdateIntervals, Config.General.UpdateCheckInterval);
+        _updateIntervalComboBox.Selection = interval >= 0 ? interval : 0;
 
         // "System" always first — uses the OS language
-        var systemDisplayName = _("System");
-        _languageMap[systemDisplayName] = App.SystemLanguageName;
-        languageComboBox.Items.Add(systemDisplayName);
+        AddLanguage(_("System"), App.SystemLanguageName);
 
         // English always available (it's the source language)
-        var enCulture = new CultureInfo("en-US");
-        var enDisplayName = enCulture.TextInfo.ToTitleCase(enCulture.NativeName);
-        _languageMap[enDisplayName] = "en-US";
-        languageComboBox.Items.Add(enDisplayName);
+        var english = new CultureInfo("en-US");
+        AddLanguage(english.TextInfo.ToTitleCase(english.NativeName), "en-US");
 
-        // Auto-detect available translations from .mo files in locale directory
-        if (Directory.Exists(App.LocalesFolder)) {
-            var catalogFile = $"{App.Name}.mo";
-            var detectedLanguages = new SortedDictionary<string, string>();
-
-            foreach (var dir in Directory.GetDirectories(App.LocalesFolder)) {
-                var dirName = Path.GetFileName(dir);
-                if (dirName is "scripts" or "en-US")
-                    continue;
-                if (!File.Exists(Path.Combine(dir, catalogFile)))
-                    continue;
-
-                try {
-                    var culture = new CultureInfo(dirName);
-                    var displayName = culture.TextInfo.ToTitleCase(culture.NativeName);
-                    detectedLanguages[displayName] = dirName;
-                } catch (CultureNotFoundException) {
-                    Log.Debug("Settings: Skipping locale directory with invalid culture name: {DirName}", dirName);
-                }
-            }
-
-            foreach (var (displayName, code) in detectedLanguages) {
-                _languageMap[displayName] = code;
-                languageComboBox.Items.Add(displayName);
+        // Then each language SIC! is translated into, named in itself, from its embedded catalogs.
+        var translated = new SortedDictionary<string, string>(StringComparer.CurrentCulture);
+        foreach (var code in Localization.AvailableLanguages) {
+            try {
+                var culture = new CultureInfo(code);
+                translated[culture.TextInfo.ToTitleCase(culture.NativeName)] = code;
+            } catch (CultureNotFoundException) {
+                Log.Debug("Settings: Skipping a catalog with an invalid culture name: {Code}", code);
             }
         }
 
-        // Select current language
-        var currentLang = Config.General.Language;
-        var selectedDisplay = _languageMap.FirstOrDefault(kvp => kvp.Value == currentLang).Key;
-        var index = selectedDisplay != null ? languageComboBox.Items.IndexOf(selectedDisplay) : -1;
-        languageComboBox.SelectedIndex = index >= 0 ? index : 0;
-    }
-
-    /// <summary>
-    /// Fills the background-update-frequency combo. Order matches
-    /// <see cref="UpdateCheckInterval"/>'s declaration (most frequent first, "Never" last).
-    /// Labels are localized at runtime so they translate with the rest of the dialog.
-    /// </summary>
-    private void PopulateUpdateIntervals() {
-        updateIntervalComboBox.Items.Add(new UpdateIntervalOption(UpdateCheckInterval.Daily, _("Once a day")));
-        updateIntervalComboBox.Items.Add(new UpdateIntervalOption(UpdateCheckInterval.EveryThreeDays, _("Every 3 days")));
-        updateIntervalComboBox.Items.Add(new UpdateIntervalOption(UpdateCheckInterval.Weekly, _("Once a week")));
-        updateIntervalComboBox.Items.Add(new UpdateIntervalOption(UpdateCheckInterval.Monthly, _("Once a month")));
-        updateIntervalComboBox.Items.Add(new UpdateIntervalOption(UpdateCheckInterval.Never, _("Never")));
-    }
-
-    private void SelectUpdateInterval(UpdateCheckInterval interval) {
-        for (var i = 0; i < updateIntervalComboBox.Items.Count; i++) {
-            if (updateIntervalComboBox.Items[i] is UpdateIntervalOption opt && opt.Interval == interval) {
-                updateIntervalComboBox.SelectedIndex = i;
-                return;
-            }
+        foreach (var (displayName, code) in translated) {
+            AddLanguage(displayName, code);
         }
-        updateIntervalComboBox.SelectedIndex = 0; // fall back to Daily
+
+        var index = _languageCodes.IndexOf(Config.General.Language);
+        _languageComboBox.Selection = index >= 0 ? index : 0;
     }
 
-    private UpdateCheckInterval SelectedUpdateInterval() =>
-        (updateIntervalComboBox.SelectedItem as UpdateIntervalOption)?.Interval ?? UpdateCheckInterval.Daily;
+    private void AddLanguage(string displayName, string code) {
+        _languageComboBox.Append(displayName);
+        _languageCodes.Add(code);
+    }
 
     /// <summary>
-    /// Builds one real <see cref="CheckBox"/> per supported target format, ticking the ones currently
-    /// shown in the main window's dropdown (issue #47). An empty
-    /// <see cref="GeneralSettings.EnabledFormats"/> means "all formats", so on first use every box
-    /// starts checked. Individual checkboxes are used instead of a <see cref="CheckedListBox"/> because
-    /// that control doesn't reliably announce toggle state changes to screen readers.
+    /// Adds one check box per supported target format, ticking the ones currently shown in the
+    /// main window's dropdown (issue #47). An empty <see cref="GeneralSettings.EnabledFormats"/>
+    /// means "all formats", so on first use every box starts checked.
     /// </summary>
-    private void PopulateFormats() {
+    private void PopulateFormats(StaticBoxSizer group) {
         var enabled = new HashSet<string>(Config.General.GetEnabledFormatKeys(), StringComparer.OrdinalIgnoreCase);
         foreach (var format in ImageConverter.GetSupportedFormats()) {
-            var checkBox = new CheckBox {
-                Text = format,
-                Checked = enabled.Count == 0 || enabled.Contains(format),
-                AutoSize = true,
-                UseMnemonic = false, // format names like "JPG" carry no accelerator
-                Anchor = AnchorStyles.Left,
-                Margin = new Padding(3, 2, 3, 2),
+            var checkBox = new CheckBox(group.StaticBox!, format) {
+                IsChecked = enabled.Count == 0 || enabled.Contains(format),
             };
             _formatCheckBoxes.Add(checkBox);
-            formatsPanel.Controls.Add(checkBox);
+            group.Add(checkBox, SizerFlags.Default.Border(Direction.Top | Direction.Bottom, 2));
         }
     }
 
     /// <summary>The format keys the user has ticked, in their canonical display order.</summary>
     private List<string> SelectedFormats() =>
-        _formatCheckBoxes.Where(cb => cb.Checked).Select(cb => cb.Text).ToList();
+        _formatCheckBoxes.Where(cb => cb.IsChecked).Select(cb => cb.LabelText).ToList();
 
-    private void BrowseButton_Click(object? sender, EventArgs e) {
-        using var dialog = new FolderBrowserDialog {
-            Description = _("Select output folder for converted images"),
-            UseDescriptionForTitle = true,
-        };
+    private void BrowseButton_Click(object? sender, CommandEventArgs e) {
+        using var dialog = new DirDialog(this, _("Select output folder for converted images"), _outputFolderTextBox.Value, DirDialogStyle.DirectoryMustExist);
 
-        if (!string.IsNullOrWhiteSpace(outputFolderTextBox.Text)) {
-            dialog.InitialDirectory = outputFolderTextBox.Text;
+        if (dialog.ShowModal() == StandardId.Ok) {
+            _outputFolderTextBox.Value = dialog.Path;
         }
-
-        if (dialog.ShowDialog() == DialogResult.OK) {
-            outputFolderTextBox.Text = dialog.SelectedPath;
-        }
-    }
-
-    private void ClearOutputFolderButton_Click(object? sender, EventArgs e) {
-        outputFolderTextBox.Text = App.DefaultOutputFolder;
     }
 
     private void UpdateClearButtonState() {
-        clearOutputFolderButton.Enabled = outputFolderTextBox.Text != App.DefaultOutputFolder;
+        _clearOutputFolderButton.IsEnabled = _outputFolderTextBox.Value != App.DefaultOutputFolder;
     }
 
-    private void OkButton_Click(object? sender, EventArgs e) {
-        var folder = outputFolderTextBox.Text;
+    // Saves the settings and closes, or keeps the dialog open, and says why, when one can't be saved.
+    private void OkButton_Click(object? sender, CommandEventArgs e) {
+        var folder = _outputFolderTextBox.Value;
 
         if (!string.IsNullOrWhiteSpace(folder)
             && folder != App.DefaultOutputFolder
@@ -202,8 +204,7 @@ public partial class SettingsDialog: Form {
             DialogHelper.Show(
                 _("The selected folder does not exist. Please choose an existing folder."),
                 _("Folder Not Found"),
-                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            DialogResult = DialogResult.None;
+                MessageBoxButtons.OK, MessageBoxIcon.Warning, this);
             return;
         }
 
@@ -213,47 +214,32 @@ public partial class SettingsDialog: Form {
             DialogHelper.Show(
                 _("Please show at least one target format."),
                 _("No Formats Selected"),
-                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            tabControl.SelectedTab = imagesTab;
-            _formatCheckBoxes.FirstOrDefault()?.Focus();
-            DialogResult = DialogResult.None;
+                MessageBoxButtons.OK, MessageBoxIcon.Warning, this);
+            _tabControl.Selection = 1;
+            _formatCheckBoxes.FirstOrDefault()?.SetFocus();
             return;
         }
 
         var oldUpdateInterval = Config.General.UpdateCheckInterval;
 
         Config.General.OutputFolder = folder;
-        Config.General.SaveToSourceFolder = saveToSourceFolderCheckBox.Checked;
-        Config.General.ConfirmExitWithQueue = confirmExitCheckBox.Checked;
-        Config.General.CheckForUpdatesOnStartup = checkUpdatesOnStartupCheckBox.Checked;
-        Config.General.DetectClipboardData = detectClipboardCheckBox.Checked;
-        Config.General.UpdateCheckInterval = SelectedUpdateInterval();
+        Config.General.SaveToSourceFolder = _saveToSourceFolderCheckBox.IsChecked;
+        Config.General.ConfirmExitWithQueue = _confirmExitCheckBox.IsChecked;
+        Config.General.CheckForUpdatesOnStartup = _checkUpdatesOnStartupCheckBox.IsChecked;
+        Config.General.DetectClipboardData = _detectClipboardCheckBox.IsChecked;
+        Config.General.UpdateCheckInterval = UpdateIntervals[Math.Max(_updateIntervalComboBox.Selection, 0)];
 
         // Store empty when every format is ticked, so any format added in a future version is
         // shown automatically instead of being silently filtered out by a stale saved list.
         var allSelected = selectedFormats.Count == _formatCheckBoxes.Count;
         Config.General.EnabledFormats = allSelected ? [] : selectedFormats;
-        var selectedDisplay = languageComboBox.SelectedItem as string;
-        Config.General.Language = selectedDisplay != null && _languageMap.TryGetValue(selectedDisplay, out var code)
-            ? code
-            : App.SystemLanguageName;
+        var language = _languageComboBox.Selection;
+        Config.General.Language = language >= 0 ? _languageCodes[language] : App.SystemLanguageName;
 
         UpdatePeriodicCheckChanged = Config.General.UpdateCheckInterval != oldUpdateInterval;
 
         Config.Save();
         Localization.SetLanguage(Config.General.Language);
-    }
-
-    /// <summary>Combo item pairing an <see cref="UpdateCheckInterval"/> with its localized label.</summary>
-    private sealed class UpdateIntervalOption {
-        public UpdateCheckInterval Interval { get; }
-        private string Display { get; }
-
-        public UpdateIntervalOption(UpdateCheckInterval interval, string display) {
-            Interval = interval;
-            Display = display;
-        }
-
-        public override string ToString() => Display;
+        EndModal(StandardId.Ok);
     }
 }

@@ -1,44 +1,22 @@
+using WxKit;
+
 namespace Oire.Sic.Utils;
 
 /// <summary>
-/// Right-to-left support for the UI. Hebrew needs the whole window mirrored, and WinForms
-/// never derives that from the culture on its own — every form asks for it explicitly.
+/// Right-to-left support for the UI. Hebrew needs the whole window mirrored, which a window takes
+/// from its layout direction, set before its contents are made, as they follow it.
 /// </summary>
 internal static class TextDirection {
     /// <summary>True when the active UI language is written right to left.</summary>
     public static bool IsRightToLeft => Localization.GetCurrentCulture().TextInfo.IsRightToLeft;
 
     /// <summary>
-    /// Mirrors <paramref name="form"/> to match the active language, and un-mirrors it when the
-    /// user switches back to a left-to-right one. Call it right after <c>Localizer.Localize</c>.
-    /// <see cref="Control.RightToLeft"/> is ambient and reaches every child on its own, but
-    /// <c>RightToLeftLayout</c> is not inherited, so the controls that carry their own copy of it
-    /// are walked here.
+    /// Mirrors <paramref name="window"/> to match the active language, and un-mirrors it when the
+    /// user switches back to a left-to-right one. Call it before making the window's contents, and
+    /// after a language change, then lay the window out again.
     /// </summary>
-    public static void Apply(Form form) {
-        var rightToLeft = IsRightToLeft;
-        form.RightToLeft = rightToLeft ? RightToLeft.Yes : RightToLeft.No;
-        ApplyLayout(form, rightToLeft);
-    }
-
-    private static void ApplyLayout(Control control, bool rightToLeft) {
-        switch (control) {
-            case Form form:
-                form.RightToLeftLayout = rightToLeft;
-                break;
-            case ListView listView:
-                listView.RightToLeftLayout = rightToLeft;
-                break;
-            case TabControl tabControl:
-                tabControl.RightToLeftLayout = rightToLeft;
-                break;
-            case ProgressBar progressBar:
-                progressBar.RightToLeftLayout = rightToLeft;
-                break;
-        }
-
-        foreach (Control child in control.Controls) {
-            ApplyLayout(child, rightToLeft);
-        }
+    public static void Apply(TopLevelWindow window) {
+        ArgumentNullException.ThrowIfNull(window);
+        window.LayoutDirection = IsRightToLeft ? LayoutDirection.RightToLeft : LayoutDirection.LeftToRight;
     }
 }

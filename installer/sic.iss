@@ -81,11 +81,15 @@ Name: "he"; MessagesFile: "compiler:Languages\Hebrew.isl,Languages\Custom.he.isl
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
+; Sic.exe carries ImageMagick's library, the manual and the translations, and would load an older
+; ImageMagick left beside it.
+[InstallDelete]
+Type: files; Name: "{app}\Magick.Native-Q16-x64.dll"
+Type: filesandordirs; Name: "{app}\help"
+Type: filesandordirs; Name: "{app}\locale"
+
 [Files]
 Source: "{#SourcePath}\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#SourcePath}\Magick.Native-Q16-x64.dll"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#SourcePath}\help\*"; DestDir: "{app}\help"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "{#SourcePath}\locale\*"; DestDir: "{app}\locale"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 ; Icons
 Source: "..\src\Sic\sic.ico"; DestDir: "{app}"; Flags: ignoreversion

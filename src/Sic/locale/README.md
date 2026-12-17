@@ -1,115 +1,35 @@
 # Localization
 
-This directory contains translation files and scripts for managing localization in SIC! (Simple Image Converter).
+This directory holds SIC!'s translations: `messages.pot`, the template of every translatable string, and one `Sic.po` per language, in a folder named for its code, such as `de/Sic.po`.
 
 ## Prerequisites
 
-1. Install gettext tools:
-   ```powershell
-   winget install mlocati.GetText
-   ```
-
-2. Install GetText.NET.Extractor:
-   ```powershell
-   dotnet tool install --global GetText.NET.Extractor
-   ```
-
-## Scripts
-
-The PowerShell scripts are located in the `scripts/` subdirectory.
-
-### 1. scripts/Extract-Strings.ps1
-
-Extracts all translatable strings from the source code into a POT template file.
+Install gettext's tools, which the build uses to compile the catalogs and to merge new strings into them:
 
 ```powershell
-cd scripts
-# Extract strings to messages.pot
-.\Extract-Strings.ps1
-
-# Custom source path and output file
-.\Extract-Strings.ps1 -SourcePath "../.." -OutputFile "../custom.pot"
+winget install mlocati.GetText
 ```
 
-**When to use**: After adding new UI text or modifying existing strings in the code.
+## Updating the catalogs
 
-### 2. scripts/New-Language.ps1
-
-Creates a new language translation by copying the POT template to a new locale directory.
+After adding or changing text wrapped in `_()`, `_n()`, `_p()` or `_pn()`, extract the strings into `messages.pot` and merge them into every `Sic.po`:
 
 ```powershell
-cd scripts
-# Create Ukrainian translation
-.\New-Language.ps1 -Language "uk-UA"
-
-# Create German translation
-.\New-Language.ps1 -Language "de-DE"
+dotnet build src/Sic/Sic.csproj -t:WxKitUpdateCatalogs
 ```
 
-**When to use**: When adding support for a new language.
+New strings arrive untranslated, with an empty `msgstr`. Translate them in each `Sic.po`.
 
-### 3. scripts/Update-Translations.ps1
+Every build compiles each catalog and embeds it in `Sic.dll`, so there are no `.mo` files to compile or ship.
 
-Updates existing PO files with new strings from the POT template, preserving existing translations.
+## Adding a language
 
-```powershell
-cd scripts
-# Update all languages
-.\Update-Translations.ps1
+1. Copy `messages.pot` to `<code>/Sic.po`, such as `uk/Sic.po`, and fill in its header's `Language` and `Plural-Forms`.
+2. Add a `WxKitCatalog` item for it in `src/Sic/Sic.csproj`, such as `<WxKitCatalog Include="locale/uk/Sic.po" Language="uk" />`, and the code to `SatelliteResourceLanguages` there.
+3. Add the manual, `help/<code>/manual.html`, and the installer's messages, `installer/Languages/Custom.<code>.isl`, in the `[Languages]` section of `installer/sic.iss`.
 
-# Update specific language
-.\Update-Translations.ps1 -Language "uk-UA"
-```
+The Settings language list shows every embedded catalog, so it needs no change.
 
-**When to use**: After extracting new strings to merge them into existing translations.
+## Checks
 
-### 4. scripts/Compile-Translations.ps1
-
-Compiles PO files to MO format for use by the application.
-
-```powershell
-cd scripts
-# Compile all languages
-.\Compile-Translations.ps1
-
-# Compile specific language
-.\Compile-Translations.ps1 -Language "uk-UA"
-```
-
-**When to use**: After editing translations to generate the binary MO files.
-
-## Typical Workflow
-
-1. **Add/modify strings in code** (wrap with `_()` function)
-2. **Extract strings**: `cd scripts && .\Extract-Strings.ps1`
-3. **Update existing translations**: `cd scripts && .\Update-Translations.ps1`
-4. **Edit translations** in the `.po` files
-5. **Compile to binary**: `cd scripts && .\Compile-Translations.ps1`
-6. **Build project**: `dotnet build -c Release`
-7. **Run the tests**: `dotnet test` (from the repository root). The catalog checks fail on any `#, fuzzy` flag (the header's included), a header with no `Plural-Forms`, an empty `msgstr`, a missing plural form, a `{0}`-style placeholder that differs from the source, or two items on one menu level sharing a mnemonic. CI runs the same checks.
-
-## Directory Structure
-
-```
-locale/
-├── scripts/                  # PowerShell helper scripts
-│   ├── Extract-Strings.ps1
-│   ├── New-Language.ps1
-│   ├── Update-Translations.ps1
-│   ├── Compile-Translations.ps1
-│   └── Get-CatalogName.ps1
-├── messages.pot              # Template with all translatable strings
-├── uk-UA/                    # Ukrainian translations
-│   ├── Sic.po                # Source translation file
-│   └── Sic.mo                # Compiled binary file
-└── ...                       # Other language directories
-```
-
-## Notes
-
-- MO files must be named to match the executable name (e.g., "Sic.mo")
-- The catalog name is automatically detected from the project's AssemblyName
-- The simplified structure does not require LC_MESSAGES subdirectories
-- Only .mo files are copied to the build output (configured in .csproj)
-- Language codes follow standard format: `language-COUNTRY` (e.g., `uk-UA`, `en-US`)
-- All scripts are portable and use `Get-CatalogName.ps1` to detect the project name automatically
+`dotnet test`, from the repository root, fails on any `#, fuzzy` flag (the header's included), a header with no `Plural-Forms`, an empty `msgstr`, a missing plural form, a `{0}`-style placeholder that differs from the source, or two items on one menu level sharing a mnemonic. CI runs the same checks.

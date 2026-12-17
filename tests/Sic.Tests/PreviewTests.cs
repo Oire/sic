@@ -15,13 +15,20 @@ public sealed class PreviewTests: IDisposable {
 
     private ImageItem CreateSource(int width, int height) => _images.CreateItem("source.png", width, height);
 
+    /// <summary>The size of a preview, which GeneratePreview gives as the bytes of a BMP file.</summary>
+    private static (int Width, int Height) SizeOf(byte[] preview) {
+        var info = new MagickImageInfo(preview);
+        info.Format.Should().Be(MagickFormat.Bmp);
+        return ((int)info.Width, (int)info.Height);
+    }
+
     [Theory]
     [InlineData(1000, 500, 200, 200, 200, 100)]
     [InlineData(500, 1000, 200, 200, 100, 200)]
     [InlineData(300, 200, 480, 480, 480, 320)]
     [InlineData(400, 400, 640, 360, 360, 360)]
     public void GeneratePreview_ScalesTheImageToFitTheBox(int width, int height, int maxWidth, int maxHeight, int expectedWidth, int expectedHeight) {
-        using var preview = ImageConverter.GeneratePreview(CreateSource(width, height), maxWidth, maxHeight);
+        var preview = SizeOf(ImageConverter.GeneratePreview(CreateSource(width, height), maxWidth, maxHeight));
 
         preview.Width.Should().Be(expectedWidth);
         preview.Height.Should().Be(expectedHeight);
@@ -31,7 +38,7 @@ public sealed class PreviewTests: IDisposable {
     public void GeneratePreview_WorksForAnItemHeldInMemory() {
         var item = ImageConverter.LoadFromBytes(TestImages.CreateBytes(300, 200, MagickFormat.Jpeg), "clipboard.jpg");
 
-        using var preview = ImageConverter.GeneratePreview(item, 480, 480);
+        var preview = SizeOf(ImageConverter.GeneratePreview(item, 480, 480));
 
         preview.Width.Should().Be(480);
         preview.Height.Should().Be(320);
@@ -41,7 +48,7 @@ public sealed class PreviewTests: IDisposable {
     public void GeneratePreview_ShowsTheLargestFrameOfAMultiSizeIcoFile() {
         var item = ImageConverter.LoadFromFile(_images.CreateMultiFrameIco("icon.ico"));
 
-        using var preview = ImageConverter.GeneratePreview(item, 480, 480);
+        var preview = SizeOf(ImageConverter.GeneratePreview(item, 480, 480));
 
         // Only the 64x32 frame gives a 2:1 preview; the 16 and 32 px frames are square.
         preview.Width.Should().Be(480);
@@ -54,7 +61,7 @@ public sealed class PreviewTests: IDisposable {
         var bytes = File.ReadAllBytes(_images.CreateMultiFrameIco("icon.ico"));
         var item = new ImageItem { ImageData = bytes, OriginalFormat = "Ico", FileName = "icon.ico" };
 
-        using var preview = ImageConverter.GeneratePreview(item, 480, 480);
+        var preview = SizeOf(ImageConverter.GeneratePreview(item, 480, 480));
 
         preview.Width.Should().Be(480);
         preview.Height.Should().Be(240);
@@ -64,8 +71,8 @@ public sealed class PreviewTests: IDisposable {
     public void GeneratePreview_ShowsTheCropShape() {
         var item = CreateSource(300, 200);
 
-        using var cropped = ImageConverter.GeneratePreview(item, 480, 480, 100, 100, ResizeMode.Crop);
-        using var uncropped = ImageConverter.GeneratePreview(item, 480, 480, null, null, ResizeMode.Crop);
+        var cropped = SizeOf(ImageConverter.GeneratePreview(item, 480, 480, 100, 100, ResizeMode.Crop));
+        var uncropped = SizeOf(ImageConverter.GeneratePreview(item, 480, 480, null, null, ResizeMode.Crop));
 
         cropped.Width.Should().Be(480);
         cropped.Height.Should().Be(480);
@@ -75,7 +82,7 @@ public sealed class PreviewTests: IDisposable {
 
     [Fact]
     public void GeneratePreview_KeepsTheShapeWhenKeepingProportions() {
-        using var preview = ImageConverter.GeneratePreview(CreateSource(300, 200), 480, 480, 150, null, ResizeMode.KeepProportions);
+        var preview = SizeOf(ImageConverter.GeneratePreview(CreateSource(300, 200), 480, 480, 150, null, ResizeMode.KeepProportions));
 
         preview.Width.Should().Be(480);
         preview.Height.Should().Be(320);

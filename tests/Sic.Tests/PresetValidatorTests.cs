@@ -2,7 +2,6 @@ using AwesomeAssertions;
 using Oire.Sic.Models;
 using Oire.Sic.Services;
 using Oire.Sic.Utils.Enums;
-using Oire.WinForms.NativeControls;
 using Xunit;
 
 namespace Oire.Sic.Tests;
@@ -274,7 +273,7 @@ public sealed class PresetValidatorTests {
 
     [Fact]
     public void EscapeAmpersands_LeavesNoMnemonic() {
-        MenuTextFormatter.ExtractMnemonic(PresetValidator.EscapeAmpersands("R&D")).Should().BeNull();
+        Mnemonics.Extract(PresetValidator.EscapeAmpersands("R&D")).Should().BeNull();
     }
 
     [Fact]

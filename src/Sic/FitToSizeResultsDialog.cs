@@ -1,37 +1,55 @@
-using GetText.WindowsForms;
 using Oire.Sic.Models;
 using Oire.Sic.Utils;
+using WxKit;
 using static Oire.Sic.Utils.Localization;
 
 namespace Oire.Sic;
 
-public partial class FitToSizeResultsDialog: Form {
+/// <summary>The formats, sizes, and qualities an image fits the budget at, best first, to convert to one.</summary>
+internal sealed class FitToSizeResultsDialog: Dialog {
     private readonly List<SizeFitProposal> _proposals;
+    private readonly ListBox _resultsListBox;
 
-    /// <summary>The proposal the user chose, valid only after the dialog returns <see cref="DialogResult.OK"/>.</summary>
+    /// <summary>The proposal the user chose, valid only after the dialog returns <see cref="StandardId.Ok"/>.</summary>
     public SizeFitProposal? SelectedProposal {
         get {
-            var index = resultsListBox.SelectedIndex;
+            var index = _resultsListBox.Selection;
             return index >= 0 && index < _proposals.Count ? _proposals[index] : null;
         }
     }
 
-    public FitToSizeResultsDialog(IReadOnlyList<SizeFitProposal> proposals) {
+    public FitToSizeResultsDialog(Window parent, IReadOnlyList<SizeFitProposal> proposals) : base(parent, _("Fit to File Size — Results"), style: DialogStyle.Default | DialogStyle.ResizeBorder) {
         _proposals = [.. proposals];
-
-        InitializeComponent();
-        Localizer.Localize(this, Localization.Catalog);
         TextDirection.Apply(this);
-        Text = _("Fit to File Size — Results");
 
-        foreach (var proposal in _proposals) {
-            resultsListBox.Items.Add(Describe(proposal));
-        }
+        // The label just before the list, so a screen reader names the list after it.
+        var introLabel = new StaticText(this, _("C&hoose a result to convert to:"));
+        _resultsListBox = new ListBox(this, _proposals.Select(Describe), size: new Size(-1, 160));
+        var convertButton = new Button(this, _("Con&vert"), StandardId.Ok);
+        var cancelButton = new Button(this, _("&Cancel"), StandardId.Cancel);
+        convertButton.SetDefault();
 
-        if (resultsListBox.Items.Count > 0) {
+        var buttons = new StdDialogButtonSizer();
+        buttons.AddButton(convertButton);
+        buttons.AddButton(cancelButton);
+        buttons.Realize();
+        var layout = new BoxSizer(Orientation.Vertical);
+        layout.Add(introLabel, SizerFlags.Default.Border(Direction.Left | Direction.Right | Direction.Top, 12));
+        layout.Add(_resultsListBox, new SizerFlags(1).Expand().Border(Direction.All, 12));
+        layout.Add(buttons, SizerFlags.Default.Expand().Border(Direction.Left | Direction.Right | Direction.Bottom, 12));
+        Sizer = layout;
+        MinClientSize = new Size(480, -1);
+        Fit();
+        CenterOnParent();
+
+        if (_resultsListBox.Count > 0) {
             // The proposals arrive ranked best-first, so the recommended one sits at the top.
-            resultsListBox.SelectedIndex = 0;
+            _resultsListBox.Selection = 0;
         }
+
+        // Enter and a double click on a result convert to it, as the Convert button does.
+        _resultsListBox.ItemDoubleClicked += (_, _) => EndModal(StandardId.Ok);
+        _resultsListBox.SetFocus();
     }
 
     private static string Describe(SizeFitProposal proposal) {

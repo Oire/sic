@@ -112,6 +112,21 @@ public sealed class CliTests: StaticStateTestBase {
         TestImages.ShouldBeImage(output, MagickFormat.Gif, 40, 30);
     }
 
+    [Fact]
+    public void Output_ABareFileNameGoesInTheCurrentFolder() {
+        var input = _images.Create("photo.png", 40, 30);
+        var previous = Environment.CurrentDirectory;
+        Environment.CurrentDirectory = _images.Folder;
+        try {
+            var result = Run("-i", input, "-o", "bare.webp");
+
+            result.ExitCode.Should().Be(ExitCode.Success);
+            TestImages.ShouldBeImage(Path.Combine(_images.Folder, "bare.webp"), MagickFormat.WebP, 40, 30);
+        } finally {
+            Environment.CurrentDirectory = previous;
+        }
+    }
+
     [Theory]
     [InlineData("webp", ".webp", MagickFormat.WebP)]
     [InlineData(".png", ".png", MagickFormat.Png)]
