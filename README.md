@@ -28,7 +28,6 @@ Built with accessibility in mind — screen-reader friendly with proper labels a
 ## Requirements
 
 - Windows 10/11 (x64)
-- [.NET 10.0 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
 
 ## Installation
 
