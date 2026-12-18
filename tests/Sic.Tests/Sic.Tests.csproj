@@ -1,8 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <UseWindowsForms>true</UseWindowsForms>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- The app's own, which the app it references is built for. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
     <AssemblyName>Sic.Tests</AssemblyName>
     <RootNamespace>Oire.Sic.Tests</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -40,11 +42,10 @@
   </ItemGroup>
 
   <!-- A userdata folder beside the test assembly makes App.IsPortable true, so App.DataFolder
-       stays inside bin and no test ever touches the real %APPDATA%\Oire\Sic. The locale\de
-       folder exists locally (the .mo files are copied) but not in CI, where .mo files are not
-       in git; creating it makes Localization.GetCurrentCulture behave the same in both. -->
+       stays inside bin and no test ever touches the real %APPDATA%\Oire\Sic. The catalogs are
+       embedded in Sic.dll, which Localization reads them from, so the tests need no locale folder. -->
   <Target Name="CreateTestDataFolders" AfterTargets="Build">
-    <MakeDir Directories="$(OutDir)userdata;$(OutDir)locale\de" />
+    <MakeDir Directories="$(OutDir)userdata" />
   </Target>
 
 </Project>

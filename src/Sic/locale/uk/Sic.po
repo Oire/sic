@@ -13,67 +13,875 @@ msgstr ""
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Generator: Poedit 3.8\n"
 
-#: ..\..\MainWindow.cs:693
-msgid ", "
-msgstr ", "
+#: AboutDialog.cs:23
+msgid "About SIC!"
+msgstr "Про SIC!"
 
-#: ..\..\MainWindow.cs:1682
+#: AboutDialog.cs:31
 #, csharp-format
-msgid "...and {0} more"
-msgstr "...і ще {0}"
+msgid "Version {0}"
+msgstr "Версія {0}"
 
-#: ..\..\FitToSizeResultsDialog.cs:43
+#: AboutDialog.cs:32
 #, csharp-format
-msgid "{0} — {1}, full quality — {2}"
-msgstr "{0} — {1}, повна якість — {2}"
+msgid "© {0} Oire Software"
+msgstr "© {0} Oire Software"
 
-#: ..\..\FitToSizeResultsDialog.cs:42
+#: AboutDialog.cs:33
+msgid "GitHub Repository"
+msgstr "Репозиторій GitHub"
+
+#: AboutDialog.cs:34
+msgid "&Copy Info"
+msgstr "&Копіювати інформацію"
+
+#: AboutDialog.cs:36 AddFolderDialog.cs:43 AddSizeDialog.cs:23
+#: AddUrlDialog.cs:20 FitToSizeDialog.cs:31 IcoPresetDialog.cs:53
+#: PresetDialog.cs:62 SettingsDialog.cs:90
+msgid "&OK"
+msgstr "&ОК"
+
+#: AboutDialog.cs:74
+msgid "Copied!"
+msgstr "Скопійовано!"
+
+#: AddFolderDialog.cs:11
+msgid "All supported images"
+msgstr "Усі підтримувані зображення"
+
+#: AddFolderDialog.cs:12
+msgid "JPEG images (*.jpg, *.jpeg)"
+msgstr "Зображення JPEG (*.jpg, *.jpeg)"
+
+#: AddFolderDialog.cs:13
+msgid "PNG images (*.png)"
+msgstr "Зображення PNG (*.png)"
+
+#: AddFolderDialog.cs:14
+msgid "WebP images (*.webp)"
+msgstr "Зображення WebP (*.webp)"
+
+#: AddFolderDialog.cs:15
+msgid "ICO icons (*.ico)"
+msgstr "Значки ICO (*.ico)"
+
+#: AddFolderDialog.cs:16
+msgid "BMP images (*.bmp)"
+msgstr "Зображення BMP (*.bmp)"
+
+#: AddFolderDialog.cs:17
+msgid "TIFF images (*.tif, *.tiff)"
+msgstr "Зображення TIFF (*.tif, *.tiff)"
+
+#: AddFolderDialog.cs:18
+msgid "GIF images (*.gif)"
+msgstr "Зображення GIF (*.gif)"
+
+#: AddFolderDialog.cs:19
+msgid "AVIF images (*.avif)"
+msgstr "Зображення AVIF (*.avif)"
+
+#: AddFolderDialog.cs:20
+msgid "HEIC images (*.heic, *.heif)"
+msgstr "Зображення HEIC (*.heic, *.heif)"
+
+#: AddFolderDialog.cs:32
+msgid "Add Folder"
+msgstr "Додати папку"
+
+#: AddFolderDialog.cs:36
+msgid "&Folder:"
+msgstr "&Папка:"
+
+#: AddFolderDialog.cs:38 SettingsDialog.cs:69
+msgid "&Browse..."
+msgstr "О&гляд..."
+
+#: AddFolderDialog.cs:39
+msgid "Fi&lter:"
+msgstr "Фі&льтр:"
+
+#: AddFolderDialog.cs:42
+msgid "Include &All Subfolders"
+msgstr "Включити &всі підпапки"
+
+#: AddFolderDialog.cs:44 AddSizeDialog.cs:24 AddUrlDialog.cs:21
+#: DownloadProgressDialog.cs:17 FitToSizeDialog.cs:32
+#: FitToSizeResultsDialog.cs:29 IcoPresetDialog.cs:54 PresetDialog.cs:63
+#: ProgressDialog.cs:28 SettingsDialog.cs:91
+msgid "&Cancel"
+msgstr "С&касувати"
+
+#: AddFolderDialog.cs:73
+msgid "Select folder containing images"
+msgstr "Виберіть папку із зображеннями"
+
+#: AddFolderDialog.cs:84
+msgid "Please select a folder."
+msgstr "Будь ласка, виберіть папку."
+
+#: AddFolderDialog.cs:84
+msgid "No folder selected"
+msgstr "Папку не вибрано"
+
+#: AddSizeDialog.cs:17
+msgid "Add Size"
+msgstr "Додати розмір"
+
+#: AddSizeDialog.cs:21
+msgid "Si&ze (16–512):"
+msgstr "Ро&змір (від 16 до 512):"
+
+#: AddSizeDialog.cs:53
+#, csharp-format
+msgid "Please enter a number between {0} and {1}."
+msgstr "Введіть число від {0} до {1}."
+
+#: AddSizeDialog.cs:54
+msgid "Invalid Size"
+msgstr "Недопустимий розмір"
+
+#: AddUrlDialog.cs:14
+msgid "Add Image by Link"
+msgstr "Додати зображення за посиланням"
+
+#: AddUrlDialog.cs:18
+msgid "&Link:"
+msgstr "&Посилання:"
+
+#: AddUrlDialog.cs:46
+msgid "Please enter a link."
+msgstr "Будь ласка, введіть посилання."
+
+#: AddUrlDialog.cs:46
+msgid "No link entered"
+msgstr "Посилання не вказано"
+
+#: AddUrlDialog.cs:54
+msgid "Please enter a valid link starting with http:// or https://."
+msgstr "Введіть допустиме посилання, що починається з http:// або https://."
+
+#: AddUrlDialog.cs:55 MainWindow.cs:1604
+msgid "Invalid link"
+msgstr "Недопустиме посилання"
+
+#: DownloadProgressDialog.cs:16
+msgid "&Install"
+msgstr "&Встановити"
+
+#: DownloadProgressDialog.cs:36 MainWindow.cs:1080 Services/SicUIFactory.cs:71
+#: Services/UpdateService.cs:112 Services/UpdateService.cs:120
+#: Services/UpdateService.cs:128 Services/UpdateService.cs:140
+#: UpdateAvailableDialog.cs:29
+msgid "Software Update"
+msgstr "Оновлення програмного забезпечення"
+
+#: DownloadProgressDialog.cs:38
+#, csharp-format
+msgid "Downloading SIC! {0}..."
+msgstr "Завантаження SIC! {0}..."
+
+#: DownloadProgressDialog.cs:78
+#, csharp-format
+msgid "{0} of {1}"
+msgstr "{0} з {1}"
+
+#: DownloadProgressDialog.cs:89
+msgid "The download is complete."
+msgstr "Завантаження завершено."
+
+#: DownloadProgressDialog.cs:90
+msgid "Choose Install to close SIC! and install the update."
+msgstr "Виберіть «Встановити», щоб закрити SIC! і встановити оновлення."
+
+#: DownloadProgressDialog.cs:96
+msgid "The download could not be verified, so it won't be installed."
+msgstr ""
+"Не вдалося перевірити завантажений файл, тому його не буде встановлено."
+
+#: DownloadProgressDialog.cs:97
+msgid "Please try again later, or download SIC! from its website."
+msgstr "Спробуйте пізніше або завантажте SIC! з сайту програми."
+
+#: DownloadProgressDialog.cs:98 DownloadProgressDialog.cs:118
+#: ManagePresetsDialog.cs:37
+msgid "&Close"
+msgstr "&Закрити"
+
+#: DownloadProgressDialog.cs:116
+msgid "The update can't be installed."
+msgstr "Не вдається встановити оновлення."
+
+#: DownloadProgressDialog.cs:136
+#, csharp-format
+msgid "{0:0.0} MB"
+msgstr "{0:0.0} МБ"
+
+#: DownloadProgressDialog.cs:137
+#, csharp-format
+msgid "{0:0} KB"
+msgstr "{0:0} кБ"
+
+#: FitToSizeDialog.cs:22
+msgid "Fit to File Size"
+msgstr "Підігнати під розмір файлу"
+
+#: FitToSizeDialog.cs:26
+msgid "Maximum file size (&KB):"
+msgstr "Максимальний розмір файлу (&КБ):"
+
+#: FitToSizeDialog.cs:28
+msgid "&Limit width (keeps proportions)"
+msgstr "&Обмежити ширину (пропорції зберігаються)"
+
+#: FitToSizeDialog.cs:29
+msgid "Maximum &width (px):"
+msgstr "Максимальна &ширина (px):"
+
+#: FitToSizeDialog.cs:86
+msgid "Please enter a maximum file size in KB (a whole number of at least 1)."
+msgstr ""
+"Будь ласка, введіть максимальний розмір файлу в КБ (ціле число не менше 1)."
+
+#: FitToSizeDialog.cs:87
+msgid "Invalid size"
+msgstr "Недопустимий розмір"
+
+#: FitToSizeDialog.cs:103
+#, csharp-format
+msgid "Please enter a valid maximum width (1–{0})."
+msgstr "Будь ласка, введіть допустиму максимальну ширину (1–{0})."
+
+#: FitToSizeDialog.cs:104 Services/ResizeErrorDescriber.cs:25
+#: Services/ResizeErrorDescriber.cs:29
+msgid "Invalid width"
+msgstr "Недопустима ширина"
+
+#: FitToSizeResultsDialog.cs:21
+msgid "Fit to File Size — Results"
+msgstr "Підігнати під розмір файлу — результати"
+
+#: FitToSizeResultsDialog.cs:26
+msgid "C&hoose a result to convert to:"
+msgstr "&Виберіть результат для конвертації:"
+
+#: FitToSizeResultsDialog.cs:28
+msgid "Con&vert"
+msgstr "&Конвертувати"
+
+#: FitToSizeResultsDialog.cs:56 Models/ImageItem.cs:19
+#, csharp-format
+msgid "{0}x{1}"
+msgstr "{0}x{1}"
+
+#: FitToSizeResultsDialog.cs:60
 #, csharp-format
 msgid "{0} — {1}, quality {2}% — {3}"
 msgstr "{0} — {1}, якість {2}% — {3}"
 
-#: ..\..\Models\ImageItem.cs:16
+#: FitToSizeResultsDialog.cs:61
 #, csharp-format
-msgid "{0} ({1}, {2}, {3})"
-msgstr "{0} ({1}, {2}, {3})"
+msgid "{0} — {1}, full quality — {2}"
+msgstr "{0} — {1}, повна якість — {2}"
 
-#: ..\..\FitToSizeResultsDialog.cs:45
+#: FitToSizeResultsDialog.cs:63
 #, csharp-format
 msgid "{0} (recommended)"
 msgstr "{0} (рекомендовано)"
 
-#: ..\..\FitToSizeResultsDialog.cs:50 ..\..\Models\ImageItem.cs:23
+#: FitToSizeResultsDialog.cs:68 Models/ImageItem.cs:23
 #, csharp-format
 msgid "{0} B"
 msgstr "{0} б"
 
-#: ..\..\MainWindow.cs:1670
+#: FitToSizeResultsDialog.cs:69 Models/ImageItem.cs:24
 #, csharp-format
-msgid "{0} cloud-only file skipped"
-msgid_plural "{0} cloud-only files skipped"
-msgstr[0] "{0} файл, що зберігається тільки в хмарі, пропущено"
-msgstr[1] "{0} файли, що зберігаються тільки в хмарі, пропущено"
-msgstr[2] "{0} файлів, що зберігаються тільки в хмарі, пропущено"
+msgid "{0} KB"
+msgstr "{0} кБ"
 
-#: ..\..\MainWindow.cs:687
+#: FitToSizeResultsDialog.cs:70 Models/ImageItem.cs:25
+#, csharp-format
+msgid "{0} MB"
+msgstr "{0} МБ"
+
+#: IcoPresetDialog.cs:36
+msgid "Create Multi-size ICO"
+msgstr "Створити багаторозмірний ICO"
+
+#: IcoPresetDialog.cs:39
+msgid "Pre&set:"
+msgstr "Пере&дустановка:"
+
+#: IcoPresetDialog.cs:40
+msgid "&Favicon"
+msgstr "&Фавікон"
+
+#: IcoPresetDialog.cs:43
+msgid "Application &Icon"
+msgstr "Зна&чок застосунку"
+
+#: IcoPresetDialog.cs:44
+msgid "C&ustom"
+msgstr "Корист&увацький"
+
+#: IcoPresetDialog.cs:49
+msgid "Si&zes:"
+msgstr "Ро&зміри:"
+
+#: IcoPresetDialog.cs:51 ManagePresetsDialog.cs:34
+msgid "&Add..."
+msgstr "&Додати..."
+
+#: IcoPresetDialog.cs:52 MainWindow.cs:431 ManagePresetsDialog.cs:36
+msgid "&Remove"
+msgstr "В&идалити"
+
+#: IcoPresetDialog.cs:137
+#, csharp-format
+msgid "Size {0} is already in the list."
+msgstr "Розмір {0} вже у списку."
+
+#: IcoPresetDialog.cs:138
+msgid "Existing size"
+msgstr "Розмір вже існує"
+
+#: IcoPresetDialog.cs:179
+msgid "Please add at least one size to the list."
+msgstr "Будь ласка, додайте до списку хоча б один розмір."
+
+#: IcoPresetDialog.cs:180
+msgid "No Sizes"
+msgstr "Немає розмірів"
+
+#: MainWindow.cs:184
+msgid "Images list"
+msgstr "Список зображень"
+
+#: MainWindow.cs:185
+msgid "File Name"
+msgstr "Ім'я файлу"
+
+#: MainWindow.cs:185
+msgid "Format"
+msgstr "Формат"
+
+#: MainWindow.cs:185
+msgid "Dimensions"
+msgstr "Розміри"
+
+#: MainWindow.cs:185
+msgid "Size"
+msgstr "Розмір"
+
+#: MainWindow.cs:185
+msgid "Status"
+msgstr "Стан"
+
+#: MainWindow.cs:191 PresetDialog.cs:51
+msgid "Target &Format:"
+msgstr "Цільовий &формат:"
+
+#: MainWindow.cs:192 PresetDialog.cs:53
+msgid "Resi&ze"
+msgstr "Змінити ро&змір"
+
+#: MainWindow.cs:193 PresetDialog.cs:54
+msgid "Resize &Mode:"
+msgstr "Ре&жим зміни розміру:"
+
+#: MainWindow.cs:194
+msgid "&Keep proportions"
+msgstr "&Зберігати пропорції"
+
+#: MainWindow.cs:195
+msgid "&Crop"
+msgstr "О&брізка"
+
+#: MainWindow.cs:196 PresetDialog.cs:56
+msgid "&Width:"
+msgstr "&Ширина:"
+
+#: MainWindow.cs:197 PresetDialog.cs:58
+msgid "&Height:"
+msgstr "&Висота:"
+
+#: MainWindow.cs:198 MainWindow.cs:437
+msgid "Convert &Selected"
+msgstr "Конвертувати в&ибране"
+
+#: MainWindow.cs:199 MainWindow.cs:439
+msgid "Convert &All"
+msgstr "Конвертувати &все"
+
+#: MainWindow.cs:202 MainWindow.cs:479
+msgid "Add your images here"
+msgstr "Додайте сюди свої зображення"
+
+#: MainWindow.cs:207 MainWindow.cs:595 MainWindow.cs:900 MainWindow.cs:966
+#: MainWindow.cs:1027 MainWindow.cs:1634 MainWindow.cs:1642 MainWindow.cs:1647
+msgid "Ready"
+msgstr "Готово"
+
+#: MainWindow.cs:422
+msgid "Add &Image..."
+msgstr "Додати &зображення..."
+
+#: MainWindow.cs:422
+msgid "Ctrl+N"
+msgstr "Ctrl+N"
+
+#: MainWindow.cs:423
+msgid "Add F&older..."
+msgstr "Додати &папку..."
+
+#: MainWindow.cs:423
+msgid "Ctrl+Shift+N"
+msgstr "Ctrl+Shift+N"
+
+#: MainWindow.cs:424
+msgid "Add Image by &Link..."
+msgstr "Додати зображення за п&осиланням..."
+
+#: MainWindow.cs:424
+msgid "Ctrl+L"
+msgstr "Ctrl+L"
+
+#: MainWindow.cs:426
+msgid "&Settings..."
+msgstr "&Налаштування..."
+
+#: MainWindow.cs:426
+msgid "Ctrl+,"
+msgstr "Ctrl+,"
+
+#: MainWindow.cs:428
+msgid "E&xit"
+msgstr "В&ихід"
+
+#: MainWindow.cs:428
+msgid "Alt+F4"
+msgstr "Alt+F4"
+
+#: MainWindow.cs:431
+msgid "Del"
+msgstr "Del"
+
+#: MainWindow.cs:433
+msgid "Remove &All"
+msgstr "Видалити &все"
+
+#: MainWindow.cs:433
+msgid "Ctrl+Shift+Del"
+msgstr "Ctrl+Shift+Del"
+
+#: MainWindow.cs:437
+msgid "F5"
+msgstr "F5"
+
+#: MainWindow.cs:439
+msgid "Ctrl+Shift+F5"
+msgstr "Ctrl+Shift+F5"
+
+#: MainWindow.cs:442
+msgid "Create Multi-size &ICO..."
+msgstr "Створити багаторозмірний &ICO..."
+
+#: MainWindow.cs:442
+msgid "Ctrl+Alt+F5"
+msgstr "Ctrl+Alt+F5"
+
+#: MainWindow.cs:444
+msgid "&Fit to File Size..."
+msgstr "Підігнати під &розмір файлу..."
+
+#: MainWindow.cs:444
+msgid "Ctrl+Alt+Shift+F5"
+msgstr "Ctrl+Alt+Shift+F5"
+
+#: MainWindow.cs:449
+msgid "Read User &Manual"
+msgstr "По&сібник користувача"
+
+#: MainWindow.cs:449
+msgid "F1"
+msgstr "F1"
+
+#: MainWindow.cs:450
+msgid "Check for &Updates..."
+msgstr "Перевірити &оновлення..."
+
+#: MainWindow.cs:452
+msgid "&Donate..."
+msgstr "По&жертвувати..."
+
+#: MainWindow.cs:452
+msgid "Ctrl+Shift+D"
+msgstr "Ctrl+Shift+D"
+
+#: MainWindow.cs:453
+msgid "&About SIC!..."
+msgstr "&Про SIC!..."
+
+#: MainWindow.cs:453
+msgid "Shift+F1"
+msgstr "Shift+F1"
+
+#: MainWindow.cs:459
+msgid "&File"
+msgstr "&Файл"
+
+#: MainWindow.cs:460
+msgid "&Edit"
+msgstr "&Редагування"
+
+#: MainWindow.cs:461
+msgid "&Convert"
+msgstr "&Конвертувати"
+
+#: MainWindow.cs:462
+msgid "&Help"
+msgstr "&Довідка"
+
+#: MainWindow.cs:501
+msgid "Select images to add"
+msgstr "Виберіть зображення для додавання"
+
+#: MainWindow.cs:502
+msgid "Image files"
+msgstr "Файли зображень"
+
+#: MainWindow.cs:502
+msgid "All files"
+msgstr "Усі файли"
+
+#: MainWindow.cs:531
+msgid "No matching images found in the selected folder."
+msgstr "У вибраній папці не знайдено відповідних зображень."
+
+#: MainWindow.cs:531
+msgid "No images found"
+msgstr "Зображення не знайдено"
+
+#: MainWindow.cs:584 MainWindow.cs:1765 MainWindow.cs:1830
+#, csharp-format
+msgid "1 image in queue"
+msgid_plural "{0} images in queue"
+msgstr[0] "{0} зображення в черзі"
+msgstr[1] "{0} зображення в черзі"
+msgstr[2] "{0} зображень у черзі"
+
+#: MainWindow.cs:643
+msgid "Please select a target format."
+msgstr "Будь ласка, виберіть цільовий формат."
+
+#: MainWindow.cs:643
+msgid "No format selected"
+msgstr "Формат не вибрано"
+
+#: MainWindow.cs:673 Program.cs:142
+#, csharp-format
+msgid ""
+"The output folder \"{0}\" no longer exists. The default folder will be used."
+msgstr ""
+"Папка призначення «{0}» більше не існує. Буде використано папку за "
+"замовчуванням."
+
+#: MainWindow.cs:674 Program.cs:143
+msgid "Output Folder Not Found"
+msgstr "Папку призначення не знайдено"
+
+#: MainWindow.cs:700 MainWindow.cs:718 MainWindow.cs:876 MainWindow.cs:880
+#: MainWindow.cs:1003 MainWindow.cs:1007
+msgid "Converting..."
+msgstr "Конвертація..."
+
+#: MainWindow.cs:700
+msgid "Preparing to convert..."
+msgstr "Підготовка до конвертації..."
+
+#: MainWindow.cs:716
+#, csharp-format
+msgid "Converting {0} ({1}/{2})..."
+msgstr "Конвертація {0} ({1}/{2})..."
+
+#: MainWindow.cs:723
+msgid "Skipped (same format)"
+msgstr "Пропущено (той самий формат)"
+
+#: MainWindow.cs:740
+msgid "Skipped"
+msgstr "Пропущено"
+
+#: MainWindow.cs:758 MainWindow.cs:903 MainWindow.cs:1030
+msgid "Failed"
+msgstr "Помилка"
+
+#: MainWindow.cs:759 MainWindow.cs:1032
+#, csharp-format
+msgid ""
+"Failed to convert {0}:\n"
+"{1}"
+msgstr ""
+"Не вдалося конвертувати {0}:\n"
+"{1}"
+
+#: MainWindow.cs:759 MainWindow.cs:1032
+msgid "Conversion Error"
+msgstr "Помилка конвертації"
+
+#: MainWindow.cs:780
+#, csharp-format
+msgid "Processed {0} image."
+msgid_plural "Processed {0} images."
+msgstr[0] "Оброблено {0} зображення."
+msgstr[1] "Оброблено {0} зображення."
+msgstr[2] "Оброблено {0} зображень."
+
+#: MainWindow.cs:783
 #, csharp-format
 msgid "{0} converted"
 msgstr "{0} перетворено"
 
-#: ..\..\MainWindow.cs:691
+#: MainWindow.cs:787
+#, csharp-format
+msgid "{0} skipped"
+msgstr "{0} пропущено"
+
+#: MainWindow.cs:791
 #, csharp-format
 msgid "{0} failed"
 msgstr "{0} не вдалося"
 
-#: ..\..\MainWindow.cs:1672
-#, csharp-format
-msgid "{0} file failed to load"
-msgid_plural "{0} files failed to load"
-msgstr[0] "Не вдалося завантажити {0} файл"
-msgstr[1] "Не вдалося завантажити {0} файли"
-msgstr[2] "Не вдалося завантажити {0} файлів"
+#: MainWindow.cs:795
+msgid ", "
+msgstr ", "
 
-#: ..\..\MainWindow.cs:1551
+#: MainWindow.cs:799
+msgid "Cancelled."
+msgstr "Скасовано."
+
+#: MainWindow.cs:805 MainWindow.cs:1023
+msgid "Conversion Complete"
+msgstr "Конвертацію завершено"
+
+#: MainWindow.cs:811
+msgid "No images to convert. Add some images first."
+msgstr "Немає зображень для конвертації. Спочатку додайте зображення."
+
+#: MainWindow.cs:811
+msgid "Nothing to convert"
+msgstr "Немає що конвертувати"
+
+#: MainWindow.cs:876
+msgid "Creating multi-size ICO..."
+msgstr "Створення багаторозмірного ICO..."
+
+#: MainWindow.cs:893
+#, csharp-format
+msgid "Multi-size ICO created: {0}"
+msgstr "Створено багаторозмірний ICO: {0}"
+
+#: MainWindow.cs:896
+#, csharp-format
+msgid ""
+"Multi-size ICO created successfully:\n"
+"{0}"
+msgstr ""
+"Багаторозмірний ICO успішно створено:\n"
+"{0}"
+
+#: MainWindow.cs:896
+msgid "ICO Created"
+msgstr "ICO створено"
+
+#: MainWindow.cs:905
+#, csharp-format
+msgid ""
+"Failed to create multi-size ICO:\n"
+"{0}"
+msgstr ""
+"Не вдалося створити багаторозмірний ICO:\n"
+"{0}"
+
+#: MainWindow.cs:905 MainWindow.cs:971 MainWindow.cs:1587 MainWindow.cs:1640
+#: MainWindow.cs:1646 MainWindow.cs:1819 Program.cs:42 Program.cs:107
+#: Utils/Config.cs:68
+msgid "Error"
+msgstr "Помилка"
+
+#: MainWindow.cs:938
+msgid ""
+"ICO and GIF can't be fitted to a file size, and no other format is enabled.\n"
+"Please enable at least one more target format in Settings."
+msgstr ""
+"ICO та GIF не можна підігнати під розмір файлу, а інших форматів не "
+"ввімкнено.\n"
+"Будь ласка, увімкніть у налаштуваннях хоча б ще один цільовий формат."
+
+#: MainWindow.cs:939 MainWindow.cs:980
+msgid "No fit found"
+msgstr "Підхожий варіант не знайдено"
+
+#: MainWindow.cs:948
+msgid "Fitting..."
+msgstr "Підгонка..."
+
+#: MainWindow.cs:948
+msgid "Looking for the best fit..."
+msgstr "Пошук найкращого варіанта..."
+
+#: MainWindow.cs:960
+#, csharp-format
+msgid "Checking {0} ({1}/{2})..."
+msgstr "Перевірка {0} ({1}/{2})..."
+
+#: MainWindow.cs:971
+#, csharp-format
+msgid ""
+"Failed to analyze the image:\n"
+"{0}"
+msgstr ""
+"Не вдалося проаналізувати зображення:\n"
+"{0}"
+
+#: MainWindow.cs:979
+#, csharp-format
+msgid ""
+"None of the enabled formats can bring this image under {0} KB.\n"
+"Try a larger size, a smaller width, or enabling more formats in Settings."
+msgstr ""
+"Жоден із увімкнених форматів не може зменшити це зображення до {0} КБ.\n"
+"Спробуйте вказати більший розмір, меншу ширину або увімкніть більше форматів "
+"у налаштуваннях."
+
+#: MainWindow.cs:1020 Program.cs:319
+#, csharp-format
+msgid "Converted: {0}"
+msgstr "Конвертовано: {0}"
+
+#: MainWindow.cs:1023
+#, csharp-format
+msgid ""
+"Image converted successfully:\n"
+"{0}"
+msgstr ""
+"Зображення успішно сконвертовано:\n"
+"{0}"
+
+#: MainWindow.cs:1066
+msgid "The user manual file could not be found."
+msgstr "Файл посібника користувача не знайдено."
+
+#: MainWindow.cs:1066
+msgid "User Manual"
+msgstr "Посібник користувача"
+
+#: MainWindow.cs:1079 Services/SicUIFactory.cs:48 Services/UpdateService.cs:127
+#: Services/UpdateService.cs:139
+msgid "Unable to check for updates. Please try again later."
+msgstr "Неможливо перевірити оновлення. Спробуйте пізніше."
+
+#: MainWindow.cs:1260
+#, csharp-format
+msgid "Preset applied: {0}"
+msgstr "Застосовано передустановку: {0}"
+
+#: MainWindow.cs:1423
+msgid "There are images in the queue. Are you sure you want to exit?"
+msgstr "У черзі є зображення. Ви дійсно хочете вийти?"
+
+#: MainWindow.cs:1424
+msgid "Confirm Exit"
+msgstr "Підтвердження виходу"
+
+#: MainWindow.cs:1487
+msgid "Clipboard Content Detected"
+msgstr "Виявлено вміст буфера обміну"
+
+#: MainWindow.cs:1532
+#, csharp-format
+msgid "The clipboard contains an image file. Add it to the queue?"
+msgid_plural "The clipboard contains {0} image files. Add them to the queue?"
+msgstr[0] ""
+"У буфері обміну міститься {0} файл зображення. Додати його до черги?"
+msgstr[1] "У буфері обміну міститься {0} файли зображень. Додати їх до черги?"
+msgstr[2] "У буфері обміну міститься {0} файлів зображень. Додати їх до черги?"
+
+#: MainWindow.cs:1544
+msgid "The clipboard contains an image. Add it to the queue?"
+msgstr "У буфері обміну міститься зображення. Додати його до черги?"
+
+#: MainWindow.cs:1550
+#, csharp-format
+msgid ""
+"The clipboard contains a link:\n"
+"{0}\n"
+"\n"
+"Download the image and add it to the queue?"
+msgstr ""
+"У буфері обміну міститься посилання:\n"
+"{0}\n"
+"\n"
+"Завантажити зображення й додати його до черги?"
+
+#: MainWindow.cs:1584
+msgid "Added image from clipboard"
+msgstr "Додано зображення з буфера обміну"
+
+#: MainWindow.cs:1587
+#, csharp-format
+msgid ""
+"Failed to load clipboard image:\n"
+"{0}"
+msgstr ""
+"Не вдалося завантажити зображення з буфера обміну:\n"
+"{0}"
+
+#: MainWindow.cs:1603
+msgid ""
+"The pasted text is not a valid link.\n"
+"Links must start with http:// or https://."
+msgstr ""
+"Вставлений текст не є дійсним посиланням.\n"
+"Посилання мають починатися з http:// або https://."
+
+#: MainWindow.cs:1611
+msgid "Downloading..."
+msgstr "Завантаження..."
+
+#: MainWindow.cs:1611
+msgid "Downloading image..."
+msgstr "Завантаження зображення..."
+
+#: MainWindow.cs:1620
+#, csharp-format
+msgid "Downloading image... {0}%"
+msgstr "Завантаження зображення... {0}%"
+
+#: MainWindow.cs:1622
+#, csharp-format
+msgid "Downloading image... ({0} KB)"
+msgstr "Завантаження зображення... ({0} кБ)"
+
+#: MainWindow.cs:1632
+#, csharp-format
+msgid "Added {0} from URL"
+msgstr "Додано {0} за посиланням"
+
+#: MainWindow.cs:1639
+msgid "The link does not point to a supported image."
+msgstr "Посилання не вказує на підтримуване зображення."
+
+#: MainWindow.cs:1646
+#, csharp-format
+msgid ""
+"Failed to load image from URL:\n"
+"{0}"
+msgstr ""
+"Не вдалося завантажити зображення за посиланням:\n"
+"{0}"
+
+#: MainWindow.cs:1686
 #, csharp-format
 msgid ""
 "{0} file is stored in the cloud and needs to be downloaded first.\n"
@@ -91,7 +899,20 @@ msgstr[2] ""
 "{0} файлів зберігаються у хмарі й їх потрібно спочатку завантажити.\n"
 "Завантажити їх?"
 
-#: ..\..\MainWindow.cs:1668
+#: MainWindow.cs:1690
+msgid "Cloud Files"
+msgstr "Хмарні файли"
+
+#: MainWindow.cs:1711
+msgid "Loading..."
+msgstr "Завантаження..."
+
+#: MainWindow.cs:1711 MainWindow.cs:1733
+#, csharp-format
+msgid "Loading images ({0}/{1})..."
+msgstr "Завантаження зображень ({0}/{1})..."
+
+#: MainWindow.cs:1785
 #, csharp-format
 msgid "{0} image loaded"
 msgid_plural "{0} images loaded"
@@ -99,36 +920,531 @@ msgstr[0] "Завантажено {0} зображення"
 msgstr[1] "Завантажено {0} зображення"
 msgstr[2] "Завантажено {0} зображень"
 
-#: ..\..\FitToSizeResultsDialog.cs:51 ..\..\Models\ImageItem.cs:24
+#: MainWindow.cs:1789
 #, csharp-format
-msgid "{0} KB"
-msgstr "{0} кБ"
+msgid "{0} cloud-only file skipped"
+msgid_plural "{0} cloud-only files skipped"
+msgstr[0] "{0} файл, що зберігається тільки в хмарі, пропущено"
+msgstr[1] "{0} файли, що зберігаються тільки в хмарі, пропущено"
+msgstr[2] "{0} файлів, що зберігаються тільки в хмарі, пропущено"
 
-#: ..\..\FitToSizeResultsDialog.cs:52 ..\..\Models\ImageItem.cs:25
+#: MainWindow.cs:1793
 #, csharp-format
-msgid "{0} MB"
-msgstr "{0} МБ"
+msgid "{0} file failed to load"
+msgid_plural "{0} files failed to load"
+msgstr[0] "Не вдалося завантажити {0} файл"
+msgstr[1] "Не вдалося завантажити {0} файли"
+msgstr[2] "Не вдалося завантажити {0} файлів"
 
-#: ..\..\Utils\ConfigSerializer.cs:257
+#: MainWindow.cs:1799
+msgid "Errors:"
+msgstr "Помилки:"
+
+#: MainWindow.cs:1804
 #, csharp-format
-msgid "{0} preset couldn't be used and was removed."
-msgid_plural "{0} presets couldn't be used and were removed."
-msgstr[0] "{0} передустановку не вдалося використати, і її видалено."
-msgstr[1] "{0} передустановки не вдалося використати, і їх видалено."
-msgstr[2] "{0} передустановок не вдалося використати, і їх видалено."
+msgid "...and {0} more"
+msgstr "...і ще {0}"
 
-#: ..\..\Utils\ConfigSerializer.cs:261
+#: MainWindow.cs:1809
+msgid "Add Images"
+msgstr "Додати зображення"
+
+#: MainWindow.cs:1819
 #, csharp-format
-msgid "{0} preset in {1} couldn't be used and was removed."
-msgid_plural "{0} presets in {1} couldn't be used and were removed."
-msgstr[0] ""
-"{0} передустановку у файлі {1} не вдалося використати, і її видалено."
-msgstr[1] ""
-"{0} передустановки у файлі {1} не вдалося використати, і їх видалено."
-msgstr[2] ""
-"{0} передустановок у файлі {1} не вдалося використати, і їх видалено."
+msgid ""
+"Failed to load image:\n"
+"{0}\n"
+"{1}"
+msgstr ""
+"Не вдалося завантажити зображення:\n"
+"{0}\n"
+"{1}"
 
-#: ..\..\Utils\ConfigSerializer.cs:249
+#: MainWindow.cs:1840
+msgid "File Already Exists"
+msgstr "Файл вже існує"
+
+#: MainWindow.cs:1842
+#, csharp-format
+msgid ""
+"The file \"{0}\" already exists.\n"
+"What would you like to do?"
+msgstr ""
+"Файл «{0}» вже існує.\n"
+"Що ви хочете зробити?"
+
+#: MainWindow.cs:1843
+msgid "Overwrite"
+msgstr "Перезаписати"
+
+#: MainWindow.cs:1844
+msgid "Rename"
+msgstr "Перейменувати"
+
+#: MainWindow.cs:1845
+msgid "Skip"
+msgstr "Пропустити"
+
+#: ManagePresetsDialog.cs:26
+msgid "Manage Presets"
+msgstr "Керування передустановками"
+
+#: ManagePresetsDialog.cs:32
+msgid "Pre&sets:"
+msgstr "&Передустановки:"
+
+#: ManagePresetsDialog.cs:35
+msgid "&Edit..."
+msgstr "&Редагувати..."
+
+#: ManagePresetsDialog.cs:143
+#, csharp-format
+msgid "Remove the preset \"{0}\"?"
+msgstr "Видалити передустановку «{0}»?"
+
+#: ManagePresetsDialog.cs:144
+msgid "Remove Preset"
+msgstr "Видалити передустановку"
+
+#: Models/ImageItem.cs:16
+#, csharp-format
+msgid "{0} ({1}, {2}, {3})"
+msgstr "{0} ({1}, {2}, {3})"
+
+#: PresetDialog.cs:43
+msgid "Edit Preset"
+msgstr "Редагувати передустановку"
+
+#: PresetDialog.cs:43
+msgid "Add Preset"
+msgstr "Додати передустановку"
+
+#: PresetDialog.cs:49
+msgid "&Name:"
+msgstr "&Назва:"
+
+#: PresetDialog.cs:55
+msgid "Keep proportions"
+msgstr "Зберігати пропорції"
+
+#: PresetDialog.cs:55
+msgid "Crop"
+msgstr "Обрізка"
+
+#: PresetDialog.cs:60
+msgid ""
+"With Keep proportions, fill in one size to scale every image to it, or both "
+"to fit images inside that box."
+msgstr ""
+"У режимі «Зберігати пропорції» вкажіть один розмір, щоб привести до нього "
+"кожне зображення, або обидва, щоб вписати зображення в цю рамку."
+
+#: PresetDialog.cs:167 PresetDialog.cs:171
+msgid "Please enter a name for the preset."
+msgstr "Введіть назву передустановки."
+
+#: PresetDialog.cs:168
+#, csharp-format
+msgid "A preset name can be at most {0} characters long."
+msgstr "Назва передустановки може містити не більше ніж {0} символів."
+
+#: PresetDialog.cs:169
+msgid ""
+"A preset name can't contain tabs, line breaks or other control characters."
+msgstr ""
+"Назва передустановки не може містити табуляцій, розривів рядків та інших "
+"керівних символів."
+
+#: PresetDialog.cs:170
+#, csharp-format
+msgid "A preset named \"{0}\" already exists."
+msgstr "Передустановка з назвою «{0}» вже існує."
+
+#: PresetDialog.cs:179
+msgid "Invalid name"
+msgstr "Недопустима назва"
+
+#: Program.cs:41
+#, csharp-format
+msgid ""
+"An unexpected error occurred:\n"
+"{0}\n"
+"\n"
+"The application will continue running."
+msgstr ""
+"Сталася непередбачена помилка:\n"
+"{0}\n"
+"\n"
+"Програма продовжить роботу."
+
+#: Program.cs:62
+msgid "SIC! is already running. Press Alt+Tab to switch to it."
+msgstr "SIC! уже запущено. Натисніть Alt+Tab, щоб перейти до нього."
+
+#: Program.cs:80
+#, csharp-format
+msgid "Fatal error: {0}"
+msgstr "Критична помилка: {0}"
+
+#: Program.cs:107
+msgid "Unable to start the program up. Please contact the developer."
+msgstr "Не вдалося запустити програму. Будь ласка, зверніться до розробника."
+
+#: Program.cs:149
+#, csharp-format
+msgid ""
+"Warning! The output folder \"{0}\" no longer exists. Using default folder."
+msgstr ""
+"Увага! Папка призначення «{0}» більше не існує. Використовується папка за "
+"замовчуванням."
+
+#: Program.cs:165
+msgid "Path to the source image file or a URL"
+msgstr "Шлях до вихідного файлу зображення або посилання"
+
+#: Program.cs:166
+msgid "Path for the converted image (format inferred from extension)"
+msgstr ""
+"Шлях для конвертованого зображення (формат визначається за розширенням)"
+
+#: Program.cs:167
+msgid "Target format (e.g. jpg, png, webp). Used when --output is omitted."
+msgstr ""
+"Цільовий формат (наприклад, jpg, png, webp). Використовується, коли параметр "
+"--output не вказано."
+
+#: Program.cs:168
+msgid "Resize dimensions as WxH, Wx, or xH (e.g. 128x128, 128x, x128)"
+msgstr "Розміри у форматі ШxВ, Шx або xВ (наприклад, 128x128, 128x, x128)"
+
+#: Program.cs:169
+msgid "Use crop mode (scale to cover, then center-crop to exact dimensions)"
+msgstr ""
+"Режим обрізки (масштабувати з заповненням, потім обрізати по центру до "
+"точних розмірів)"
+
+#: Program.cs:170
+msgid ""
+"Name of a saved preset to convert with. --output, --format, --resize and --"
+"crop override the matching part of it."
+msgstr ""
+"Назва збереженої передустановки для конвертації. --output, --format, --"
+"resize і --crop мають перевагу над відповідною її частиною."
+
+#: Program.cs:172
+msgid "SIC! — Simple Image Converter"
+msgstr "SIC! — Простий конвертер зображень"
+
+#: Program.cs:194
+#, csharp-format
+msgid "File not found: {0}"
+msgstr "Файл не знайдено: {0}"
+
+#: Program.cs:205
+#, csharp-format
+msgid "Unknown preset: {0}"
+msgstr "Невідома передустановка: {0}"
+
+#: Program.cs:207
+msgid "There are no saved presets."
+msgstr "Збережених передустановок немає."
+
+#: Program.cs:210
+msgid "Available presets:"
+msgstr "Доступні передустановки:"
+
+#: Program.cs:224
+msgid "Output path must have a file extension (e.g. .jpg, .png)"
+msgstr ""
+"Шлях призначення повинен містити розширення файлу (наприклад, .jpg, .png)"
+
+#: Program.cs:233
+msgid "Either --output, --format or --preset must be specified."
+msgstr "Необхідно вказати --output, --format або --preset."
+
+#: Program.cs:239
+#, csharp-format
+msgid "Unsupported format: {0}"
+msgstr "Непідтримуваний формат: {0}"
+
+#: Program.cs:240
+#, csharp-format
+msgid "Supported formats: {0}"
+msgstr "Підтримувані формати: {0}"
+
+#: Program.cs:268
+#, csharp-format
+msgid ""
+"Invalid resize format: {0}. Use WxH, Wx, xH, or W (e.g. 128x128, 128x, x128, "
+"128)"
+msgstr ""
+"Недопустимий формат зміни розміру: {0}. Використовуйте ШxВ, Шx, xВ або Ш "
+"(наприклад, 128x128, 128x, x128, 128)"
+
+#: Program.cs:277
+#, csharp-format
+msgid "Invalid width value: {0}"
+msgstr "Недопустиме значення ширини: {0}"
+
+#: Program.cs:281
+#, csharp-format
+msgid "Invalid height value: {0}"
+msgstr "Недопустиме значення висоти: {0}"
+
+#: Program.cs:285
+#, csharp-format
+msgid "Invalid resize format: {0}. At least one dimension is required."
+msgstr ""
+"Недопустимий формат зміни розміру: {0}. Необхідно вказати хоча б один вимір."
+
+#: Program.cs:297
+msgid "Crop mode requires both width and height (e.g. --resize 128x128 --crop)"
+msgstr ""
+"Режим обрізки потребує і ширину, і висоту (наприклад, --resize 128x128 --"
+"crop)"
+
+#: Program.cs:308
+#, csharp-format
+msgid "Skipped: {0} is already in {1} format."
+msgstr "Пропущено: {0} вже у форматі {1}."
+
+#: Program.cs:323
+#, csharp-format
+msgid "Conversion failed: {0}"
+msgstr "Помилка конвертації: {0}"
+
+#: Services/PresetDescriber.cs:18
+#, csharp-format
+msgid "{0}, crop to {1}x{2}"
+msgstr "{0}, обрізка до {1}x{2}"
+
+#: Services/PresetDescriber.cs:19
+#, csharp-format
+msgid "{0}, fit inside {1}x{2}"
+msgstr "{0}, вписати в {1}x{2}"
+
+#: Services/PresetDescriber.cs:20
+#, csharp-format
+msgid "{0}, width {1}"
+msgstr "{0}, ширина {1}"
+
+#: Services/PresetDescriber.cs:21
+#, csharp-format
+msgid "{0}, height {1}"
+msgstr "{0}, висота {1}"
+
+#: Services/PresetDescriber.cs:30
+#, csharp-format
+msgid "{0}: {1}"
+msgstr "{0}: {1}"
+
+#: Services/ResizeErrorDescriber.cs:25
+#, csharp-format
+msgid "Crop mode requires a valid width (1–{0})."
+msgstr "Режим обрізки потребує допустиму ширину (1–{0})."
+
+#: Services/ResizeErrorDescriber.cs:27
+#, csharp-format
+msgid "Crop mode requires a valid height (1–{0})."
+msgstr "Режим обрізки потребує допустиму висоту (1–{0})."
+
+#: Services/ResizeErrorDescriber.cs:27 Services/ResizeErrorDescriber.cs:31
+msgid "Invalid height"
+msgstr "Недопустима висота"
+
+#: Services/ResizeErrorDescriber.cs:29
+#, csharp-format
+msgid "The width must be a whole number from 1 to {0}, or left empty."
+msgstr "Ширина має бути цілим числом від 1 до {0} або залишатися порожньою."
+
+#: Services/ResizeErrorDescriber.cs:31
+#, csharp-format
+msgid "The height must be a whole number from 1 to {0}, or left empty."
+msgstr "Висота має бути цілим числом від 1 до {0} або залишатися порожньою."
+
+#: Services/ResizeErrorDescriber.cs:32
+#, csharp-format
+msgid "Please enter at least one valid dimension (1–{0})."
+msgstr "Будь ласка, вкажіть хоча б один допустимий вимір (1–{0})."
+
+#: Services/ResizeErrorDescriber.cs:32
+msgid "Invalid dimensions"
+msgstr "Недопустимі розміри"
+
+#: Services/SicUIFactory.cs:41
+#, csharp-format
+msgid ""
+"The update was downloaded to \"{0}\", but SIC! doesn't know how to run it. "
+"Please run it yourself."
+msgstr ""
+"Оновлення завантажено до «{0}», але SIC! не може його запустити. Запустіть "
+"його самостійно."
+
+#: Services/SicUIFactory.cs:44 Services/UpdateService.cs:111
+msgid "Your current version is up to date."
+msgstr "Ваша поточна версія є актуальною."
+
+#: Services/SicUIFactory.cs:46 Services/UpdateService.cs:119
+msgid "The latest available update was previously skipped."
+msgstr "Останнє доступне оновлення було раніше пропущено."
+
+#: Services/SicUIFactory.cs:56
+#, csharp-format
+msgid ""
+"The update could not be downloaded:\n"
+"{0}"
+msgstr ""
+"Не вдалося завантажити оновлення:\n"
+"{0}"
+
+#: SettingsDialog.cs:42
+msgid "Settings"
+msgstr "Налаштування"
+
+#: SettingsDialog.cs:48
+msgid "&Language:"
+msgstr "&Мова:"
+
+#: SettingsDialog.cs:50
+msgid "Confirm on exit with non-empty &queue"
+msgstr "Підтверджу&вати вихід при непорожній черзі"
+
+#: SettingsDialog.cs:51
+msgid "Check for &updates on startup"
+msgstr "Перевіряти &оновлення під час запуску"
+
+#: SettingsDialog.cs:52
+msgid "Check for updates in the back&ground:"
+msgstr "Перевіряти оновлення у &фоні:"
+
+#: SettingsDialog.cs:53
+msgid "Once a day"
+msgstr "Раз на день"
+
+#: SettingsDialog.cs:53
+msgid "Every 3 days"
+msgstr "Раз на 3 дні"
+
+#: SettingsDialog.cs:53
+msgid "Once a week"
+msgstr "Раз на тиждень"
+
+#: SettingsDialog.cs:53
+msgid "Once a month"
+msgstr "Раз на місяць"
+
+#: SettingsDialog.cs:53
+msgid "Never"
+msgstr "Ніколи"
+
+#: SettingsDialog.cs:63
+msgid "General"
+msgstr "Загальні"
+
+#: SettingsDialog.cs:67
+msgid "Output &Folder:"
+msgstr "Папка &призначення:"
+
+#: SettingsDialog.cs:70
+msgid "&Reset"
+msgstr "&Скинути"
+
+#: SettingsDialog.cs:71
+msgid "&Save converted images in the same folder as the original"
+msgstr "Зберігати перетворені зображення в тій &же теці, що й оригінал"
+
+#: SettingsDialog.cs:72
+msgid "&Detect images in clipboard"
+msgstr "Ви&значати зображення в буфері обміну"
+
+#: SettingsDialog.cs:75
+msgid "&Target formats to show in the list"
+msgstr "&Цільові формати для показу в списку"
+
+#: SettingsDialog.cs:87
+msgid "Images"
+msgstr "Зображення"
+
+#: SettingsDialog.cs:134
+msgid "System"
+msgstr "Системна"
+
+#: SettingsDialog.cs:185
+msgid "Select output folder for converted images"
+msgstr "Виберіть папку призначення для конвертованих зображень"
+
+#: SettingsDialog.cs:205
+msgid "The selected folder does not exist. Please choose an existing folder."
+msgstr "Вибрана папка не існує. Будь ласка, виберіть наявну папку."
+
+#: SettingsDialog.cs:206
+msgid "Folder Not Found"
+msgstr "Папку не знайдено"
+
+#: SettingsDialog.cs:215
+msgid "Please show at least one target format."
+msgstr "Будь ласка, виберіть хоча б один цільовий формат для показу."
+
+#: SettingsDialog.cs:216
+msgid "No Formats Selected"
+msgstr "Формати не вибрано"
+
+#: UpdateAvailableDialog.cs:18
+msgid "&Install Update"
+msgstr "&Встановити оновлення"
+
+#: UpdateAvailableDialog.cs:19
+msgid "&Skip This Version"
+msgstr "&Пропустити цю версію"
+
+#: UpdateAvailableDialog.cs:20
+msgid "&Remind Me Later"
+msgstr "&Нагадати пізніше"
+
+#: UpdateAvailableDialog.cs:21
+msgid "Release &notes:"
+msgstr "Примітки до в&ипуску:"
+
+#: UpdateAvailableDialog.cs:34
+msgid "A new version of SIC! is available"
+msgstr "Доступна нова версія SIC!"
+
+#: UpdateAvailableDialog.cs:39
+#, csharp-format
+msgid ""
+"SIC! {0} is available. You have {1}. Would you like to download and install "
+"it now?"
+msgstr ""
+"Доступна SIC! {0}. У вас встановлено {1}. Завантажити й встановити її зараз?"
+
+#: UpdateAvailableDialog.cs:41
+msgid "This is a critical update, so it can't be skipped."
+msgstr "Це критичне оновлення, тому його не можна пропустити."
+
+#: Utils/ConfigSerializer.cs:196
+#, csharp-format
+msgid ""
+"SIC! couldn't read the settings file {0}: {1} It started with the default "
+"settings, and changes won't be saved this session."
+msgstr ""
+"SIC! не вдалося прочитати файл налаштувань {0}: {1} Програму запущено з "
+"налаштуваннями за замовчуванням, і зміни в цьому сеансі не буде збережено."
+
+#: Utils/ConfigSerializer.cs:238
+#, csharp-format
+msgid ""
+"SIC! couldn't make a copy of the file ({0}), so it was left as it is, and "
+"changes won't be saved this session."
+msgstr ""
+"SIC! не вдалося зробити копію файлу ({0}), тому його залишено як є, і зміни "
+"в цьому сеансі не буде збережено."
+
+#: Utils/ConfigSerializer.cs:244
+#, csharp-format
+msgid "A copy of the original file was saved as {0}."
+msgstr "Копію початкового файлу збережено як {0}."
+
+#: Utils/ConfigSerializer.cs:256
 #, csharp-format
 msgid "{0} setting in {1} had an invalid value and was reset to its default."
 msgid_plural ""
@@ -143,1204 +1459,26 @@ msgstr[2] ""
 "{0} параметрів у файлі {1} мали неприпустимі значення, і їх скинуто до "
 "значень за замовчуванням."
 
-#: ..\..\MainWindow.cs:689
+#: Utils/ConfigSerializer.cs:264
 #, csharp-format
-msgid "{0} skipped"
-msgstr "{0} пропущено"
+msgid "{0} preset couldn't be used and was removed."
+msgid_plural "{0} presets couldn't be used and were removed."
+msgstr[0] "{0} передустановку не вдалося використати, і її видалено."
+msgstr[1] "{0} передустановки не вдалося використати, і їх видалено."
+msgstr[2] "{0} передустановок не вдалося використати, і їх видалено."
 
-#: ..\..\Services\PresetDescriber.cs:18
+#: Utils/ConfigSerializer.cs:268
 #, csharp-format
-msgid "{0}, crop to {1}x{2}"
-msgstr "{0}, обрізка до {1}x{2}"
-
-#: ..\..\Services\PresetDescriber.cs:19
-#, csharp-format
-msgid "{0}, fit inside {1}x{2}"
-msgstr "{0}, вписати в {1}x{2}"
-
-#: ..\..\Services\PresetDescriber.cs:21
-#, csharp-format
-msgid "{0}, height {1}"
-msgstr "{0}, висота {1}"
-
-#: ..\..\Services\PresetDescriber.cs:20
-#, csharp-format
-msgid "{0}, width {1}"
-msgstr "{0}, ширина {1}"
-
-#: ..\..\Services\PresetDescriber.cs:30
-#, csharp-format
-msgid "{0}: {1}"
-msgstr "{0}: {1}"
-
-#: ..\..\FitToSizeResultsDialog.cs:38 ..\..\Models\ImageItem.cs:19
-#, csharp-format
-msgid "{0}x{1}"
-msgstr "{0}x{1}"
-
-#: ..\..\MainWindow.cs:313
-msgid "&About SIC!..."
-msgstr "&Про SIC!..."
-
-#: ..\..\Utils\PresetMenuBuilder.cs:45
-msgid "&Add Preset..."
-msgstr "&Додати передустановку..."
-
-#: ..\..\IcoPresetDialog.Designer.cs:135
-#: ..\..\ManagePresetsDialog.Designer.cs:80
-msgid "&Add..."
-msgstr "&Додати..."
-
-#: ..\..\AddFolderDialog.Designer.cs:83 ..\..\SettingsDialog.Designer.cs:231
-msgid "&Browse..."
-msgstr "О&гляд..."
-
-#: ..\..\AddUrlDialog.Designer.cs:76
-#: ..\..\FitToSizeResultsDialog.Designer.cs:81
-#: ..\..\AddFolderDialog.Designer.cs:126 ..\..\AddSizeDialog.Designer.cs:76
-#: ..\..\FitToSizeDialog.Designer.cs:117 ..\..\IcoPresetDialog.Designer.cs:164
-#: ..\..\ProgressDialog.Designer.cs:83 ..\..\PresetDialog.Designer.cs:216
-#: ..\..\SettingsDialog.Designer.cs:304
-msgid "&Cancel"
-msgstr "С&касувати"
-
-#: ..\..\ManagePresetsDialog.Designer.cs:106
-msgid "&Close"
-msgstr "&Закрити"
-
-#: ..\..\MainWindow.cs:292
-msgid "&Convert"
-msgstr "&Конвертувати"
-
-#: ..\..\AboutDialog.Designer.cs:98
-msgid "&Copy Info"
-msgstr "&Копіювати інформацію"
-
-#: ..\..\MainWindow.Designer.cs:288
-msgid "&Crop"
-msgstr "О&брізка"
-
-#: ..\..\SettingsDialog.Designer.cs:260
-msgid "&Detect images in clipboard"
-msgstr "Ви&значати зображення в буфері обміну"
-
-#: ..\..\MainWindow.cs:311
-msgid "&Donate..."
-msgstr "По&жертвувати..."
-
-#: ..\..\MainWindow.cs:282
-msgid "&Edit"
-msgstr "&Редагування"
-
-#: ..\..\ManagePresetsDialog.Designer.cs:88
-msgid "&Edit..."
-msgstr "&Редагувати..."
-
-#: ..\..\IcoPresetDialog.Designer.cs:91
-msgid "&Favicon"
-msgstr "&Фавікон"
-
-#: ..\..\MainWindow.cs:267
-msgid "&File"
-msgstr "&Файл"
-
-#: ..\..\MainWindow.cs:300
-msgid "&Fit to File Size..."
-msgstr "Підігнати під &розмір файлу..."
-
-#: ..\..\AddFolderDialog.Designer.cs:66
-msgid "&Folder:"
-msgstr "&Папка:"
-
-#: ..\..\MainWindow.Designer.cs:221 ..\..\PresetDialog.Designer.cs:178
-msgid "&Height:"
-msgstr "&Висота:"
-
-#: ..\..\MainWindow.cs:306
-msgid "&Help"
-msgstr "&Довідка"
-
-#: ..\..\MainWindow.Designer.cs:279
-msgid "&Keep proportions"
-msgstr "&Зберігати пропорції"
-
-#: ..\..\SettingsDialog.Designer.cs:118
-msgid "&Language:"
-msgstr "&Мова:"
-
-#: ..\..\FitToSizeDialog.Designer.cs:81
-msgid "&Limit width (keeps proportions)"
-msgstr "&Обмежити ширину (пропорції зберігаються)"
-
-#: ..\..\AddUrlDialog.Designer.cs:51
-msgid "&Link:"
-msgstr "&Посилання:"
-
-#: ..\..\Utils\PresetMenuBuilder.cs:46
-msgid "&Manage Presets..."
-msgstr "&Керування передустановками..."
-
-#: ..\..\PresetDialog.Designer.cs:95
-msgid "&Name:"
-msgstr "&Назва:"
-
-#: ..\..\AddUrlDialog.Designer.cs:67 ..\..\AddSizeDialog.Designer.cs:67
-#: ..\..\AddFolderDialog.Designer.cs:117 ..\..\FitToSizeDialog.Designer.cs:108
-#: ..\..\AboutDialog.Designer.cs:117 ..\..\IcoPresetDialog.Designer.cs:155
-#: ..\..\PresetDialog.Designer.cs:207 ..\..\SettingsDialog.Designer.cs:293
-msgid "&OK"
-msgstr "&ОК"
-
-#: ..\..\Utils\PresetMenuBuilder.cs:33
-msgid "&Presets"
-msgstr "&Передустановки"
-
-#: ..\..\IcoPresetDialog.Designer.cs:145 ..\..\MainWindow.cs:286
-#: ..\..\ManagePresetsDialog.Designer.cs:97
-msgid "&Remove"
-msgstr "В&идалити"
-
-#: ..\..\SettingsDialog.Designer.cs:240
-msgid "&Reset"
-msgstr "&Скинути"
-
-#: ..\..\SettingsDialog.Designer.cs:250
-msgid "&Save converted images in the same folder as the original"
-msgstr "Зберігати перетворені зображення в тій &же теці, що й оригінал"
-
-#: ..\..\MainWindow.cs:275
-msgid "&Settings..."
-msgstr "&Налаштування..."
-
-#: ..\..\SettingsDialog.Designer.cs:271
-msgid "&Target formats to show in the list"
-msgstr "&Цільові формати для показу в списку"
-
-#: ..\..\MainWindow.Designer.cs:202 ..\..\PresetDialog.Designer.cs:159
-msgid "&Width:"
-msgstr "&Ширина:"
-
-#: ..\..\AboutDialog.cs:18
-#, csharp-format
-msgid "© {0} Oire Software"
-msgstr "© {0} Oire Software"
-
-#: ..\..\MainWindow.cs:470 ..\..\MainWindow.cs:1645 ..\..\MainWindow.cs:1711
-#, csharp-format
-msgid "1 image in queue"
-msgid_plural "{0} images in queue"
-msgstr[0] "{0} зображення в черзі"
-msgstr[1] "{0} зображення в черзі"
-msgstr[2] "{0} зображень у черзі"
-
-#: ..\..\Utils\ConfigSerializer.cs:236
-#, csharp-format
-msgid "A copy of the original file was saved as {0}."
-msgstr "Копію початкового файлу збережено як {0}."
-
-#: ..\..\PresetDialog.cs:125
-#, csharp-format
-msgid "A preset name can be at most {0} characters long."
-msgstr "Назва передустановки може містити не більше ніж {0} символів."
-
-#: ..\..\PresetDialog.cs:126
-msgid ""
-"A preset name can't contain tabs, line breaks or other control characters."
-msgstr ""
-"Назва передустановки не може містити табуляцій, розривів рядків та інших "
-"керівних символів."
-
-#: ..\..\PresetDialog.cs:127
-#, csharp-format
-msgid "A preset named \"{0}\" already exists."
-msgstr "Передустановка з назвою «{0}» вже існує."
-
-#: ..\..\AboutDialog.cs:16
-msgid "About SIC!"
-msgstr "Про SIC!"
-
-#: ..\..\MainWindow.cs:268
-msgid "Add &Image..."
-msgstr "Додати &зображення..."
-
-#: ..\..\MainWindow.cs:270
-msgid "Add F&older..."
-msgstr "Додати &папку..."
-
-#: ..\..\AddFolderDialog.cs:32
-msgid "Add Folder"
-msgstr "Додати папку"
-
-#: ..\..\MainWindow.cs:272
-msgid "Add Image by &Link..."
-msgstr "Додати зображення за п&осиланням..."
-
-#: ..\..\AddUrlDialog.cs:15
-msgid "Add Image by Link"
-msgstr "Додати зображення за посиланням"
-
-#: ..\..\MainWindow.cs:1687
-msgid "Add Images"
-msgstr "Додати зображення"
-
-#: ..\..\PresetDialog.cs:38
-msgid "Add Preset"
-msgstr "Додати передустановку"
-
-#: ..\..\AddSizeDialog.cs:18
-msgid "Add Size"
-msgstr "Додати розмір"
-
-#: ..\..\MainWindow.cs:368
-msgid "Add your images here"
-msgstr "Додайте сюди свої зображення"
-
-#: ..\..\MainWindow.cs:1497
-#, csharp-format
-msgid "Added {0} from URL"
-msgstr "Додано {0} за посиланням"
-
-#: ..\..\MainWindow.cs:1442
-msgid "Added image from clipboard"
-msgstr "Додано зображення з буфера обміну"
-
-#: ..\..\MainWindow.cs:391
-msgid "All files"
-msgstr "Усі файли"
-
-#: ..\..\AddFolderDialog.cs:10
-msgid "All supported images"
-msgstr "Усі підтримувані зображення"
-
-#: ..\..\MainWindow.cs:278
-msgid "Alt+F4"
-msgstr "Alt+F4"
-
-#: ..\..\Program.cs:53
-#, csharp-format
-msgid ""
-"An unexpected error occurred:\n"
-"{0}\n"
-"\n"
-"The application will continue running."
-msgstr ""
-"Сталася непередбачена помилка:\n"
-"{0}\n"
-"\n"
-"Програма продовжить роботу."
-
-#: ..\..\IcoPresetDialog.Designer.cs:100
-msgid "Application &Icon"
-msgstr "Зна&чок застосунку"
-
-#: ..\..\Program.cs:228
-msgid "Available presets:"
-msgstr "Доступні передустановки:"
-
-#: ..\..\AddFolderDialog.cs:18
-msgid "AVIF images (*.avif)"
-msgstr "Зображення AVIF (*.avif)"
-
-#: ..\..\AddFolderDialog.cs:15
-msgid "BMP images (*.bmp)"
-msgstr "Зображення BMP (*.bmp)"
-
-#: ..\..\FitToSizeResultsDialog.Designer.cs:55
-msgid "C&hoose a result to convert to:"
-msgstr "&Виберіть результат для конвертації:"
-
-#: ..\..\IcoPresetDialog.Designer.cs:108
-msgid "C&ustom"
-msgstr "Корист&увацький"
-
-#: ..\..\MainWindow.cs:695
-msgid "Cancelled."
-msgstr "Скасовано."
-
-#: ..\..\SettingsDialog.Designer.cs:146
-msgid "Check for &updates on startup"
-msgstr "Перевіряти &оновлення під час запуску"
-
-#: ..\..\MainWindow.cs:309
-msgid "Check for &Updates..."
-msgstr "Перевірити &оновлення..."
-
-#: ..\..\SettingsDialog.Designer.cs:156
-msgid "Check for updates in the back&ground:"
-msgstr "Перевіряти оновлення у &фоні:"
-
-#: ..\..\MainWindow.cs:853
-#, csharp-format
-msgid "Checking {0} ({1}/{2})..."
-msgstr "Перевірка {0} ({1}/{2})..."
-
-#: ..\..\MainWindow.cs:1350
-msgid "Clipboard Content Detected"
-msgstr "Виявлено вміст буфера обміну"
-
-#: ..\..\MainWindow.cs:1554
-msgid "Cloud Files"
-msgstr "Хмарні файли"
-
-#: ..\..\FitToSizeResultsDialog.Designer.cs:72
-msgid "Con&vert"
-msgstr "&Конвертувати"
-
-#: ..\..\MainWindow.cs:1305
-msgid "Confirm Exit"
-msgstr "Підтвердження виходу"
-
-#: ..\..\SettingsDialog.Designer.cs:136
-msgid "Confirm on exit with non-empty &queue"
-msgstr "Підтверджу&вати вихід при непорожній черзі"
-
-#: ..\..\MainWindow.cs:702 ..\..\MainWindow.cs:936
-msgid "Conversion Complete"
-msgstr "Конвертацію завершено"
-
-#: ..\..\MainWindow.cs:653 ..\..\MainWindow.cs:944
-msgid "Conversion Error"
-msgstr "Помилка конвертації"
-
-#: ..\..\Program.cs:340
-#, csharp-format
-msgid "Conversion failed: {0}"
-msgstr "Помилка конвертації: {0}"
-
-#: ..\..\MainWindow.cs:295 ..\..\MainWindow.Designer.cs:269
-msgid "Convert &All"
-msgstr "Конвертувати &все"
-
-#: ..\..\MainWindow.cs:293 ..\..\MainWindow.Designer.cs:259
-msgid "Convert &Selected"
-msgstr "Конвертувати в&ибране"
-
-#: ..\..\MainWindow.cs:933 ..\..\Program.cs:336
-#, csharp-format
-msgid "Converted: {0}"
-msgstr "Конвертовано: {0}"
-
-#: ..\..\MainWindow.cs:605
-#, csharp-format
-msgid "Converting {0} ({1}/{2})..."
-msgstr "Конвертація {0} ({1}/{2})..."
-
-#: ..\..\MainWindow.cs:589 ..\..\MainWindow.cs:607 ..\..\MainWindow.cs:762
-#: ..\..\MainWindow.cs:766 ..\..\MainWindow.cs:911 ..\..\MainWindow.cs:912
-#: ..\..\MainWindow.cs:916
-msgid "Converting..."
-msgstr "Конвертація..."
-
-#: ..\..\AboutDialog.cs:42
-msgid "Copied!"
-msgstr "Скопійовано!"
-
-#: ..\..\MainWindow.cs:298
-msgid "Create Multi-size &ICO..."
-msgstr "Створити багаторозмірний &ICO..."
-
-#: ..\..\IcoPresetDialog.cs:28
-msgid "Create Multi-size ICO"
-msgstr "Створити багаторозмірний ICO"
-
-#: ..\..\MainWindow.cs:761
-msgid "Creating multi-size ICO..."
-msgstr "Створення багаторозмірного ICO..."
-
-#: ..\..\PresetDialog.cs:45
-msgid "Crop"
-msgstr "Обрізка"
-
-#: ..\..\Services\ResizeErrorDescriber.cs:27
-#, csharp-format
-msgid "Crop mode requires a valid height (1–{0})."
-msgstr "Режим обрізки потребує допустиму висоту (1–{0})."
-
-#: ..\..\Services\ResizeErrorDescriber.cs:25
-#, csharp-format
-msgid "Crop mode requires a valid width (1–{0})."
-msgstr "Режим обрізки потребує допустиму ширину (1–{0})."
-
-#: ..\..\Program.cs:315
-msgid "Crop mode requires both width and height (e.g. --resize 128x128 --crop)"
-msgstr ""
-"Режим обрізки потребує і ширину, і висоту (наприклад, --resize 128x128 --"
-"crop)"
-
-#: ..\..\MainWindow.cs:275
-msgid "Ctrl+,"
-msgstr "Ctrl+,"
-
-#: ..\..\MainWindow.cs:298
-msgid "Ctrl+Alt+F5"
-msgstr "Ctrl+Alt+F5"
-
-#: ..\..\MainWindow.cs:300
-msgid "Ctrl+Alt+Shift+F5"
-msgstr "Ctrl+Alt+Shift+F5"
-
-#: ..\..\MainWindow.cs:272
-msgid "Ctrl+L"
-msgstr "Ctrl+L"
-
-#: ..\..\MainWindow.cs:268
-msgid "Ctrl+N"
-msgstr "Ctrl+N"
-
-#: ..\..\MainWindow.cs:311
-msgid "Ctrl+Shift+D"
-msgstr "Ctrl+Shift+D"
-
-#: ..\..\MainWindow.cs:288
-msgid "Ctrl+Shift+Del"
-msgstr "Ctrl+Shift+Del"
-
-#: ..\..\MainWindow.cs:295
-msgid "Ctrl+Shift+F5"
-msgstr "Ctrl+Shift+F5"
-
-#: ..\..\MainWindow.cs:270
-msgid "Ctrl+Shift+N"
-msgstr "Ctrl+Shift+N"
-
-#: ..\..\MainWindow.cs:286
-msgid "Del"
-msgstr "Del"
-
-#: ..\..\MainWindow.Designer.cs:135 ..\..\MainWindow.cs:360
-msgid "Dimensions"
-msgstr "Розміри"
-
-#: ..\..\MainWindow.cs:1471
-msgid "Downloading image..."
-msgstr "Завантаження зображення..."
-
-#: ..\..\MainWindow.cs:1484
-#, csharp-format
-msgid "Downloading image... ({0} KB)"
-msgstr "Завантаження зображення... ({0} кБ)"
-
-#: ..\..\MainWindow.cs:1481
-#, csharp-format
-msgid "Downloading image... {0}%"
-msgstr "Завантаження зображення... {0}%"
-
-#: ..\..\MainWindow.cs:1472
-msgid "Downloading..."
-msgstr "Завантаження..."
-
-#: ..\..\MainWindow.cs:278
-msgid "E&xit"
-msgstr "В&ихід"
-
-#: ..\..\PresetDialog.cs:38
-msgid "Edit Preset"
-msgstr "Редагувати передустановку"
-
-#: ..\..\Program.cs:251
-msgid "Either --output, --format or --preset must be specified."
-msgstr "Необхідно вказати --output, --format або --preset."
-
-#: ..\..\MainWindow.cs:794 ..\..\MainWindow.cs:863 ..\..\MainWindow.cs:1445
-#: ..\..\MainWindow.cs:1504 ..\..\MainWindow.cs:1509 ..\..\MainWindow.cs:1697
-#: ..\..\Utils\Config.cs:68 ..\..\Program.cs:54 ..\..\Program.cs:102
-msgid "Error"
-msgstr "Помилка"
-
-#: ..\..\MainWindow.cs:1677
-msgid "Errors:"
-msgstr "Помилки:"
-
-#: ..\..\SettingsDialog.cs:126
-msgid "Every 3 days"
-msgstr "Раз на 3 дні"
-
-#: ..\..\IcoPresetDialog.cs:84
-msgid "Existing size"
-msgstr "Розмір вже існує"
-
-#: ..\..\MainWindow.cs:307
-msgid "F1"
-msgstr "F1"
-
-#: ..\..\MainWindow.cs:293
-msgid "F5"
-msgstr "F5"
-
-#: ..\..\MainWindow.cs:652 ..\..\MainWindow.cs:793 ..\..\MainWindow.cs:943
-msgid "Failed"
-msgstr "Помилка"
-
-#: ..\..\MainWindow.cs:863
-#, csharp-format
-msgid ""
-"Failed to analyze the image:\n"
-"{0}"
-msgstr ""
-"Не вдалося проаналізувати зображення:\n"
-"{0}"
-
-#: ..\..\MainWindow.cs:653 ..\..\MainWindow.cs:944
-#, csharp-format
-msgid ""
-"Failed to convert {0}:\n"
-"{1}"
-msgstr ""
-"Не вдалося конвертувати {0}:\n"
-"{1}"
-
-#: ..\..\MainWindow.cs:794
-#, csharp-format
-msgid ""
-"Failed to create multi-size ICO:\n"
-"{0}"
-msgstr ""
-"Не вдалося створити багаторозмірний ICO:\n"
-"{0}"
-
-#: ..\..\MainWindow.cs:1445
-#, csharp-format
-msgid ""
-"Failed to load clipboard image:\n"
-"{0}"
-msgstr ""
-"Не вдалося завантажити зображення з буфера обміну:\n"
-"{0}"
-
-#: ..\..\MainWindow.cs:1509
-#, csharp-format
-msgid ""
-"Failed to load image from URL:\n"
-"{0}"
-msgstr ""
-"Не вдалося завантажити зображення за посиланням:\n"
-"{0}"
-
-#: ..\..\MainWindow.cs:1697
-#, csharp-format
-msgid ""
-"Failed to load image:\n"
-"{0}\n"
-"{1}"
-msgstr ""
-"Не вдалося завантажити зображення:\n"
-"{0}\n"
-"{1}"
-
-#: ..\..\Program.cs:98
-#, csharp-format
-msgid "Fatal error: {0}"
-msgstr "Критична помилка: {0}"
-
-#: ..\..\AddFolderDialog.Designer.cs:90
-msgid "Fi&lter:"
-msgstr "Фі&льтр:"
-
-#: ..\..\MainWindow.cs:1720
-msgid "File Already Exists"
-msgstr "Файл вже існує"
-
-#: ..\..\MainWindow.Designer.cs:131 ..\..\MainWindow.cs:358
-msgid "File Name"
-msgstr "Ім'я файлу"
-
-#: ..\..\Program.cs:212
-#, csharp-format
-msgid "File not found: {0}"
-msgstr "Файл не знайдено: {0}"
-
-#: ..\..\FitToSizeDialog.cs:20
-msgid "Fit to File Size"
-msgstr "Підігнати під розмір файлу"
-
-#: ..\..\FitToSizeResultsDialog.cs:25
-msgid "Fit to File Size — Results"
-msgstr "Підігнати під розмір файлу — результати"
-
-#: ..\..\MainWindow.cs:836
-msgid "Fitting..."
-msgstr "Підгонка..."
-
-#: ..\..\SettingsDialog.cs:204
-msgid "Folder Not Found"
-msgstr "Папку не знайдено"
-
-#: ..\..\MainWindow.Designer.cs:133 ..\..\MainWindow.cs:359
-msgid "Format"
-msgstr "Формат"
-
-#: ..\..\SettingsDialog.Designer.cs:86
-msgid "General"
-msgstr "Загальні"
-
-#: ..\..\AddFolderDialog.cs:17
-msgid "GIF images (*.gif)"
-msgstr "Зображення GIF (*.gif)"
-
-#: ..\..\AboutDialog.Designer.cs:88
-msgid "GitHub Repository"
-msgstr "Репозиторій GitHub"
-
-#: ..\..\AddFolderDialog.cs:19
-msgid "HEIC images (*.heic, *.heif)"
-msgstr "Зображення HEIC (*.heic, *.heif)"
-
-#: ..\..\MainWindow.cs:822
-msgid ""
-"ICO and GIF can't be fitted to a file size, and no other format is enabled.\n"
-"Please enable at least one more target format in Settings."
-msgstr ""
-"ICO та GIF не можна підігнати під розмір файлу, а інших форматів не "
-"ввімкнено.\n"
-"Будь ласка, увімкніть у налаштуваннях хоча б ще один цільовий формат."
-
-#: ..\..\MainWindow.cs:786
-msgid "ICO Created"
-msgstr "ICO створено"
-
-#: ..\..\AddFolderDialog.cs:14
-msgid "ICO icons (*.ico)"
-msgstr "Значки ICO (*.ico)"
-
-#: ..\..\MainWindow.cs:936
-#, csharp-format
-msgid ""
-"Image converted successfully:\n"
-"{0}"
-msgstr ""
-"Зображення успішно сконвертовано:\n"
-"{0}"
-
-#: ..\..\MainWindow.cs:391
-msgid "Image files"
-msgstr "Файли зображень"
-
-#: ..\..\SettingsDialog.Designer.cs:175
-msgid "Images"
-msgstr "Зображення"
-
-#: ..\..\AddFolderDialog.Designer.cs:107
-msgid "Include &All Subfolders"
-msgstr "Включити &всі підпапки"
-
-#: ..\..\Services\ResizeErrorDescriber.cs:32
-msgid "Invalid dimensions"
-msgstr "Недопустимі розміри"
-
-#: ..\..\Services\ResizeErrorDescriber.cs:27
-#: ..\..\Services\ResizeErrorDescriber.cs:31
-msgid "Invalid height"
-msgstr "Недопустима висота"
-
-#: ..\..\Program.cs:299
-#, csharp-format
-msgid "Invalid height value: {0}"
-msgstr "Недопустиме значення висоти: {0}"
-
-#: ..\..\AddUrlDialog.cs:35 ..\..\MainWindow.cs:1461
-msgid "Invalid link"
-msgstr "Недопустиме посилання"
-
-#: ..\..\PresetDialog.cs:136
-msgid "Invalid name"
-msgstr "Недопустима назва"
-
-#: ..\..\Program.cs:303
-#, csharp-format
-msgid "Invalid resize format: {0}. At least one dimension is required."
-msgstr ""
-"Недопустимий формат зміни розміру: {0}. Необхідно вказати хоча б один вимір."
-
-#: ..\..\Program.cs:286
-#, csharp-format
-msgid ""
-"Invalid resize format: {0}. Use WxH, Wx, xH, or W (e.g. 128x128, 128x, x128, "
-"128)"
-msgstr ""
-"Недопустимий формат зміни розміру: {0}. Використовуйте ШxВ, Шx, xВ або Ш "
-"(наприклад, 128x128, 128x, x128, 128)"
-
-#: ..\..\FitToSizeDialog.cs:50
-msgid "Invalid size"
-msgstr "Недопустимий розмір"
-
-#: ..\..\AddSizeDialog.cs:33
-msgid "Invalid Size"
-msgstr "Недопустимий розмір"
-
-#: ..\..\FitToSizeDialog.cs:68 ..\..\Services\ResizeErrorDescriber.cs:25
-#: ..\..\Services\ResizeErrorDescriber.cs:29
-msgid "Invalid width"
-msgstr "Недопустима ширина"
-
-#: ..\..\Program.cs:295
-#, csharp-format
-msgid "Invalid width value: {0}"
-msgstr "Недопустиме значення ширини: {0}"
-
-#: ..\..\AddFolderDialog.cs:11
-msgid "JPEG images (*.jpg, *.jpeg)"
-msgstr "Зображення JPEG (*.jpg, *.jpeg)"
-
-#: ..\..\PresetDialog.cs:45
-msgid "Keep proportions"
-msgstr "Зберігати пропорції"
-
-#: ..\..\MainWindow.cs:1575 ..\..\MainWindow.cs:1599
-#, csharp-format
-msgid "Loading images ({0}/{1})..."
-msgstr "Завантаження зображень ({0}/{1})..."
-
-#: ..\..\MainWindow.cs:1576
-msgid "Loading..."
-msgstr "Завантаження..."
-
-#: ..\..\MainWindow.cs:835
-msgid "Looking for the best fit..."
-msgstr "Пошук найкращого варіанта..."
-
-#: ..\..\ManagePresetsDialog.cs:28
-msgid "Manage Presets"
-msgstr "Керування передустановками"
-
-#: ..\..\FitToSizeDialog.Designer.cs:90
-msgid "Maximum &width (px):"
-msgstr "Максимальна &ширина (px):"
-
-#: ..\..\FitToSizeDialog.Designer.cs:65
-msgid "Maximum file size (&KB):"
-msgstr "Максимальний розмір файлу (&КБ):"
-
-#: ..\..\MainWindow.cs:786
-#, csharp-format
-msgid ""
-"Multi-size ICO created successfully:\n"
-"{0}"
-msgstr ""
-"Багаторозмірний ICO успішно створено:\n"
-"{0}"
-
-#: ..\..\MainWindow.cs:783
-#, csharp-format
-msgid "Multi-size ICO created: {0}"
-msgstr "Створено багаторозмірний ICO: {0}"
-
-#: ..\..\Program.cs:188
-msgid ""
-"Name of a saved preset to convert with. --output, --format, --resize and --"
-"crop override the matching part of it."
-msgstr ""
-"Назва збереженої передустановки для конвертації. --output, --format, --"
-"resize і --crop мають перевагу над відповідною її частиною."
-
-#: ..\..\SettingsDialog.cs:129
-msgid "Never"
-msgstr "Ніколи"
-
-#: ..\..\MainWindow.cs:823 ..\..\MainWindow.cs:873
-msgid "No fit found"
-msgstr "Підхожий варіант не знайдено"
-
-#: ..\..\AddFolderDialog.cs:65
-msgid "No folder selected"
-msgstr "Папку не вибрано"
-
-#: ..\..\MainWindow.cs:531
-msgid "No format selected"
-msgstr "Формат не вибрано"
-
-#: ..\..\SettingsDialog.cs:215
-msgid "No Formats Selected"
-msgstr "Формати не вибрано"
-
-#: ..\..\MainWindow.cs:415
-msgid "No images found"
-msgstr "Зображення не знайдено"
-
-#: ..\..\MainWindow.cs:708
-msgid "No images to convert. Add some images first."
-msgstr "Немає зображень для конвертації. Спочатку додайте зображення."
-
-#: ..\..\AddUrlDialog.cs:26
-msgid "No link entered"
-msgstr "Посилання не вказано"
-
-#: ..\..\MainWindow.cs:415
-msgid "No matching images found in the selected folder."
-msgstr "У вибраній папці не знайдено відповідних зображень."
-
-#: ..\..\Utils\PresetMenuBuilder.cs:36
-msgid "No presets yet"
-msgstr "Передустановок поки немає"
-
-#: ..\..\IcoPresetDialog.cs:126
-msgid "No Sizes"
-msgstr "Немає розмірів"
-
-#: ..\..\MainWindow.cs:872
-#, csharp-format
-msgid ""
-"None of the enabled formats can bring this image under {0} KB.\n"
-"Try a larger size, a smaller width, or enabling more formats in Settings."
-msgstr ""
-"Жоден із увімкнених форматів не може зменшити це зображення до {0} КБ.\n"
-"Спробуйте вказати більший розмір, меншу ширину або увімкніть більше форматів "
-"у налаштуваннях."
-
-#: ..\..\MainWindow.cs:708
-msgid "Nothing to convert"
-msgstr "Немає що конвертувати"
-
-#: ..\..\AboutDialog.Designer.cs:78
-msgid "Oire Software"
-msgstr "Oire Software"
-
-#: ..\..\SettingsDialog.cs:125
-msgid "Once a day"
-msgstr "Раз на день"
-
-#: ..\..\SettingsDialog.cs:128
-msgid "Once a month"
-msgstr "Раз на місяць"
-
-#: ..\..\SettingsDialog.cs:127
-msgid "Once a week"
-msgstr "Раз на тиждень"
-
-#: ..\..\SettingsDialog.Designer.cs:212
-msgid "Output &Folder:"
-msgstr "Папка &призначення:"
-
-#: ..\..\MainWindow.cs:560 ..\..\Program.cs:161
-msgid "Output Folder Not Found"
-msgstr "Папку призначення не знайдено"
-
-#: ..\..\Program.cs:242
-msgid "Output path must have a file extension (e.g. .jpg, .png)"
-msgstr ""
-"Шлях призначення повинен містити розширення файлу (наприклад, .jpg, .png)"
-
-#: ..\..\MainWindow.cs:1748
-msgid "Overwrite"
-msgstr "Перезаписати"
-
-#: ..\..\Program.cs:184
-msgid "Path for the converted image (format inferred from extension)"
-msgstr ""
-"Шлях для конвертованого зображення (формат визначається за розширенням)"
-
-#: ..\..\Program.cs:183
-msgid "Path to the source image file or a URL"
-msgstr "Шлях до вихідного файлу зображення або посилання"
-
-#: ..\..\IcoPresetDialog.cs:125
-msgid "Please add at least one size to the list."
-msgstr "Будь ласка, додайте до списку хоча б один розмір."
-
-#: ..\..\AddUrlDialog.cs:26
-msgid "Please enter a link."
-msgstr "Будь ласка, введіть посилання."
-
-#: ..\..\FitToSizeDialog.cs:49
-msgid "Please enter a maximum file size in KB (a whole number of at least 1)."
-msgstr ""
-"Будь ласка, введіть максимальний розмір файлу в КБ (ціле число не менше 1)."
-
-#: ..\..\PresetDialog.cs:124 ..\..\PresetDialog.cs:128
-msgid "Please enter a name for the preset."
-msgstr "Введіть назву передустановки."
-
-#: ..\..\AddSizeDialog.cs:32
-#, csharp-format
-msgid "Please enter a number between {0} and {1}."
-msgstr "Введіть число від {0} до {1}."
-
-#: ..\..\AddUrlDialog.cs:34
-msgid "Please enter a valid link starting with http:// or https://."
-msgstr "Введіть допустиме посилання, що починається з http:// або https://."
-
-#: ..\..\FitToSizeDialog.cs:67
-#, csharp-format
-msgid "Please enter a valid maximum width (1–{0})."
-msgstr "Будь ласка, введіть допустиму максимальну ширину (1–{0})."
-
-#: ..\..\Services\ResizeErrorDescriber.cs:32
-#, csharp-format
-msgid "Please enter at least one valid dimension (1–{0})."
-msgstr "Будь ласка, вкажіть хоча б один допустимий вимір (1–{0})."
-
-#: ..\..\AddFolderDialog.cs:65
-msgid "Please select a folder."
-msgstr "Будь ласка, виберіть папку."
-
-#: ..\..\MainWindow.cs:531
-msgid "Please select a target format."
-msgstr "Будь ласка, виберіть цільовий формат."
-
-#: ..\..\SettingsDialog.cs:214
-msgid "Please show at least one target format."
-msgstr "Будь ласка, виберіть хоча б один цільовий формат для показу."
-
-#: ..\..\ProgressDialog.cs:17 ..\..\ProgressDialog.Designer.cs:62
-msgid "Please wait..."
-msgstr "Будь ласка, зачекайте..."
-
-#: ..\..\AddFolderDialog.cs:12
-msgid "PNG images (*.png)"
-msgstr "Зображення PNG (*.png)"
-
-#: ..\..\IcoPresetDialog.Designer.cs:70
-msgid "Pre&set:"
-msgstr "Пере&дустановка:"
-
-#: ..\..\ManagePresetsDialog.Designer.cs:60
-msgid "Pre&sets:"
-msgstr "&Передустановки:"
-
-#: ..\..\MainWindow.cs:588
-msgid "Preparing to convert..."
-msgstr "Підготовка до конвертації..."
-
-#: ..\..\MainWindow.cs:1163
-#, csharp-format
-msgid "Preset applied: {0}"
-msgstr "Застосовано передустановку: {0}"
-
-#: ..\..\MainWindow.cs:684
-#, csharp-format
-msgid "Processed {0} image."
-msgid_plural "Processed {0} images."
-msgstr[0] "Оброблено {0} зображення."
-msgstr[1] "Оброблено {0} зображення."
-msgstr[2] "Оброблено {0} зображень."
-
-#: ..\..\MainWindow.cs:307
-msgid "Read User &Manual"
-msgstr "По&сібник користувача"
-
-#: ..\..\MainWindow.Designer.cs:305 ..\..\MainWindow.cs:481
-#: ..\..\MainWindow.cs:514 ..\..\MainWindow.cs:790 ..\..\MainWindow.cs:859
-#: ..\..\MainWindow.cs:940 ..\..\MainWindow.cs:1499 ..\..\MainWindow.cs:1506
-#: ..\..\MainWindow.cs:1510
-msgid "Ready"
-msgstr "Готово"
-
-#: ..\..\MainWindow.cs:288
-msgid "Remove &All"
-msgstr "Видалити &все"
-
-#: ..\..\ManagePresetsDialog.cs:107
-msgid "Remove Preset"
-msgstr "Видалити передустановку"
-
-#: ..\..\ManagePresetsDialog.cs:106
-#, csharp-format
-msgid "Remove the preset \"{0}\"?"
-msgstr "Видалити передустановку «{0}»?"
-
-#: ..\..\MainWindow.cs:1749
-msgid "Rename"
-msgstr "Перейменувати"
-
-#: ..\..\MainWindow.Designer.cs:172 ..\..\PresetDialog.Designer.cs:130
-msgid "Resi&ze"
-msgstr "Змінити ро&змір"
-
-#: ..\..\MainWindow.Designer.cs:181 ..\..\PresetDialog.Designer.cs:139
-msgid "Resize &Mode:"
-msgstr "Ре&жим зміни розміру:"
-
-#: ..\..\Program.cs:186
-msgid "Resize dimensions as WxH, Wx, or xH (e.g. 128x128, 128x, x128)"
-msgstr "Розміри у форматі ШxВ, Шx або xВ (наприклад, 128x128, 128x, x128)"
-
-#: ..\..\AddFolderDialog.cs:46
-msgid "Select folder containing images"
-msgstr "Виберіть папку із зображеннями"
-
-#: ..\..\MainWindow.cs:390
-msgid "Select images to add"
-msgstr "Виберіть зображення для додавання"
-
-#: ..\..\SettingsDialog.cs:174
-msgid "Select output folder for converted images"
-msgstr "Виберіть папку призначення для конвертованих зображень"
-
-#: ..\..\SettingsDialog.cs:26
-msgid "Settings"
-msgstr "Налаштування"
-
-#: ..\..\MainWindow.cs:313
-msgid "Shift+F1"
-msgstr "Shift+F1"
-
-#: ..\..\AddSizeDialog.Designer.cs:51
-msgid "Si&ze (16–512):"
-msgstr "Ро&змір (від 16 до 512):"
-
-#: ..\..\IcoPresetDialog.Designer.cs:116
-msgid "Si&zes:"
-msgstr "Ро&зміри:"
-
-#: ..\..\AboutDialog.Designer.cs:57 ..\..\Program.cs:190
-msgid "SIC! — Simple Image Converter"
-msgstr "SIC! — Простий конвертер зображень"
-
-#: ..\..\Utils\ConfigSerializer.cs:231
-#, csharp-format
-msgid ""
-"SIC! couldn't make a copy of the file ({0}), so it was left as it is, and "
-"changes won't be saved this session."
-msgstr ""
-"SIC! не вдалося зробити копію файлу ({0}), тому його залишено як є, і зміни "
-"в цьому сеансі не буде збережено."
-
-#: ..\..\Utils\ConfigSerializer.cs:307
-#, csharp-format
-msgid ""
-"SIC! couldn't read the old settings file {0}: {1} It started with the "
-"default settings, and changes won't be saved this session."
-msgstr ""
-"SIC! не вдалося прочитати старий файл налаштувань {0}: {1} Програму запущено "
-"з налаштуваннями за замовчуванням, і зміни в цьому сеансі не буде збережено."
-
-#: ..\..\Utils\ConfigSerializer.cs:189
-#, csharp-format
-msgid ""
-"SIC! couldn't read the settings file {0}: {1} It started with the default "
-"settings, and changes won't be saved this session."
-msgstr ""
-"SIC! не вдалося прочитати файл налаштувань {0}: {1} Програму запущено з "
-"налаштуваннями за замовчуванням, і зміни в цьому сеансі не буде збережено."
-
-#: ..\..\Program.cs:74
-msgid "SIC! is already running. Press Alt+Tab to switch to it."
-msgstr "SIC! уже запущено. Натисніть Alt+Tab, щоб перейти до нього."
-
-#: ..\..\MainWindow.Designer.cs:137 ..\..\MainWindow.cs:361
-msgid "Size"
-msgstr "Розмір"
-
-#: ..\..\IcoPresetDialog.cs:83
-#, csharp-format
-msgid "Size {0} is already in the list."
-msgstr "Розмір {0} вже у списку."
-
-#: ..\..\MainWindow.cs:1750
-msgid "Skip"
-msgstr "Пропустити"
-
-#: ..\..\MainWindow.cs:633
-msgid "Skipped"
-msgstr "Пропущено"
-
-#: ..\..\MainWindow.cs:614
-msgid "Skipped (same format)"
-msgstr "Пропущено (той самий формат)"
-
-#: ..\..\Program.cs:326
-#, csharp-format
-msgid "Skipped: {0} is already in {1} format."
-msgstr "Пропущено: {0} вже у форматі {1}."
-
-#: ..\..\MainWindow.cs:993 ..\..\Services\UpdateService.cs:108
-#: ..\..\Services\UpdateService.cs:116 ..\..\Services\UpdateService.cs:124
-#: ..\..\Services\UpdateService.cs:136
-msgid "Software Update"
-msgstr "Оновлення програмного забезпечення"
-
-#: ..\..\MainWindow.Designer.cs:139 ..\..\MainWindow.cs:362
-msgid "Status"
-msgstr "Стан"
-
-#: ..\..\Program.cs:258
-#, csharp-format
-msgid "Supported formats: {0}"
-msgstr "Підтримувані формати: {0}"
-
-#: ..\..\SettingsDialog.cs:75
-msgid "System"
-msgstr "Системна"
-
-#: ..\..\MainWindow.Designer.cs:155 ..\..\PresetDialog.Designer.cs:112
-msgid "Target &Format:"
-msgstr "Цільовий &формат:"
-
-#: ..\..\Program.cs:185
-msgid "Target format (e.g. jpg, png, webp). Used when --output is omitted."
-msgstr ""
-"Цільовий формат (наприклад, jpg, png, webp). Використовується, коли параметр "
-"--output не вказано."
-
-#: ..\..\MainWindow.cs:1398
-#, csharp-format
-msgid ""
-"The clipboard contains a link:\n"
-"{0}\n"
-"\n"
-"Download the image and add it to the queue?"
-msgstr ""
-"У буфері обміну міститься посилання:\n"
-"{0}\n"
-"\n"
-"Завантажити зображення й додати його до черги?"
-
-#: ..\..\MainWindow.cs:1379
-#, csharp-format
-msgid "The clipboard contains an image file. Add it to the queue?"
-msgid_plural "The clipboard contains {0} image files. Add them to the queue?"
+msgid "{0} preset in {1} couldn't be used and was removed."
+msgid_plural "{0} presets in {1} couldn't be used and were removed."
 msgstr[0] ""
-"У буфері обміну міститься {0} файл зображення. Додати його до черги?"
-msgstr[1] "У буфері обміну міститься {0} файли зображень. Додати їх до черги?"
-msgstr[2] "У буфері обміну міститься {0} файлів зображень. Додати їх до черги?"
+"{0} передустановку у файлі {1} не вдалося використати, і її видалено."
+msgstr[1] ""
+"{0} передустановки у файлі {1} не вдалося використати, і їх видалено."
+msgstr[2] ""
+"{0} передустановок у файлі {1} не вдалося використати, і їх видалено."
 
-#: ..\..\MainWindow.cs:1392
-msgid "The clipboard contains an image. Add it to the queue?"
-msgstr "У буфері обміну міститься зображення. Додати його до черги?"
-
-#: ..\..\MainWindow.cs:1738
-#, csharp-format
-msgid ""
-"The file \"{0}\" already exists.\n"
-"What would you like to do?"
-msgstr ""
-"Файл «{0}» вже існує.\n"
-"Що ви хочете зробити?"
-
-#: ..\..\Services\ResizeErrorDescriber.cs:31
-#, csharp-format
-msgid "The height must be a whole number from 1 to {0}, or left empty."
-msgstr "Висота має бути цілим числом від 1 до {0} або залишатися порожньою."
-
-#: ..\..\Services\UpdateService.cs:115
-msgid "The latest available update was previously skipped."
-msgstr "Останнє доступне оновлення було раніше пропущено."
-
-#: ..\..\MainWindow.cs:1503
-msgid "The link does not point to a supported image."
-msgstr "Посилання не вказує на підтримуване зображення."
-
-#: ..\..\MainWindow.cs:559 ..\..\Program.cs:160
-#, csharp-format
-msgid ""
-"The output folder \"{0}\" no longer exists. The default folder will be used."
-msgstr ""
-"Папка призначення «{0}» більше не існує. Буде використано папку за "
-"замовчуванням."
-
-#: ..\..\MainWindow.cs:1460
-msgid ""
-"The pasted text is not a valid link.\n"
-"Links must start with http:// or https://."
-msgstr ""
-"Вставлений текст не є дійсним посиланням.\n"
-"Посилання мають починатися з http:// або https://."
-
-#: ..\..\SettingsDialog.cs:203
-msgid "The selected folder does not exist. Please choose an existing folder."
-msgstr "Вибрана папка не існує. Будь ласка, виберіть наявну папку."
-
-#: ..\..\Utils\ConfigSerializer.cs:280
+#: Utils/ConfigSerializer.cs:287
 #, csharp-format
 msgid ""
 "The settings file {0} is damaged, and SIC! couldn't make a copy of it: {1} "
@@ -1351,7 +1489,7 @@ msgstr ""
 "Програму запущено з налаштуваннями за замовчуванням, файл залишено як є, і "
 "зміни в цьому сеансі не буде збережено."
 
-#: ..\..\Utils\ConfigSerializer.cs:286
+#: Utils/ConfigSerializer.cs:293
 #, csharp-format
 msgid ""
 "The settings file {0} is damaged, so SIC! started with the default settings. "
@@ -1360,98 +1498,57 @@ msgstr ""
 "Файл налаштувань {0} пошкоджено, тому SIC! запущено з налаштуваннями за "
 "замовчуванням. Копію пошкодженого файлу збережено як {1}."
 
-#: ..\..\MainWindow.cs:979
-msgid "The user manual file could not be found."
-msgstr "Файл посібника користувача не знайдено."
-
-#: ..\..\Services\ResizeErrorDescriber.cs:29
+#: Utils/ConfigSerializer.cs:314
 #, csharp-format
-msgid "The width must be a whole number from 1 to {0}, or left empty."
-msgstr "Ширина має бути цілим числом від 1 до {0} або залишатися порожньою."
+msgid ""
+"SIC! couldn't read the old settings file {0}: {1} It started with the "
+"default settings, and changes won't be saved this session."
+msgstr ""
+"SIC! не вдалося прочитати старий файл налаштувань {0}: {1} Програму запущено "
+"з налаштуваннями за замовчуванням, і зміни в цьому сеансі не буде збережено."
 
-#: ..\..\MainWindow.cs:1304
-msgid "There are images in the queue. Are you sure you want to exit?"
-msgstr "У черзі є зображення. Ви дійсно хочете вийти?"
-
-#: ..\..\Program.cs:225
-msgid "There are no saved presets."
-msgstr "Збережених передустановок немає."
-
-#: ..\..\AddFolderDialog.cs:16
-msgid "TIFF images (*.tif, *.tiff)"
-msgstr "Зображення TIFF (*.tif, *.tiff)"
-
-#: ..\..\MainWindow.cs:992 ..\..\Services\UpdateService.cs:123
-#: ..\..\Services\UpdateService.cs:135
-msgid "Unable to check for updates. Please try again later."
-msgstr "Неможливо перевірити оновлення. Спробуйте пізніше."
-
-#: ..\..\Utils\ConfigSerializer.cs:549
+#: Utils/ConfigSerializer.cs:557
 #, csharp-format
 msgid "Unable to save configuration: {0}"
 msgstr "Не вдалося зберегти конфігурацію: {0}"
 
-#: ..\..\Program.cs:102
-msgid "Unable to start the program up. Please contact the developer."
-msgstr "Не вдалося запустити програму. Будь ласка, зверніться до розробника."
+#: Utils/PresetMenuBuilder.cs:23
+msgid "&Presets"
+msgstr "&Передустановки"
 
-#: ..\..\Program.cs:223
+#: Utils/PresetMenuBuilder.cs:44
+msgid "No presets yet"
+msgstr "Передустановок поки немає"
+
+#: Utils/PresetMenuBuilder.cs:52
+msgid "&Add Preset..."
+msgstr "&Додати передустановку..."
+
+#: Utils/PresetMenuBuilder.cs:53
+msgid "&Manage Presets..."
+msgstr "&Керування передустановками..."
+
+#: Utils/ReleaseNotes.cs:31
 #, csharp-format
-msgid "Unknown preset: {0}"
-msgstr "Невідома передустановка: {0}"
+msgid "SIC! {0}"
+msgstr "SIC! {0}"
 
-#: ..\..\Program.cs:257
-#, csharp-format
-msgid "Unsupported format: {0}"
-msgstr "Непідтримуваний формат: {0}"
+#: Utils/ReleaseNotes.cs:34
+msgid "No release notes were published with this update."
+msgstr "Для цього оновлення примітки до випуску не опубліковано."
 
-#: ..\..\Program.cs:187
-msgid "Use crop mode (scale to cover, then center-crop to exact dimensions)"
-msgstr ""
-"Режим обрізки (масштабувати з заповненням, потім обрізати по центру до "
-"точних розмірів)"
+#~ msgid "Oire Software"
+#~ msgstr "Oire Software"
 
-#: ..\..\MainWindow.cs:979
-msgid "User Manual"
-msgstr "Посібник користувача"
+#~ msgid "Please wait..."
+#~ msgstr "Будь ласка, зачекайте..."
 
-#: ..\..\AboutDialog.Designer.cs:68
-msgid "Version"
-msgstr "Версія"
-
-#: ..\..\AboutDialog.cs:17
-#, csharp-format
-msgid "Version {0}"
-msgstr "Версія {0}"
-
-#: ..\..\Program.cs:167
-#, csharp-format
-msgid ""
-"Warning! The output folder \"{0}\" no longer exists. Using default folder."
-msgstr ""
-"Увага! Папка призначення «{0}» більше не існує. Використовується папка за "
-"замовчуванням."
-
-#: ..\..\AddFolderDialog.cs:13
-msgid "WebP images (*.webp)"
-msgstr "Зображення WebP (*.webp)"
-
-#: ..\..\PresetDialog.Designer.cs:197
-msgid ""
-"With Keep proportions, fill in one size to scale every image to it, or both "
-"to fit images inside that box."
-msgstr ""
-"У режимі «Зберігати пропорції» вкажіть один розмір, щоб привести до нього "
-"кожне зображення, або обидва, щоб вписати зображення в цю рамку."
-
-#: ..\..\Services\UpdateService.cs:107
-msgid "Your current version is up to date."
-msgstr "Ваша поточна версія є актуальною."
+#~ msgid "Version"
+#~ msgstr "Версія"
 
 #, csharp-format
 #~ msgid "Unable to load configuration: {0}"
 #~ msgstr "Не вдалося завантажити конфігурацію: {0}"
 
-#, fuzzy
 #~ msgid "Check for updates &every:"
 #~ msgstr "Перевірити &оновлення..."

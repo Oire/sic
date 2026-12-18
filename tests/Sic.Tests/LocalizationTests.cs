@@ -7,9 +7,8 @@ using static Oire.Sic.Utils.Localization;
 namespace Oire.Sic.Tests;
 
 /// <summary>
-/// Under <c>dotnet test</c> the catalog is named after the test host, so no translation ever
-/// loads: every assertion here is on English source text or on the culture chosen, never on a
-/// translated string.
+/// The language is reset to English for each test, so every assertion here is on English source
+/// text or on the culture chosen, never on a translated string.
 /// </summary>
 [Collection(StaticStateCollection.Name)]
 public sealed class LocalizationTests: StaticStateTestBase {

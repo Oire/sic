@@ -1,3 +1,4 @@
+using System.Runtime.Versioning;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using AwesomeAssertions;
@@ -59,7 +60,9 @@ public sealed class FileHelperTests: IDisposable {
         files.Should().Equal(png, jpg);
     }
 
+    // Access control lists are Windows', which SIC! runs on.
     [Fact]
+    [SupportedOSPlatform("windows")]
     public void EnumerateImageFiles_SkipsAnInaccessibleFolder() {
         var visible = Touch("a.png");
         var lockedFolder = Path.Combine(Root, "locked");

@@ -16,6 +16,21 @@ namespace Oire.Sic.Tests;
 /// </summary>
 [Collection(StaticStateCollection.Name)]
 public sealed partial class ConfigSerializerTests: StaticStateTestBase {
+    // Native AOT reads only the types described when SIC! is built, so a setting of a type the
+    // context leaves out would fail to load once published.
+    [Fact]
+    public void Options_DescribeEverySettingsType() {
+        var types = typeof(GeneralSettings).GetProperties()
+            .Where(property => property.CanRead && property.CanWrite)
+            .Select(property => property.PropertyType)
+            .Append(typeof(AppConfig))
+            .Append(typeof(ConversionPreset));
+
+        foreach (var type in types) {
+            ConfigSerializer.Options.Invoking(options => options.GetTypeInfo(type)).Should().NotThrow($"{type} has to be in ConfigJsonContext");
+        }
+    }
+
     private const string CustomFolder = @"C:\Out";
 
     /// <summary>A value for every setting, none of them the default, as raw JSON.</summary>

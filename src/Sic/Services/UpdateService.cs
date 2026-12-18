@@ -1,8 +1,8 @@
 using NetSparkleUpdater;
 using NetSparkleUpdater.Enums;
 using NetSparkleUpdater.SignatureVerifiers;
-using NetSparkleUpdater.UI.WinForms;
 using Serilog;
+using WxKit;
 using Oire.Sic.Utils;
 using Oire.Sic.Utils.Enums;
 using static Oire.Sic.Utils.Localization;
@@ -25,9 +25,13 @@ internal sealed class UpdateService: IDisposable {
     private bool _loopRunning;
     private bool _disposed;
 
-    public UpdateService() {
+    /// <summary>
+    /// Sets up the updater, whose windows open over <paramref name="owner"/>, and which closes it
+    /// once an update's installer is running.
+    /// </summary>
+    public UpdateService(Window owner) {
         _sparkle = new SparkleUpdater(App.AppcastUrl, new Ed25519Checker(SecurityMode.Strict, App.UpdatePublicKey)) {
-            UIFactory = new UIFactory(null),
+            UIFactory = new SicUIFactory(owner),
             RelaunchAfterUpdate = false,
             LogWriter = new SerilogSparkleLogWriter(),
             TmpDownloadFileNameWithExtension = $"sic-update-{Guid.NewGuid()}.exe",

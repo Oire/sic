@@ -3,6 +3,7 @@ using Oire.Sic.Models;
 using Oire.Sic.Services;
 using Oire.Sic.Utils;
 using Oire.Sic.Utils.Enums;
+using WxKit;
 using static Oire.Sic.Utils.Localization;
 using ImageConverter = Oire.Sic.Services.ImageConverter;
 using Serilog;
@@ -15,15 +16,10 @@ using LogLevel = Serilog.Events.LogEventLevel;
 namespace Oire.Sic;
 
 internal static class Program {
-    /// <summary>
-    /// The GUI's single-instance guard, held for the app's lifetime. Null in CLI mode, which may
-    /// run beside the GUI.
-    /// </summary>
-    internal static SingleInstanceGuard? InstanceGuard { get; private set; }
-
     [STAThread]
     static int Main(string[] args) {
         ConfigureLogging();
+        Bundled.LoadImageMagick();
 
         AppDomain.CurrentDomain.UnhandledException += (_, e) => {
             if (e.ExceptionObject is Exception ex) {
@@ -36,19 +32,11 @@ internal static class Program {
             e.SetObserved();
         };
 
-        // Swallow stray NullReferenceExceptions raised inside WinForms internals
-        // (notably ListView.WndProc / ListView.Unhook races with accessibility,
-        // dispinfo and item-removal notifications). For other UI-thread exceptions,
-        // log and keep the app alive with a non-fatal dialog rather than killing
-        // the process.
-        Application.ThreadException += (s, e) => {
-            if (IsWinFormsInternalNullReference(e.Exception)) {
-                Log.Warning(e.Exception, "Suppressed WinForms internal NullReferenceException in {Method}",
-                    e.Exception.TargetSite?.Name ?? "<unknown>");
-                return;
-            }
-
+        // For UI-thread exceptions, log and keep the app alive with a non-fatal dialog rather
+        // than killing the process. Handling them keeps Application.Run from rethrowing.
+        WxKit.Application.UnhandledException += (sender, e) => {
             Log.Error(e.Exception, "Unhandled UI thread exception");
+            e.Handled = true;
             DialogHelper.Show(
                 _("An unexpected error occurred:\n{0}\n\nThe application will continue running.", e.Exception.Message),
                 _("Error"),
@@ -60,28 +48,50 @@ internal static class Program {
                 return RunCli(args);
             }
 
-            // Before any window, the activation listener included: WinForms refuses to change
-            // these settings once one exists.
-            ApplicationConfiguration.Initialize();
-
-            // One GUI per data folder: a second launch brings the running window forward and
-            // exits before it reads or writes the config.
-            InstanceGuard = SingleInstanceGuard.TryAcquire(App.DataFolder);
-            if (InstanceGuard is null) {
-                if (!SingleInstanceGuard.ActivateExisting(App.DataFolder)) {
-                    // Nothing came forward, so say why nothing opens rather than exit in silence.
+            // One GUI per data folder: a second launch hands over to the running window, which
+            // comes forward, and exits before it reads or writes the config.
+            SingleInstance? instance;
+            try {
+                instance = SingleInstance.Claim(SingleInstanceGuard.GetName(App.DataFolder), []);
+            } catch (IOException ex) {
+                // Another copy is running but didn't answer, so say why nothing opens rather than
+                // exit in silence.
+                Log.Warning(ex, "App Startup: Another instance is running but did not answer");
+                return WxKit.Application.Run(() => {
                     DialogHelper.Show(
                         _("SIC! is already running. Press Alt+Tab to switch to it."),
-                        Application.ProductName ?? "SIC!",
+                        "SIC!",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
+                    WxKit.Application.Post(WxKit.Application.Exit);
+                });
+            }
 
+            if (instance is null) {
                 return ExitCode.Success;
             }
 
-            // Answers a second launch from here on, while a startup message box is open too.
-            using var activationListener = new ActivationListener(App.DataFolder);
+            using (instance) {
+                return WxKit.Application.Run(() => StartGui(instance));
+            }
+        } catch (Exception ex) {
+            Log.Fatal("App Startup: Unable to initialize application: {0}", ex.Message);
 
+            if (args.Length > 0) {
+                Console.Error.WriteLine(_("Fatal error: {0}", ex.Message));
+            }
+
+            return ExitCode.Error;
+        } finally {
+            Log.CloseAndFlush();
+        }
+    }
+
+    /// <summary>
+    /// Loads the config, sets the language, and shows the main window, which comes forward when
+    /// SIC! is launched again. Runs on the GUI thread, so the config's own messages can show.
+    /// </summary>
+    private static void StartGui(SingleInstance instance) {
+        try {
             Config.Load();
             Localization.SetLanguage(Config.General.Language);
             EnsureOutputFolderExists(showGui: true);
@@ -89,42 +99,14 @@ internal static class Program {
             Log.Debug("App Startup: Config loaded");
 #endif
 
-            Application.Run(new MainWindow());
-            return ExitCode.Success;
+            var window = new MainWindow();
+            window.Show();
+            instance.MessageReceived += (_, _) => window.BringToFront();
         } catch (Exception ex) {
             Log.Fatal("App Startup: Unable to initialize application: {0}", ex.Message);
-
-            if (args.Length > 0) {
-                Console.Error.WriteLine(_("Fatal error: {0}", ex.Message));
-                return ExitCode.Error;
-            }
-
-            DialogResult msg = DialogHelper.Show(_("Unable to start the program up. Please contact the developer."), _("Error"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-
-            if (msg == DialogResult.OK) {
-                Environment.Exit(ExitCode.Error);
-            }
-
-            return ExitCode.Error;
-        } finally {
-            InstanceGuard?.Dispose();
-            Log.CloseAndFlush();
+            DialogHelper.Show(_("Unable to start the program up. Please contact the developer."), _("Error"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            WxKit.Application.Post(WxKit.Application.Exit);
         }
-    }
-
-    private static bool IsWinFormsInternalNullReference(Exception ex) {
-        if (ex is not NullReferenceException)
-            return false;
-
-        var declaringNamespace = ex.TargetSite?.DeclaringType?.Namespace;
-        if (declaringNamespace?.StartsWith("System.Windows.Forms", StringComparison.Ordinal) == true)
-            return true;
-
-        // Fallback: TargetSite can be null for some optimized frames. If every
-        // frame in the stack belongs to System.Windows.Forms, it's still a
-        // framework-internal race and safe to suppress.
-        var stack = ex.StackTrace;
-        return stack != null && stack.Contains("System.Windows.Forms.", StringComparison.Ordinal);
     }
 
     private static void EnsureOutputFolderExists(bool showGui) {
@@ -327,8 +309,9 @@ internal static class Program {
                     return ExitCode.Success;
                 }
 
+                // A bare file name, such as photo.webp, has no folder, and goes in the current one.
                 var dir = Path.GetDirectoryName(output!);
-                if (dir != null && !Directory.Exists(dir)) {
+                if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir)) {
                     Directory.CreateDirectory(dir);
                 }
 

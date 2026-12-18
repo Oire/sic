@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <UseWindowsForms>true</UseWindowsForms>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <Platforms>x64</Platforms>
@@ -11,8 +11,9 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <SatelliteResourceLanguages>en;fr;de;uk;ru;es;he</SatelliteResourceLanguages>
-    <PublishSingleFile>true</PublishSingleFile>
-    <SelfContained>false</SelfContained>
+    <!-- dotnet publish makes one native executable, with WxKit and wxWidgets linked in. -->
+    <PublishAot>true</PublishAot>
+    <SelfContained>true</SelfContained>
     <AnalysisLevel>latest</AnalysisLevel>
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
@@ -36,37 +37,71 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="GetText.NET.WindowsForms" Version="10.0.1" NoWarn="NU1701" />
-        <PackageReference Include="Magick.NET-Q16-x64" Version="15.1.2" />
-        <PackageReference Include="Oire.WinForms.NativeControls" Version="1.2.0" />
+        <PackageReference Include="Magick.NET-Q16-x64" Version="15.1.2" GeneratePathProperty="true" />
         <PackageReference Include="GitVersion.MsBuild" Version="7.0.1">
           <PrivateAssets>all</PrivateAssets>
         </PackageReference>
         <PackageReference Include="NetSparkleUpdater.SparkleUpdater" Version="3.1.0" />
-        <PackageReference Include="NetSparkleUpdater.UI.WinForms.NetCore" Version="3.1.0" />
         <PackageReference Include="Serilog" Version="4.4.2" />
         <PackageReference Include="Serilog.Formatting.Compact" Version="3.1.0" />
         <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
-        <PackageReference Include="GetText.NET" Version="10.0.1" />
         <PackageReference Include="System.CommandLine" Version="3.0.1" />
         <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" PrivateAssets="all" />
         <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101" PrivateAssets="all" />
+    </ItemGroup>
+
+    <!-- The UI is WxKit's, from nuget.org, which brings wxWidgets with it for each runtime. -->
+    <ItemGroup>
+        <PackageReference Include="WxKit" Version="0.2.0-preview.5" />
+    </ItemGroup>
+
+    <PropertyGroup>
+        <!-- dotnet build -t:WxKitUpdateCatalogs extracts the strings into this template, and merges it into each catalog. -->
+        <WxKitTranslationTemplate>locale/messages.pot</WxKitTranslationTemplate>
+    </PropertyGroup>
+
+    <!-- The catalogs, which the build compiles with gettext's msgfmt and embeds, with wxWidgets' own for the same languages. -->
+    <ItemGroup>
+        <WxKitCatalog Include="locale/de/Sic.po" Language="de" />
+        <WxKitCatalog Include="locale/es/Sic.po" Language="es" />
+        <WxKitCatalog Include="locale/fr/Sic.po" Language="fr" />
+        <WxKitCatalog Include="locale/he/Sic.po" Language="he" />
+        <WxKitCatalog Include="locale/ru/Sic.po" Language="ru" />
+        <WxKitCatalog Include="locale/uk/Sic.po" Language="uk" />
     </ItemGroup>
 
     <ItemGroup>
         <InternalsVisibleTo Include="Sic.Tests" />
     </ItemGroup>
 
+    <!--
+        A published SIC! is the one executable: ImageMagick's native library and the manual, which
+        can't be linked in, are embedded, and Bundled unpacks them where SIC! keeps its data. Other
+        builds keep them beside the executable. Set SicBundle to false to publish them beside it too.
+    -->
+    <PropertyGroup>
+        <SicBundle Condition="'$(SicBundle)' == '' and '$(_IsPublishing)' == 'true' and '$(PublishAot)' == 'true'">true</SicBundle>
+        <_SicMagickNative>$(PkgMagick_NET-Q16-x64)/runtimes/$(RuntimeIdentifier)/native/Magick.Native-Q16-x64.dll</_SicMagickNative>
+    </PropertyGroup>
+
+    <ItemGroup Condition="'$(SicBundle)' == 'true'">
+        <EmbeddedResource Include="$(_SicMagickNative)" LogicalName="bundled/native/Magick.Native-Q16-x64.dll" />
+        <EmbeddedResource Include="help/**/*" LogicalName="bundled/help/%(RecursiveDir)%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <Target Name="_SicLeaveOutBundledFiles" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(SicBundle)' == 'true'">
+        <ItemGroup>
+            <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)' == 'Magick.Native-Q16-x64.dll' or $([System.String]::Copy('%(ResolvedFileToPublish.RelativePath)').StartsWith('help'))" />
+        </ItemGroup>
+    </Target>
+
     <ItemGroup>
-        <!-- ApplicationIcon puts the icon in the exe for File Explorer and shortcuts, but a form
-             still shows the WinForms default: MainWindow loads this copy for its own. -->
+        <!-- ApplicationIcon puts the icon in the exe for File Explorer and shortcuts, but a window
+             still needs its own: MainWindow loads this copy for it. -->
         <EmbeddedResource Include="sic.ico" LogicalName="sic.ico" />
     </ItemGroup>
 
     <ItemGroup>
-        <None Update="locale\**\*.mo">
-            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-        </None>
         <None Update="help\**\*.html">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>

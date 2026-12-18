@@ -12,65 +12,875 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: GetText.NET Extractor\n"
 
-#: ..\..\MainWindow.cs:693
-msgid ", "
-msgstr ", "
+#: AboutDialog.cs:23
+msgid "About SIC!"
+msgstr "À propos de SIC!"
 
-#: ..\..\MainWindow.cs:1682
+#: AboutDialog.cs:31
 #, csharp-format
-msgid "...and {0} more"
-msgstr "...et {0} de plus"
+msgid "Version {0}"
+msgstr "Version {0}"
 
-#: ..\..\FitToSizeResultsDialog.cs:43
+#: AboutDialog.cs:32
 #, csharp-format
-msgid "{0} — {1}, full quality — {2}"
-msgstr "{0} — {1}, pleine qualité — {2}"
+msgid "© {0} Oire Software"
+msgstr "© {0} Oire Software"
 
-#: ..\..\FitToSizeResultsDialog.cs:42
+#: AboutDialog.cs:33
+msgid "GitHub Repository"
+msgstr "Dépôt GitHub"
+
+#: AboutDialog.cs:34
+msgid "&Copy Info"
+msgstr "&Copier les infos"
+
+#: AboutDialog.cs:36 AddFolderDialog.cs:43 AddSizeDialog.cs:23
+#: AddUrlDialog.cs:20 FitToSizeDialog.cs:31 IcoPresetDialog.cs:53
+#: PresetDialog.cs:62 SettingsDialog.cs:90
+msgid "&OK"
+msgstr "&OK"
+
+#: AboutDialog.cs:74
+msgid "Copied!"
+msgstr "Copié !"
+
+#: AddFolderDialog.cs:11
+msgid "All supported images"
+msgstr "Toutes les images prises en charge"
+
+#: AddFolderDialog.cs:12
+msgid "JPEG images (*.jpg, *.jpeg)"
+msgstr "Images JPEG (*.jpg, *.jpeg)"
+
+#: AddFolderDialog.cs:13
+msgid "PNG images (*.png)"
+msgstr "Images PNG (*.png)"
+
+#: AddFolderDialog.cs:14
+msgid "WebP images (*.webp)"
+msgstr "Images WebP (*.webp)"
+
+#: AddFolderDialog.cs:15
+msgid "ICO icons (*.ico)"
+msgstr "Icônes ICO (*.ico)"
+
+#: AddFolderDialog.cs:16
+msgid "BMP images (*.bmp)"
+msgstr "Images BMP (*.bmp)"
+
+#: AddFolderDialog.cs:17
+msgid "TIFF images (*.tif, *.tiff)"
+msgstr "Images TIFF (*.tif, *.tiff)"
+
+#: AddFolderDialog.cs:18
+msgid "GIF images (*.gif)"
+msgstr "Images GIF (*.gif)"
+
+#: AddFolderDialog.cs:19
+msgid "AVIF images (*.avif)"
+msgstr "Images AVIF (*.avif)"
+
+#: AddFolderDialog.cs:20
+msgid "HEIC images (*.heic, *.heif)"
+msgstr "Images HEIC (*.heic, *.heif)"
+
+#: AddFolderDialog.cs:32
+msgid "Add Folder"
+msgstr "Ajouter un dossier"
+
+#: AddFolderDialog.cs:36
+msgid "&Folder:"
+msgstr "&Dossier :"
+
+#: AddFolderDialog.cs:38 SettingsDialog.cs:69
+msgid "&Browse..."
+msgstr "&Parcourir..."
+
+#: AddFolderDialog.cs:39
+msgid "Fi&lter:"
+msgstr "Fi&ltre :"
+
+#: AddFolderDialog.cs:42
+msgid "Include &All Subfolders"
+msgstr "Inclure &tous les sous-dossiers"
+
+#: AddFolderDialog.cs:44 AddSizeDialog.cs:24 AddUrlDialog.cs:21
+#: DownloadProgressDialog.cs:17 FitToSizeDialog.cs:32
+#: FitToSizeResultsDialog.cs:29 IcoPresetDialog.cs:54 PresetDialog.cs:63
+#: ProgressDialog.cs:28 SettingsDialog.cs:91
+msgid "&Cancel"
+msgstr "&Annuler"
+
+#: AddFolderDialog.cs:73
+msgid "Select folder containing images"
+msgstr "Sélectionner le dossier contenant les images"
+
+#: AddFolderDialog.cs:84
+msgid "Please select a folder."
+msgstr "Veuillez sélectionner un dossier."
+
+#: AddFolderDialog.cs:84
+msgid "No folder selected"
+msgstr "Aucun dossier sélectionné"
+
+#: AddSizeDialog.cs:17
+msgid "Add Size"
+msgstr "Ajouter une taille"
+
+#: AddSizeDialog.cs:21
+msgid "Si&ze (16–512):"
+msgstr "Ta&ille (16–512) :"
+
+#: AddSizeDialog.cs:53
+#, csharp-format
+msgid "Please enter a number between {0} and {1}."
+msgstr "Veuillez saisir un nombre entre {0} et {1}."
+
+#: AddSizeDialog.cs:54
+msgid "Invalid Size"
+msgstr "Taille non valide"
+
+#: AddUrlDialog.cs:14
+msgid "Add Image by Link"
+msgstr "Ajouter une image par lien"
+
+#: AddUrlDialog.cs:18
+msgid "&Link:"
+msgstr "&Lien :"
+
+#: AddUrlDialog.cs:46
+msgid "Please enter a link."
+msgstr "Veuillez saisir un lien."
+
+#: AddUrlDialog.cs:46
+msgid "No link entered"
+msgstr "Aucun lien saisi"
+
+#: AddUrlDialog.cs:54
+msgid "Please enter a valid link starting with http:// or https://."
+msgstr "Veuillez saisir un lien valide commençant par http:// ou https://."
+
+#: AddUrlDialog.cs:55 MainWindow.cs:1604
+msgid "Invalid link"
+msgstr "Lien non valide"
+
+#: DownloadProgressDialog.cs:16
+msgid "&Install"
+msgstr "&Installer"
+
+#: DownloadProgressDialog.cs:36 MainWindow.cs:1080 Services/SicUIFactory.cs:71
+#: Services/UpdateService.cs:112 Services/UpdateService.cs:120
+#: Services/UpdateService.cs:128 Services/UpdateService.cs:140
+#: UpdateAvailableDialog.cs:29
+msgid "Software Update"
+msgstr "Mise à jour logicielle"
+
+#: DownloadProgressDialog.cs:38
+#, csharp-format
+msgid "Downloading SIC! {0}..."
+msgstr "Téléchargement de SIC! {0}..."
+
+#: DownloadProgressDialog.cs:78
+#, csharp-format
+msgid "{0} of {1}"
+msgstr "{0} sur {1}"
+
+#: DownloadProgressDialog.cs:89
+msgid "The download is complete."
+msgstr "Le téléchargement est terminé."
+
+#: DownloadProgressDialog.cs:90
+msgid "Choose Install to close SIC! and install the update."
+msgstr "Choisissez Installer pour fermer SIC! et installer la mise à jour."
+
+#: DownloadProgressDialog.cs:96
+msgid "The download could not be verified, so it won't be installed."
+msgstr ""
+"Le téléchargement n'a pas pu être vérifié, il ne sera donc pas installé."
+
+#: DownloadProgressDialog.cs:97
+msgid "Please try again later, or download SIC! from its website."
+msgstr "Veuillez réessayer plus tard, ou télécharger SIC! depuis son site web."
+
+#: DownloadProgressDialog.cs:98 DownloadProgressDialog.cs:118
+#: ManagePresetsDialog.cs:37
+msgid "&Close"
+msgstr "&Fermer"
+
+#: DownloadProgressDialog.cs:116
+msgid "The update can't be installed."
+msgstr "La mise à jour ne peut pas être installée."
+
+#: DownloadProgressDialog.cs:136
+#, csharp-format
+msgid "{0:0.0} MB"
+msgstr "{0:0.0} Mo"
+
+#: DownloadProgressDialog.cs:137
+#, csharp-format
+msgid "{0:0} KB"
+msgstr "{0:0} Ko"
+
+#: FitToSizeDialog.cs:22
+msgid "Fit to File Size"
+msgstr "Ajuster à la taille du fichier"
+
+#: FitToSizeDialog.cs:26
+msgid "Maximum file size (&KB):"
+msgstr "Taille maximale du fichier (&Ko) :"
+
+#: FitToSizeDialog.cs:28
+msgid "&Limit width (keeps proportions)"
+msgstr "&Limiter la largeur (conserve les proportions)"
+
+#: FitToSizeDialog.cs:29
+msgid "Maximum &width (px):"
+msgstr "Largeur &maximale (px) :"
+
+#: FitToSizeDialog.cs:86
+msgid "Please enter a maximum file size in KB (a whole number of at least 1)."
+msgstr ""
+"Veuillez saisir une taille de fichier maximale en Ko (un nombre entier d’au "
+"moins 1)."
+
+#: FitToSizeDialog.cs:87
+msgid "Invalid size"
+msgstr "Taille non valide"
+
+#: FitToSizeDialog.cs:103
+#, csharp-format
+msgid "Please enter a valid maximum width (1–{0})."
+msgstr "Veuillez saisir une largeur maximale valide (1–{0})."
+
+#: FitToSizeDialog.cs:104 Services/ResizeErrorDescriber.cs:25
+#: Services/ResizeErrorDescriber.cs:29
+msgid "Invalid width"
+msgstr "Largeur non valide"
+
+#: FitToSizeResultsDialog.cs:21
+msgid "Fit to File Size — Results"
+msgstr "Ajuster à la taille du fichier — Résultats"
+
+#: FitToSizeResultsDialog.cs:26
+msgid "C&hoose a result to convert to:"
+msgstr "C&hoisissez un résultat à convertir :"
+
+#: FitToSizeResultsDialog.cs:28
+msgid "Con&vert"
+msgstr "Con&vertir"
+
+#: FitToSizeResultsDialog.cs:56 Models/ImageItem.cs:19
+#, csharp-format
+msgid "{0}x{1}"
+msgstr "{0}x{1}"
+
+#: FitToSizeResultsDialog.cs:60
 #, csharp-format
 msgid "{0} — {1}, quality {2}% — {3}"
 msgstr "{0} — {1}, qualité {2} % — {3}"
 
-#: ..\..\Models\ImageItem.cs:16
+#: FitToSizeResultsDialog.cs:61
 #, csharp-format
-msgid "{0} ({1}, {2}, {3})"
-msgstr "{0} ({1}, {2}, {3})"
+msgid "{0} — {1}, full quality — {2}"
+msgstr "{0} — {1}, pleine qualité — {2}"
 
-#: ..\..\FitToSizeResultsDialog.cs:45
+#: FitToSizeResultsDialog.cs:63
 #, csharp-format
 msgid "{0} (recommended)"
 msgstr "{0} (recommandé)"
 
-#: ..\..\FitToSizeResultsDialog.cs:50 ..\..\Models\ImageItem.cs:23
+#: FitToSizeResultsDialog.cs:68 Models/ImageItem.cs:23
 #, csharp-format
 msgid "{0} B"
 msgstr "{0} o"
 
-#: ..\..\MainWindow.cs:1670
+#: FitToSizeResultsDialog.cs:69 Models/ImageItem.cs:24
 #, csharp-format
-msgid "{0} cloud-only file skipped"
-msgid_plural "{0} cloud-only files skipped"
-msgstr[0] "{0} fichier uniquement en ligne ignoré"
-msgstr[1] "{0} fichiers uniquement en ligne ignorés"
+msgid "{0} KB"
+msgstr "{0} Ko"
 
-#: ..\..\MainWindow.cs:687
+#: FitToSizeResultsDialog.cs:70 Models/ImageItem.cs:25
+#, csharp-format
+msgid "{0} MB"
+msgstr "{0} Mo"
+
+#: IcoPresetDialog.cs:36
+msgid "Create Multi-size ICO"
+msgstr "Créer un ICO multi-tailles"
+
+#: IcoPresetDialog.cs:39
+msgid "Pre&set:"
+msgstr "Pré&réglage :"
+
+#: IcoPresetDialog.cs:40
+msgid "&Favicon"
+msgstr "&Favicon"
+
+#: IcoPresetDialog.cs:43
+msgid "Application &Icon"
+msgstr "&Icône d'application"
+
+#: IcoPresetDialog.cs:44
+msgid "C&ustom"
+msgstr "Personnal&isé"
+
+#: IcoPresetDialog.cs:49
+msgid "Si&zes:"
+msgstr "Ta&illes :"
+
+#: IcoPresetDialog.cs:51 ManagePresetsDialog.cs:34
+msgid "&Add..."
+msgstr "&Ajouter..."
+
+#: IcoPresetDialog.cs:52 MainWindow.cs:431 ManagePresetsDialog.cs:36
+msgid "&Remove"
+msgstr "&Supprimer"
+
+#: IcoPresetDialog.cs:137
+#, csharp-format
+msgid "Size {0} is already in the list."
+msgstr "La taille {0} est déjà dans la liste."
+
+#: IcoPresetDialog.cs:138
+msgid "Existing size"
+msgstr "Taille existante"
+
+#: IcoPresetDialog.cs:179
+msgid "Please add at least one size to the list."
+msgstr "Veuillez ajouter au moins une taille à la liste."
+
+#: IcoPresetDialog.cs:180
+msgid "No Sizes"
+msgstr "Aucune taille"
+
+#: MainWindow.cs:184
+msgid "Images list"
+msgstr "Liste des images"
+
+#: MainWindow.cs:185
+msgid "File Name"
+msgstr "Nom du fichier"
+
+#: MainWindow.cs:185
+msgid "Format"
+msgstr "Format"
+
+#: MainWindow.cs:185
+msgid "Dimensions"
+msgstr "Dimensions"
+
+#: MainWindow.cs:185
+msgid "Size"
+msgstr "Taille"
+
+#: MainWindow.cs:185
+msgid "Status"
+msgstr "Statut"
+
+#: MainWindow.cs:191 PresetDialog.cs:51
+msgid "Target &Format:"
+msgstr "&Format cible :"
+
+#: MainWindow.cs:192 PresetDialog.cs:53
+msgid "Resi&ze"
+msgstr "Redimen&sionner"
+
+#: MainWindow.cs:193 PresetDialog.cs:54
+msgid "Resize &Mode:"
+msgstr "&Mode de redimensionnement :"
+
+#: MainWindow.cs:194
+msgid "&Keep proportions"
+msgstr "&Garder les proportions"
+
+#: MainWindow.cs:195
+msgid "&Crop"
+msgstr "&Recadrer"
+
+#: MainWindow.cs:196 PresetDialog.cs:56
+msgid "&Width:"
+msgstr "&Largeur :"
+
+#: MainWindow.cs:197 PresetDialog.cs:58
+msgid "&Height:"
+msgstr "&Hauteur :"
+
+#: MainWindow.cs:198 MainWindow.cs:437
+msgid "Convert &Selected"
+msgstr "Convertir la &sélection"
+
+#: MainWindow.cs:199 MainWindow.cs:439
+msgid "Convert &All"
+msgstr "&Tout convertir"
+
+#: MainWindow.cs:202 MainWindow.cs:479
+msgid "Add your images here"
+msgstr "Ajoutez vos images ici"
+
+#: MainWindow.cs:207 MainWindow.cs:595 MainWindow.cs:900 MainWindow.cs:966
+#: MainWindow.cs:1027 MainWindow.cs:1634 MainWindow.cs:1642 MainWindow.cs:1647
+msgid "Ready"
+msgstr "Prêt"
+
+#: MainWindow.cs:422
+msgid "Add &Image..."
+msgstr "Ajouter une &image..."
+
+#: MainWindow.cs:422
+msgid "Ctrl+N"
+msgstr "Ctrl+N"
+
+#: MainWindow.cs:423
+msgid "Add F&older..."
+msgstr "Ajouter un d&ossier..."
+
+#: MainWindow.cs:423
+msgid "Ctrl+Shift+N"
+msgstr "Ctrl+Maj+N"
+
+#: MainWindow.cs:424
+msgid "Add Image by &Link..."
+msgstr "Ajouter une image par &lien..."
+
+#: MainWindow.cs:424
+msgid "Ctrl+L"
+msgstr "Ctrl+L"
+
+#: MainWindow.cs:426
+msgid "&Settings..."
+msgstr "&Paramètres..."
+
+#: MainWindow.cs:426
+msgid "Ctrl+,"
+msgstr "Ctrl+,"
+
+#: MainWindow.cs:428
+msgid "E&xit"
+msgstr "&Quitter"
+
+#: MainWindow.cs:428
+msgid "Alt+F4"
+msgstr "Alt+F4"
+
+#: MainWindow.cs:431
+msgid "Del"
+msgstr "Suppr"
+
+#: MainWindow.cs:433
+msgid "Remove &All"
+msgstr "Supprimer &tout"
+
+#: MainWindow.cs:433
+msgid "Ctrl+Shift+Del"
+msgstr "Ctrl+Maj+Suppr"
+
+#: MainWindow.cs:437
+msgid "F5"
+msgstr "F5"
+
+#: MainWindow.cs:439
+msgid "Ctrl+Shift+F5"
+msgstr "Ctrl+Maj+F5"
+
+#: MainWindow.cs:442
+msgid "Create Multi-size &ICO..."
+msgstr "Créer un &ICO multi-tailles..."
+
+#: MainWindow.cs:442
+msgid "Ctrl+Alt+F5"
+msgstr "Ctrl+Alt+F5"
+
+#: MainWindow.cs:444
+msgid "&Fit to File Size..."
+msgstr "A&juster à la taille du fichier..."
+
+#: MainWindow.cs:444
+msgid "Ctrl+Alt+Shift+F5"
+msgstr "Ctrl+Alt+Maj+F5"
+
+#: MainWindow.cs:449
+msgid "Read User &Manual"
+msgstr "Lire le &manuel utilisateur"
+
+#: MainWindow.cs:449
+msgid "F1"
+msgstr "F1"
+
+#: MainWindow.cs:450
+msgid "Check for &Updates..."
+msgstr "Vérifier les mises à &jour..."
+
+#: MainWindow.cs:452
+msgid "&Donate..."
+msgstr "Faire un &don..."
+
+#: MainWindow.cs:452
+msgid "Ctrl+Shift+D"
+msgstr "Ctrl+Maj+D"
+
+#: MainWindow.cs:453
+msgid "&About SIC!..."
+msgstr "À &propos de SIC!..."
+
+#: MainWindow.cs:453
+msgid "Shift+F1"
+msgstr "Maj+F1"
+
+#: MainWindow.cs:459
+msgid "&File"
+msgstr "&Fichier"
+
+#: MainWindow.cs:460
+msgid "&Edit"
+msgstr "É&dition"
+
+#: MainWindow.cs:461
+msgid "&Convert"
+msgstr "&Convertir"
+
+#: MainWindow.cs:462
+msgid "&Help"
+msgstr "&Aide"
+
+#: MainWindow.cs:501
+msgid "Select images to add"
+msgstr "Sélectionner les images à ajouter"
+
+#: MainWindow.cs:502
+msgid "Image files"
+msgstr "Fichiers image"
+
+#: MainWindow.cs:502
+msgid "All files"
+msgstr "Tous les fichiers"
+
+#: MainWindow.cs:531
+msgid "No matching images found in the selected folder."
+msgstr "Aucune image correspondante trouvée dans le dossier sélectionné."
+
+#: MainWindow.cs:531
+msgid "No images found"
+msgstr "Aucune image trouvée"
+
+#: MainWindow.cs:584 MainWindow.cs:1765 MainWindow.cs:1830
+#, csharp-format
+msgid "1 image in queue"
+msgid_plural "{0} images in queue"
+msgstr[0] "1 image dans la file"
+msgstr[1] "{0} images dans la file"
+
+#: MainWindow.cs:643
+msgid "Please select a target format."
+msgstr "Veuillez sélectionner un format cible."
+
+#: MainWindow.cs:643
+msgid "No format selected"
+msgstr "Aucun format sélectionné"
+
+#: MainWindow.cs:673 Program.cs:142
+#, csharp-format
+msgid ""
+"The output folder \"{0}\" no longer exists. The default folder will be used."
+msgstr ""
+"Le dossier de sortie « {0} » n'existe plus. Le dossier par défaut sera "
+"utilisé."
+
+#: MainWindow.cs:674 Program.cs:143
+msgid "Output Folder Not Found"
+msgstr "Dossier de sortie introuvable"
+
+#: MainWindow.cs:700 MainWindow.cs:718 MainWindow.cs:876 MainWindow.cs:880
+#: MainWindow.cs:1003 MainWindow.cs:1007
+msgid "Converting..."
+msgstr "Conversion..."
+
+#: MainWindow.cs:700
+msgid "Preparing to convert..."
+msgstr "Préparation de la conversion..."
+
+#: MainWindow.cs:716
+#, csharp-format
+msgid "Converting {0} ({1}/{2})..."
+msgstr "Conversion de {0} ({1}/{2})..."
+
+#: MainWindow.cs:723
+msgid "Skipped (same format)"
+msgstr "Ignoré (même format)"
+
+#: MainWindow.cs:740
+msgid "Skipped"
+msgstr "Ignoré"
+
+#: MainWindow.cs:758 MainWindow.cs:903 MainWindow.cs:1030
+msgid "Failed"
+msgstr "Échoué"
+
+#: MainWindow.cs:759 MainWindow.cs:1032
+#, csharp-format
+msgid ""
+"Failed to convert {0}:\n"
+"{1}"
+msgstr ""
+"Échec de la conversion de {0} :\n"
+"{1}"
+
+#: MainWindow.cs:759 MainWindow.cs:1032
+msgid "Conversion Error"
+msgstr "Erreur de conversion"
+
+#: MainWindow.cs:780
+#, csharp-format
+msgid "Processed {0} image."
+msgid_plural "Processed {0} images."
+msgstr[0] "{0} image traitée."
+msgstr[1] "{0} images traitées."
+
+#: MainWindow.cs:783
 #, csharp-format
 msgid "{0} converted"
 msgstr "{0} converti"
 
-#: ..\..\MainWindow.cs:691
+#: MainWindow.cs:787
+#, csharp-format
+msgid "{0} skipped"
+msgstr "{0} ignoré"
+
+#: MainWindow.cs:791
 #, csharp-format
 msgid "{0} failed"
 msgstr "{0} en échec"
 
-#: ..\..\MainWindow.cs:1672
-#, csharp-format
-msgid "{0} file failed to load"
-msgid_plural "{0} files failed to load"
-msgstr[0] "Échec du chargement de {0} fichier"
-msgstr[1] "Échec du chargement de {0} fichiers"
+#: MainWindow.cs:795
+msgid ", "
+msgstr ", "
 
-#: ..\..\MainWindow.cs:1551
+#: MainWindow.cs:799
+msgid "Cancelled."
+msgstr "Annulé."
+
+#: MainWindow.cs:805 MainWindow.cs:1023
+msgid "Conversion Complete"
+msgstr "Conversion terminée"
+
+#: MainWindow.cs:811
+msgid "No images to convert. Add some images first."
+msgstr "Aucune image à convertir. Ajoutez d'abord des images."
+
+#: MainWindow.cs:811
+msgid "Nothing to convert"
+msgstr "Rien à convertir"
+
+#: MainWindow.cs:876
+msgid "Creating multi-size ICO..."
+msgstr "Création de l'ICO multi-tailles..."
+
+#: MainWindow.cs:893
+#, csharp-format
+msgid "Multi-size ICO created: {0}"
+msgstr "ICO multi-tailles créé : {0}"
+
+#: MainWindow.cs:896
+#, csharp-format
+msgid ""
+"Multi-size ICO created successfully:\n"
+"{0}"
+msgstr ""
+"ICO multi-tailles créé avec succès :\n"
+"{0}"
+
+#: MainWindow.cs:896
+msgid "ICO Created"
+msgstr "ICO créé"
+
+#: MainWindow.cs:905
+#, csharp-format
+msgid ""
+"Failed to create multi-size ICO:\n"
+"{0}"
+msgstr ""
+"Échec de la création de l'ICO multi-tailles :\n"
+"{0}"
+
+#: MainWindow.cs:905 MainWindow.cs:971 MainWindow.cs:1587 MainWindow.cs:1640
+#: MainWindow.cs:1646 MainWindow.cs:1819 Program.cs:42 Program.cs:107
+#: Utils/Config.cs:68
+msgid "Error"
+msgstr "Erreur"
+
+#: MainWindow.cs:938
+msgid ""
+"ICO and GIF can't be fitted to a file size, and no other format is enabled.\n"
+"Please enable at least one more target format in Settings."
+msgstr ""
+"ICO et GIF ne peuvent pas être ajustés à une taille de fichier, et aucun "
+"autre format n'est activé.\n"
+"Veuillez activer au moins un autre format cible dans les paramètres."
+
+#: MainWindow.cs:939 MainWindow.cs:980
+msgid "No fit found"
+msgstr "Aucun ajustement trouvé"
+
+#: MainWindow.cs:948
+msgid "Fitting..."
+msgstr "Ajustement..."
+
+#: MainWindow.cs:948
+msgid "Looking for the best fit..."
+msgstr "Recherche du meilleur ajustement..."
+
+#: MainWindow.cs:960
+#, csharp-format
+msgid "Checking {0} ({1}/{2})..."
+msgstr "Vérification de {0} ({1}/{2})..."
+
+#: MainWindow.cs:971
+#, csharp-format
+msgid ""
+"Failed to analyze the image:\n"
+"{0}"
+msgstr ""
+"Échec de l’analyse de l’image :\n"
+"{0}"
+
+#: MainWindow.cs:979
+#, csharp-format
+msgid ""
+"None of the enabled formats can bring this image under {0} KB.\n"
+"Try a larger size, a smaller width, or enabling more formats in Settings."
+msgstr ""
+"Aucun des formats activés ne peut réduire cette image en dessous de {0} Ko.\n"
+"Essayez une taille plus grande, une largeur plus petite ou activez davantage "
+"de formats dans les Paramètres."
+
+#: MainWindow.cs:1020 Program.cs:319
+#, csharp-format
+msgid "Converted: {0}"
+msgstr "Converti : {0}"
+
+#: MainWindow.cs:1023
+#, csharp-format
+msgid ""
+"Image converted successfully:\n"
+"{0}"
+msgstr ""
+"Image convertie avec succès :\n"
+"{0}"
+
+#: MainWindow.cs:1066
+msgid "The user manual file could not be found."
+msgstr "Le fichier du manuel utilisateur est introuvable."
+
+#: MainWindow.cs:1066
+msgid "User Manual"
+msgstr "Manuel utilisateur"
+
+#: MainWindow.cs:1079 Services/SicUIFactory.cs:48 Services/UpdateService.cs:127
+#: Services/UpdateService.cs:139
+msgid "Unable to check for updates. Please try again later."
+msgstr "Impossible de vérifier les mises à jour. Veuillez réessayer plus tard."
+
+#: MainWindow.cs:1260
+#, csharp-format
+msgid "Preset applied: {0}"
+msgstr "Préréglage appliqué : {0}"
+
+#: MainWindow.cs:1423
+msgid "There are images in the queue. Are you sure you want to exit?"
+msgstr "Il y a des images dans la file. Voulez-vous vraiment quitter ?"
+
+#: MainWindow.cs:1424
+msgid "Confirm Exit"
+msgstr "Confirmer la fermeture"
+
+#: MainWindow.cs:1487
+msgid "Clipboard Content Detected"
+msgstr "Contenu du presse-papiers détecté"
+
+#: MainWindow.cs:1532
+#, csharp-format
+msgid "The clipboard contains an image file. Add it to the queue?"
+msgid_plural "The clipboard contains {0} image files. Add them to the queue?"
+msgstr[0] ""
+"Le presse-papiers contient un fichier image. L'ajouter à la file d'attente ?"
+msgstr[1] ""
+"Le presse-papiers contient {0} fichiers image. Les ajouter à la file "
+"d'attente ?"
+
+#: MainWindow.cs:1544
+msgid "The clipboard contains an image. Add it to the queue?"
+msgstr "Le presse-papiers contient une image. L'ajouter à la file d'attente ?"
+
+#: MainWindow.cs:1550
+#, csharp-format
+msgid ""
+"The clipboard contains a link:\n"
+"{0}\n"
+"\n"
+"Download the image and add it to the queue?"
+msgstr ""
+"Le presse-papiers contient un lien :\n"
+"{0}\n"
+"\n"
+"Télécharger l'image et l'ajouter à la file d'attente ?"
+
+#: MainWindow.cs:1584
+msgid "Added image from clipboard"
+msgstr "Image ajoutée depuis le presse-papiers"
+
+#: MainWindow.cs:1587
+#, csharp-format
+msgid ""
+"Failed to load clipboard image:\n"
+"{0}"
+msgstr ""
+"Échec du chargement de l'image du presse-papiers :\n"
+"{0}"
+
+#: MainWindow.cs:1603
+msgid ""
+"The pasted text is not a valid link.\n"
+"Links must start with http:// or https://."
+msgstr ""
+"Le texte collé n'est pas un lien valide.\n"
+"Les liens doivent commencer par http:// ou https://."
+
+#: MainWindow.cs:1611
+msgid "Downloading..."
+msgstr "Téléchargement..."
+
+#: MainWindow.cs:1611
+msgid "Downloading image..."
+msgstr "Téléchargement de l'image..."
+
+#: MainWindow.cs:1620
+#, csharp-format
+msgid "Downloading image... {0}%"
+msgstr "Téléchargement de l'image... {0}%"
+
+#: MainWindow.cs:1622
+#, csharp-format
+msgid "Downloading image... ({0} KB)"
+msgstr "Téléchargement de l'image... ({0} Ko)"
+
+#: MainWindow.cs:1632
+#, csharp-format
+msgid "Added {0} from URL"
+msgstr "{0} ajouté depuis l'URL"
+
+#: MainWindow.cs:1639
+msgid "The link does not point to a supported image."
+msgstr "Le lien ne pointe pas vers une image prise en charge."
+
+#: MainWindow.cs:1646
+#, csharp-format
+msgid ""
+"Failed to load image from URL:\n"
+"{0}"
+msgstr ""
+"Échec du chargement de l'image depuis l'URL :\n"
+"{0}"
+
+#: MainWindow.cs:1686
 #, csharp-format
 msgid ""
 "{0} file is stored in the cloud and needs to be downloaded first.\n"
@@ -86,322 +896,169 @@ msgstr[1] ""
 "téléchargés.\n"
 "Les télécharger ?"
 
-#: ..\..\MainWindow.cs:1668
+#: MainWindow.cs:1690
+msgid "Cloud Files"
+msgstr "Fichiers dans le cloud"
+
+#: MainWindow.cs:1711
+msgid "Loading..."
+msgstr "Chargement..."
+
+#: MainWindow.cs:1711 MainWindow.cs:1733
+#, csharp-format
+msgid "Loading images ({0}/{1})..."
+msgstr "Chargement des images ({0}/{1})..."
+
+#: MainWindow.cs:1785
 #, csharp-format
 msgid "{0} image loaded"
 msgid_plural "{0} images loaded"
 msgstr[0] "{0} image chargée"
 msgstr[1] "{0} images chargées"
 
-#: ..\..\FitToSizeResultsDialog.cs:51 ..\..\Models\ImageItem.cs:24
+#: MainWindow.cs:1789
 #, csharp-format
-msgid "{0} KB"
-msgstr "{0} Ko"
+msgid "{0} cloud-only file skipped"
+msgid_plural "{0} cloud-only files skipped"
+msgstr[0] "{0} fichier uniquement en ligne ignoré"
+msgstr[1] "{0} fichiers uniquement en ligne ignorés"
 
-#: ..\..\FitToSizeResultsDialog.cs:52 ..\..\Models\ImageItem.cs:25
+#: MainWindow.cs:1793
 #, csharp-format
-msgid "{0} MB"
-msgstr "{0} Mo"
+msgid "{0} file failed to load"
+msgid_plural "{0} files failed to load"
+msgstr[0] "Échec du chargement de {0} fichier"
+msgstr[1] "Échec du chargement de {0} fichiers"
 
-#: ..\..\Utils\ConfigSerializer.cs:257
+#: MainWindow.cs:1799
+msgid "Errors:"
+msgstr "Erreurs :"
+
+#: MainWindow.cs:1804
 #, csharp-format
-msgid "{0} preset couldn't be used and was removed."
-msgid_plural "{0} presets couldn't be used and were removed."
-msgstr[0] "{0} préréglage était inutilisable et a été supprimé."
-msgstr[1] "{0} préréglages étaient inutilisables et ont été supprimés."
+msgid "...and {0} more"
+msgstr "...et {0} de plus"
 
-#: ..\..\Utils\ConfigSerializer.cs:261
+#: MainWindow.cs:1809
+msgid "Add Images"
+msgstr "Ajouter des images"
+
+#: MainWindow.cs:1819
 #, csharp-format
-msgid "{0} preset in {1} couldn't be used and was removed."
-msgid_plural "{0} presets in {1} couldn't be used and were removed."
-msgstr[0] "{0} préréglage de {1} était inutilisable et a été supprimé."
-msgstr[1] "{0} préréglages de {1} étaient inutilisables et ont été supprimés."
+msgid ""
+"Failed to load image:\n"
+"{0}\n"
+"{1}"
+msgstr ""
+"Échec du chargement de l'image :\n"
+"{0}\n"
+"{1}"
 
-#: ..\..\Utils\ConfigSerializer.cs:249
+#: MainWindow.cs:1840
+msgid "File Already Exists"
+msgstr "Le fichier existe déjà"
+
+#: MainWindow.cs:1842
 #, csharp-format
-msgid "{0} setting in {1} had an invalid value and was reset to its default."
-msgid_plural ""
-"{0} settings in {1} had invalid values and were reset to their defaults."
-msgstr[0] ""
-"{0} paramètre de {1} avait une valeur non valide et a été réinitialisé à sa "
-"valeur par défaut."
-msgstr[1] ""
-"{0} paramètres de {1} avaient des valeurs non valides et ont été "
-"réinitialisés à leurs valeurs par défaut."
+msgid ""
+"The file \"{0}\" already exists.\n"
+"What would you like to do?"
+msgstr ""
+"Le fichier « {0} » existe déjà.\n"
+"Que souhaitez-vous faire ?"
 
-#: ..\..\MainWindow.cs:689
-#, csharp-format
-msgid "{0} skipped"
-msgstr "{0} ignoré"
+#: MainWindow.cs:1843
+msgid "Overwrite"
+msgstr "Remplacer"
 
-#: ..\..\Services\PresetDescriber.cs:18
-#, csharp-format
-msgid "{0}, crop to {1}x{2}"
-msgstr "{0}, recadrer en {1}x{2}"
+#: MainWindow.cs:1844
+msgid "Rename"
+msgstr "Renommer"
 
-#: ..\..\Services\PresetDescriber.cs:19
-#, csharp-format
-msgid "{0}, fit inside {1}x{2}"
-msgstr "{0}, ajuster dans {1}x{2}"
+#: MainWindow.cs:1845
+msgid "Skip"
+msgstr "Ignorer"
 
-#: ..\..\Services\PresetDescriber.cs:21
-#, csharp-format
-msgid "{0}, height {1}"
-msgstr "{0}, hauteur {1}"
+#: ManagePresetsDialog.cs:26
+msgid "Manage Presets"
+msgstr "Gérer les préréglages"
 
-#: ..\..\Services\PresetDescriber.cs:20
-#, csharp-format
-msgid "{0}, width {1}"
-msgstr "{0}, largeur {1}"
+#: ManagePresetsDialog.cs:32
+msgid "Pre&sets:"
+msgstr "&Préréglages :"
 
-#: ..\..\Services\PresetDescriber.cs:30
-#, csharp-format
-msgid "{0}: {1}"
-msgstr "{0} : {1}"
-
-#: ..\..\FitToSizeResultsDialog.cs:38 ..\..\Models\ImageItem.cs:19
-#, csharp-format
-msgid "{0}x{1}"
-msgstr "{0}x{1}"
-
-#: ..\..\MainWindow.cs:313
-msgid "&About SIC!..."
-msgstr "À &propos de SIC!..."
-
-#: ..\..\Utils\PresetMenuBuilder.cs:45
-msgid "&Add Preset..."
-msgstr "&Ajouter un préréglage..."
-
-#: ..\..\IcoPresetDialog.Designer.cs:135
-#: ..\..\ManagePresetsDialog.Designer.cs:80
-msgid "&Add..."
-msgstr "&Ajouter..."
-
-#: ..\..\AddFolderDialog.Designer.cs:83 ..\..\SettingsDialog.Designer.cs:231
-msgid "&Browse..."
-msgstr "&Parcourir..."
-
-#: ..\..\AddUrlDialog.Designer.cs:76
-#: ..\..\FitToSizeResultsDialog.Designer.cs:81
-#: ..\..\AddFolderDialog.Designer.cs:126 ..\..\AddSizeDialog.Designer.cs:76
-#: ..\..\FitToSizeDialog.Designer.cs:117 ..\..\IcoPresetDialog.Designer.cs:164
-#: ..\..\ProgressDialog.Designer.cs:83 ..\..\PresetDialog.Designer.cs:216
-#: ..\..\SettingsDialog.Designer.cs:304
-msgid "&Cancel"
-msgstr "&Annuler"
-
-#: ..\..\ManagePresetsDialog.Designer.cs:106
-msgid "&Close"
-msgstr "&Fermer"
-
-#: ..\..\MainWindow.cs:292
-msgid "&Convert"
-msgstr "&Convertir"
-
-#: ..\..\AboutDialog.Designer.cs:98
-msgid "&Copy Info"
-msgstr "&Copier les infos"
-
-#: ..\..\MainWindow.Designer.cs:288
-msgid "&Crop"
-msgstr "&Recadrer"
-
-#: ..\..\SettingsDialog.Designer.cs:260
-msgid "&Detect images in clipboard"
-msgstr "&Détecter les images dans le presse-papiers"
-
-#: ..\..\MainWindow.cs:311
-msgid "&Donate..."
-msgstr "Faire un &don..."
-
-#: ..\..\MainWindow.cs:282
-msgid "&Edit"
-msgstr "É&dition"
-
-#: ..\..\ManagePresetsDialog.Designer.cs:88
+#: ManagePresetsDialog.cs:35
 msgid "&Edit..."
 msgstr "&Modifier..."
 
-#: ..\..\IcoPresetDialog.Designer.cs:91
-msgid "&Favicon"
-msgstr "&Favicon"
+#: ManagePresetsDialog.cs:143
+#, csharp-format
+msgid "Remove the preset \"{0}\"?"
+msgstr "Supprimer le préréglage « {0} » ?"
 
-#: ..\..\MainWindow.cs:267
-msgid "&File"
-msgstr "&Fichier"
+#: ManagePresetsDialog.cs:144
+msgid "Remove Preset"
+msgstr "Supprimer le préréglage"
 
-#: ..\..\MainWindow.cs:300
-msgid "&Fit to File Size..."
-msgstr "A&juster à la taille du fichier..."
+#: Models/ImageItem.cs:16
+#, csharp-format
+msgid "{0} ({1}, {2}, {3})"
+msgstr "{0} ({1}, {2}, {3})"
 
-#: ..\..\AddFolderDialog.Designer.cs:66
-msgid "&Folder:"
-msgstr "&Dossier :"
+#: PresetDialog.cs:43
+msgid "Edit Preset"
+msgstr "Modifier le préréglage"
 
-#: ..\..\MainWindow.Designer.cs:221 ..\..\PresetDialog.Designer.cs:178
-msgid "&Height:"
-msgstr "&Hauteur :"
+#: PresetDialog.cs:43
+msgid "Add Preset"
+msgstr "Ajouter un préréglage"
 
-#: ..\..\MainWindow.cs:306
-msgid "&Help"
-msgstr "&Aide"
-
-#: ..\..\MainWindow.Designer.cs:279
-msgid "&Keep proportions"
-msgstr "&Garder les proportions"
-
-#: ..\..\SettingsDialog.Designer.cs:118
-msgid "&Language:"
-msgstr "&Langue :"
-
-#: ..\..\FitToSizeDialog.Designer.cs:81
-msgid "&Limit width (keeps proportions)"
-msgstr "&Limiter la largeur (conserve les proportions)"
-
-#: ..\..\AddUrlDialog.Designer.cs:51
-msgid "&Link:"
-msgstr "&Lien :"
-
-#: ..\..\Utils\PresetMenuBuilder.cs:46
-msgid "&Manage Presets..."
-msgstr "&Gérer les préréglages..."
-
-#: ..\..\PresetDialog.Designer.cs:95
+#: PresetDialog.cs:49
 msgid "&Name:"
 msgstr "&Nom :"
 
-#: ..\..\AddUrlDialog.Designer.cs:67 ..\..\AddSizeDialog.Designer.cs:67
-#: ..\..\AddFolderDialog.Designer.cs:117 ..\..\FitToSizeDialog.Designer.cs:108
-#: ..\..\AboutDialog.Designer.cs:117 ..\..\IcoPresetDialog.Designer.cs:155
-#: ..\..\PresetDialog.Designer.cs:207 ..\..\SettingsDialog.Designer.cs:293
-msgid "&OK"
-msgstr "&OK"
+#: PresetDialog.cs:55
+msgid "Keep proportions"
+msgstr "Garder les proportions"
 
-#: ..\..\Utils\PresetMenuBuilder.cs:33
-msgid "&Presets"
-msgstr "&Préréglages"
+#: PresetDialog.cs:55
+msgid "Crop"
+msgstr "Recadrer"
 
-#: ..\..\IcoPresetDialog.Designer.cs:145 ..\..\MainWindow.cs:286
-#: ..\..\ManagePresetsDialog.Designer.cs:97
-msgid "&Remove"
-msgstr "&Supprimer"
+#: PresetDialog.cs:60
+msgid ""
+"With Keep proportions, fill in one size to scale every image to it, or both "
+"to fit images inside that box."
+msgstr ""
+"Avec « Garder les proportions », indiquez une seule taille pour y ramener "
+"chaque image, ou les deux pour faire tenir les images dans ce cadre."
 
-#: ..\..\SettingsDialog.Designer.cs:240
-msgid "&Reset"
-msgstr "&Réinitialiser"
+#: PresetDialog.cs:167 PresetDialog.cs:171
+msgid "Please enter a name for the preset."
+msgstr "Veuillez saisir un nom pour le préréglage."
 
-#: ..\..\SettingsDialog.Designer.cs:250
-msgid "&Save converted images in the same folder as the original"
-msgstr "Enregi&strer les images converties dans le même dossier que l'original"
-
-#: ..\..\MainWindow.cs:275
-msgid "&Settings..."
-msgstr "&Paramètres..."
-
-#: ..\..\SettingsDialog.Designer.cs:271
-msgid "&Target formats to show in the list"
-msgstr "&Formats cibles à afficher dans la liste"
-
-#: ..\..\MainWindow.Designer.cs:202 ..\..\PresetDialog.Designer.cs:159
-msgid "&Width:"
-msgstr "&Largeur :"
-
-#: ..\..\AboutDialog.cs:18
-#, csharp-format
-msgid "© {0} Oire Software"
-msgstr "© {0} Oire Software"
-
-#: ..\..\MainWindow.cs:470 ..\..\MainWindow.cs:1645 ..\..\MainWindow.cs:1711
-#, csharp-format
-msgid "1 image in queue"
-msgid_plural "{0} images in queue"
-msgstr[0] "1 image dans la file"
-msgstr[1] "{0} images dans la file"
-
-#: ..\..\Utils\ConfigSerializer.cs:236
-#, csharp-format
-msgid "A copy of the original file was saved as {0}."
-msgstr "Une copie du fichier d'origine a été enregistrée sous {0}."
-
-#: ..\..\PresetDialog.cs:125
+#: PresetDialog.cs:168
 #, csharp-format
 msgid "A preset name can be at most {0} characters long."
 msgstr "Le nom d'un préréglage ne peut pas dépasser {0} caractères."
 
-#: ..\..\PresetDialog.cs:126
+#: PresetDialog.cs:169
 msgid ""
 "A preset name can't contain tabs, line breaks or other control characters."
 msgstr ""
 "Le nom d'un préréglage ne peut contenir ni tabulations, ni sauts de ligne, "
 "ni autres caractères de contrôle."
 
-#: ..\..\PresetDialog.cs:127
+#: PresetDialog.cs:170
 #, csharp-format
 msgid "A preset named \"{0}\" already exists."
 msgstr "Un préréglage nommé « {0} » existe déjà."
 
-#: ..\..\AboutDialog.cs:16
-msgid "About SIC!"
-msgstr "À propos de SIC!"
+#: PresetDialog.cs:179
+msgid "Invalid name"
+msgstr "Nom non valide"
 
-#: ..\..\MainWindow.cs:268
-msgid "Add &Image..."
-msgstr "Ajouter une &image..."
-
-#: ..\..\MainWindow.cs:270
-msgid "Add F&older..."
-msgstr "Ajouter un d&ossier..."
-
-#: ..\..\AddFolderDialog.cs:32
-msgid "Add Folder"
-msgstr "Ajouter un dossier"
-
-#: ..\..\MainWindow.cs:272
-msgid "Add Image by &Link..."
-msgstr "Ajouter une image par &lien..."
-
-#: ..\..\AddUrlDialog.cs:15
-msgid "Add Image by Link"
-msgstr "Ajouter une image par lien"
-
-#: ..\..\MainWindow.cs:1687
-msgid "Add Images"
-msgstr "Ajouter des images"
-
-#: ..\..\PresetDialog.cs:38
-msgid "Add Preset"
-msgstr "Ajouter un préréglage"
-
-#: ..\..\AddSizeDialog.cs:18
-msgid "Add Size"
-msgstr "Ajouter une taille"
-
-#: ..\..\MainWindow.cs:368
-msgid "Add your images here"
-msgstr "Ajoutez vos images ici"
-
-#: ..\..\MainWindow.cs:1497
-#, csharp-format
-msgid "Added {0} from URL"
-msgstr "{0} ajouté depuis l'URL"
-
-#: ..\..\MainWindow.cs:1442
-msgid "Added image from clipboard"
-msgstr "Image ajoutée depuis le presse-papiers"
-
-#: ..\..\MainWindow.cs:391
-msgid "All files"
-msgstr "Tous les fichiers"
-
-#: ..\..\AddFolderDialog.cs:10
-msgid "All supported images"
-msgstr "Toutes les images prises en charge"
-
-#: ..\..\MainWindow.cs:278
-msgid "Alt+F4"
-msgstr "Alt+F4"
-
-#: ..\..\Program.cs:53
+#: Program.cs:41
 #, csharp-format
 msgid ""
 "An unexpected error occurred:\n"
@@ -414,430 +1071,100 @@ msgstr ""
 "\n"
 "L'application va continuer à fonctionner."
 
-#: ..\..\IcoPresetDialog.Designer.cs:100
-msgid "Application &Icon"
-msgstr "&Icône d'application"
+#: Program.cs:62
+msgid "SIC! is already running. Press Alt+Tab to switch to it."
+msgstr "SIC! est déjà ouvert. Appuyez sur Alt+Tab pour y basculer."
 
-#: ..\..\Program.cs:228
-msgid "Available presets:"
-msgstr "Préréglages disponibles :"
-
-#: ..\..\AddFolderDialog.cs:18
-msgid "AVIF images (*.avif)"
-msgstr "Images AVIF (*.avif)"
-
-#: ..\..\AddFolderDialog.cs:15
-msgid "BMP images (*.bmp)"
-msgstr "Images BMP (*.bmp)"
-
-#: ..\..\FitToSizeResultsDialog.Designer.cs:55
-msgid "C&hoose a result to convert to:"
-msgstr "C&hoisissez un résultat à convertir :"
-
-#: ..\..\IcoPresetDialog.Designer.cs:108
-msgid "C&ustom"
-msgstr "Personnal&isé"
-
-#: ..\..\MainWindow.cs:695
-msgid "Cancelled."
-msgstr "Annulé."
-
-#: ..\..\SettingsDialog.Designer.cs:146
-msgid "Check for &updates on startup"
-msgstr "Rechercher les mises à &jour au démarrage"
-
-#: ..\..\MainWindow.cs:309
-msgid "Check for &Updates..."
-msgstr "Vérifier les mises à &jour..."
-
-#: ..\..\SettingsDialog.Designer.cs:156
-msgid "Check for updates in the back&ground:"
-msgstr "Rechercher les mises à jour en &arrière-plan :"
-
-#: ..\..\MainWindow.cs:853
-#, csharp-format
-msgid "Checking {0} ({1}/{2})..."
-msgstr "Vérification de {0} ({1}/{2})..."
-
-#: ..\..\MainWindow.cs:1350
-msgid "Clipboard Content Detected"
-msgstr "Contenu du presse-papiers détecté"
-
-#: ..\..\MainWindow.cs:1554
-msgid "Cloud Files"
-msgstr "Fichiers dans le cloud"
-
-#: ..\..\FitToSizeResultsDialog.Designer.cs:72
-msgid "Con&vert"
-msgstr "Con&vertir"
-
-#: ..\..\MainWindow.cs:1305
-msgid "Confirm Exit"
-msgstr "Confirmer la fermeture"
-
-#: ..\..\SettingsDialog.Designer.cs:136
-msgid "Confirm on exit with non-empty &queue"
-msgstr "&Confirmer la fermeture avec une file non vide"
-
-#: ..\..\MainWindow.cs:702 ..\..\MainWindow.cs:936
-msgid "Conversion Complete"
-msgstr "Conversion terminée"
-
-#: ..\..\MainWindow.cs:653 ..\..\MainWindow.cs:944
-msgid "Conversion Error"
-msgstr "Erreur de conversion"
-
-#: ..\..\Program.cs:340
-#, csharp-format
-msgid "Conversion failed: {0}"
-msgstr "Échec de la conversion : {0}"
-
-#: ..\..\MainWindow.cs:295 ..\..\MainWindow.Designer.cs:269
-msgid "Convert &All"
-msgstr "&Tout convertir"
-
-#: ..\..\MainWindow.cs:293 ..\..\MainWindow.Designer.cs:259
-msgid "Convert &Selected"
-msgstr "Convertir la &sélection"
-
-#: ..\..\MainWindow.cs:933 ..\..\Program.cs:336
-#, csharp-format
-msgid "Converted: {0}"
-msgstr "Converti : {0}"
-
-#: ..\..\MainWindow.cs:605
-#, csharp-format
-msgid "Converting {0} ({1}/{2})..."
-msgstr "Conversion de {0} ({1}/{2})..."
-
-#: ..\..\MainWindow.cs:589 ..\..\MainWindow.cs:607 ..\..\MainWindow.cs:762
-#: ..\..\MainWindow.cs:766 ..\..\MainWindow.cs:911 ..\..\MainWindow.cs:912
-#: ..\..\MainWindow.cs:916
-msgid "Converting..."
-msgstr "Conversion..."
-
-#: ..\..\AboutDialog.cs:42
-msgid "Copied!"
-msgstr "Copié !"
-
-#: ..\..\MainWindow.cs:298
-msgid "Create Multi-size &ICO..."
-msgstr "Créer un &ICO multi-tailles..."
-
-#: ..\..\IcoPresetDialog.cs:28
-msgid "Create Multi-size ICO"
-msgstr "Créer un ICO multi-tailles"
-
-#: ..\..\MainWindow.cs:761
-msgid "Creating multi-size ICO..."
-msgstr "Création de l'ICO multi-tailles..."
-
-#: ..\..\PresetDialog.cs:45
-msgid "Crop"
-msgstr "Recadrer"
-
-#: ..\..\Services\ResizeErrorDescriber.cs:27
-#, csharp-format
-msgid "Crop mode requires a valid height (1–{0})."
-msgstr "Le mode recadrage nécessite une hauteur valide (1–{0})."
-
-#: ..\..\Services\ResizeErrorDescriber.cs:25
-#, csharp-format
-msgid "Crop mode requires a valid width (1–{0})."
-msgstr "Le mode recadrage nécessite une largeur valide (1–{0})."
-
-#: ..\..\Program.cs:315
-msgid "Crop mode requires both width and height (e.g. --resize 128x128 --crop)"
-msgstr ""
-"Le mode recadrage nécessite la largeur et la hauteur (ex. --resize 128x128 --"
-"crop)"
-
-#: ..\..\MainWindow.cs:275
-msgid "Ctrl+,"
-msgstr "Ctrl+,"
-
-#: ..\..\MainWindow.cs:298
-msgid "Ctrl+Alt+F5"
-msgstr "Ctrl+Alt+F5"
-
-#: ..\..\MainWindow.cs:300
-msgid "Ctrl+Alt+Shift+F5"
-msgstr "Ctrl+Alt+Maj+F5"
-
-#: ..\..\MainWindow.cs:272
-msgid "Ctrl+L"
-msgstr "Ctrl+L"
-
-#: ..\..\MainWindow.cs:268
-msgid "Ctrl+N"
-msgstr "Ctrl+N"
-
-#: ..\..\MainWindow.cs:311
-msgid "Ctrl+Shift+D"
-msgstr "Ctrl+Maj+D"
-
-#: ..\..\MainWindow.cs:288
-msgid "Ctrl+Shift+Del"
-msgstr "Ctrl+Maj+Suppr"
-
-#: ..\..\MainWindow.cs:295
-msgid "Ctrl+Shift+F5"
-msgstr "Ctrl+Maj+F5"
-
-#: ..\..\MainWindow.cs:270
-msgid "Ctrl+Shift+N"
-msgstr "Ctrl+Maj+N"
-
-#: ..\..\MainWindow.cs:286
-msgid "Del"
-msgstr "Suppr"
-
-#: ..\..\MainWindow.Designer.cs:135 ..\..\MainWindow.cs:360
-msgid "Dimensions"
-msgstr "Dimensions"
-
-#: ..\..\MainWindow.cs:1471
-msgid "Downloading image..."
-msgstr "Téléchargement de l'image..."
-
-#: ..\..\MainWindow.cs:1484
-#, csharp-format
-msgid "Downloading image... ({0} KB)"
-msgstr "Téléchargement de l'image... ({0} Ko)"
-
-#: ..\..\MainWindow.cs:1481
-#, csharp-format
-msgid "Downloading image... {0}%"
-msgstr "Téléchargement de l'image... {0}%"
-
-#: ..\..\MainWindow.cs:1472
-msgid "Downloading..."
-msgstr "Téléchargement..."
-
-#: ..\..\MainWindow.cs:278
-msgid "E&xit"
-msgstr "&Quitter"
-
-#: ..\..\PresetDialog.cs:38
-msgid "Edit Preset"
-msgstr "Modifier le préréglage"
-
-#: ..\..\Program.cs:251
-msgid "Either --output, --format or --preset must be specified."
-msgstr "Il faut spécifier --output, --format ou --preset."
-
-#: ..\..\MainWindow.cs:794 ..\..\MainWindow.cs:863 ..\..\MainWindow.cs:1445
-#: ..\..\MainWindow.cs:1504 ..\..\MainWindow.cs:1509 ..\..\MainWindow.cs:1697
-#: ..\..\Utils\Config.cs:68 ..\..\Program.cs:54 ..\..\Program.cs:102
-msgid "Error"
-msgstr "Erreur"
-
-#: ..\..\MainWindow.cs:1677
-msgid "Errors:"
-msgstr "Erreurs :"
-
-#: ..\..\SettingsDialog.cs:126
-msgid "Every 3 days"
-msgstr "Tous les 3 jours"
-
-#: ..\..\IcoPresetDialog.cs:84
-msgid "Existing size"
-msgstr "Taille existante"
-
-#: ..\..\MainWindow.cs:307
-msgid "F1"
-msgstr "F1"
-
-#: ..\..\MainWindow.cs:293
-msgid "F5"
-msgstr "F5"
-
-#: ..\..\MainWindow.cs:652 ..\..\MainWindow.cs:793 ..\..\MainWindow.cs:943
-msgid "Failed"
-msgstr "Échoué"
-
-#: ..\..\MainWindow.cs:863
-#, csharp-format
-msgid ""
-"Failed to analyze the image:\n"
-"{0}"
-msgstr ""
-"Échec de l’analyse de l’image :\n"
-"{0}"
-
-#: ..\..\MainWindow.cs:653 ..\..\MainWindow.cs:944
-#, csharp-format
-msgid ""
-"Failed to convert {0}:\n"
-"{1}"
-msgstr ""
-"Échec de la conversion de {0} :\n"
-"{1}"
-
-#: ..\..\MainWindow.cs:794
-#, csharp-format
-msgid ""
-"Failed to create multi-size ICO:\n"
-"{0}"
-msgstr ""
-"Échec de la création de l'ICO multi-tailles :\n"
-"{0}"
-
-#: ..\..\MainWindow.cs:1445
-#, csharp-format
-msgid ""
-"Failed to load clipboard image:\n"
-"{0}"
-msgstr ""
-"Échec du chargement de l'image du presse-papiers :\n"
-"{0}"
-
-#: ..\..\MainWindow.cs:1509
-#, csharp-format
-msgid ""
-"Failed to load image from URL:\n"
-"{0}"
-msgstr ""
-"Échec du chargement de l'image depuis l'URL :\n"
-"{0}"
-
-#: ..\..\MainWindow.cs:1697
-#, csharp-format
-msgid ""
-"Failed to load image:\n"
-"{0}\n"
-"{1}"
-msgstr ""
-"Échec du chargement de l'image :\n"
-"{0}\n"
-"{1}"
-
-#: ..\..\Program.cs:98
+#: Program.cs:80
 #, csharp-format
 msgid "Fatal error: {0}"
 msgstr "Erreur fatale : {0}"
 
-#: ..\..\AddFolderDialog.Designer.cs:90
-msgid "Fi&lter:"
-msgstr "Fi&ltre :"
+#: Program.cs:107
+msgid "Unable to start the program up. Please contact the developer."
+msgstr ""
+"Impossible de démarrer le programme. Veuillez contacter le développeur."
 
-#: ..\..\MainWindow.cs:1720
-msgid "File Already Exists"
-msgstr "Le fichier existe déjà"
+#: Program.cs:149
+#, csharp-format
+msgid ""
+"Warning! The output folder \"{0}\" no longer exists. Using default folder."
+msgstr ""
+"Attention ! Le dossier de sortie « {0} » n'existe plus. Utilisation du "
+"dossier par défaut."
 
-#: ..\..\MainWindow.Designer.cs:131 ..\..\MainWindow.cs:358
-msgid "File Name"
-msgstr "Nom du fichier"
+#: Program.cs:165
+msgid "Path to the source image file or a URL"
+msgstr "Chemin du fichier image source ou une URL"
 
-#: ..\..\Program.cs:212
+#: Program.cs:166
+msgid "Path for the converted image (format inferred from extension)"
+msgstr "Chemin de l'image convertie (format déduit de l'extension)"
+
+#: Program.cs:167
+msgid "Target format (e.g. jpg, png, webp). Used when --output is omitted."
+msgstr "Format cible (ex. jpg, png, webp). Utilisé lorsque --output est omis."
+
+#: Program.cs:168
+msgid "Resize dimensions as WxH, Wx, or xH (e.g. 128x128, 128x, x128)"
+msgstr "Dimensions sous forme LxH, Lx ou xH (ex. 128x128, 128x, x128)"
+
+#: Program.cs:169
+msgid "Use crop mode (scale to cover, then center-crop to exact dimensions)"
+msgstr ""
+"Mode recadrage (mise à l'échelle pour couvrir, puis recadrage centré aux "
+"dimensions exactes)"
+
+#: Program.cs:170
+msgid ""
+"Name of a saved preset to convert with. --output, --format, --resize and --"
+"crop override the matching part of it."
+msgstr ""
+"Nom d'un préréglage enregistré à utiliser pour la conversion. --output, --"
+"format, --resize et --crop remplacent la partie correspondante."
+
+#: Program.cs:172
+msgid "SIC! — Simple Image Converter"
+msgstr "SIC! — Convertisseur d'images simple"
+
+#: Program.cs:194
 #, csharp-format
 msgid "File not found: {0}"
 msgstr "Fichier introuvable : {0}"
 
-#: ..\..\FitToSizeDialog.cs:20
-msgid "Fit to File Size"
-msgstr "Ajuster à la taille du fichier"
-
-#: ..\..\FitToSizeResultsDialog.cs:25
-msgid "Fit to File Size — Results"
-msgstr "Ajuster à la taille du fichier — Résultats"
-
-#: ..\..\MainWindow.cs:836
-msgid "Fitting..."
-msgstr "Ajustement..."
-
-#: ..\..\SettingsDialog.cs:204
-msgid "Folder Not Found"
-msgstr "Dossier introuvable"
-
-#: ..\..\MainWindow.Designer.cs:133 ..\..\MainWindow.cs:359
-msgid "Format"
-msgstr "Format"
-
-#: ..\..\SettingsDialog.Designer.cs:86
-msgid "General"
-msgstr "Général"
-
-#: ..\..\AddFolderDialog.cs:17
-msgid "GIF images (*.gif)"
-msgstr "Images GIF (*.gif)"
-
-#: ..\..\AboutDialog.Designer.cs:88
-msgid "GitHub Repository"
-msgstr "Dépôt GitHub"
-
-#: ..\..\AddFolderDialog.cs:19
-msgid "HEIC images (*.heic, *.heif)"
-msgstr "Images HEIC (*.heic, *.heif)"
-
-#: ..\..\MainWindow.cs:822
-msgid ""
-"ICO and GIF can't be fitted to a file size, and no other format is enabled.\n"
-"Please enable at least one more target format in Settings."
-msgstr ""
-"ICO et GIF ne peuvent pas être ajustés à une taille de fichier, et aucun "
-"autre format n'est activé.\n"
-"Veuillez activer au moins un autre format cible dans les paramètres."
-
-#: ..\..\MainWindow.cs:786
-msgid "ICO Created"
-msgstr "ICO créé"
-
-#: ..\..\AddFolderDialog.cs:14
-msgid "ICO icons (*.ico)"
-msgstr "Icônes ICO (*.ico)"
-
-#: ..\..\MainWindow.cs:936
+#: Program.cs:205
 #, csharp-format
-msgid ""
-"Image converted successfully:\n"
-"{0}"
+msgid "Unknown preset: {0}"
+msgstr "Préréglage inconnu : {0}"
+
+#: Program.cs:207
+msgid "There are no saved presets."
+msgstr "Aucun préréglage enregistré."
+
+#: Program.cs:210
+msgid "Available presets:"
+msgstr "Préréglages disponibles :"
+
+#: Program.cs:224
+msgid "Output path must have a file extension (e.g. .jpg, .png)"
 msgstr ""
-"Image convertie avec succès :\n"
-"{0}"
+"Le chemin de sortie doit avoir une extension de fichier (ex. .jpg, .png)"
 
-#: ..\..\MainWindow.cs:391
-msgid "Image files"
-msgstr "Fichiers image"
+#: Program.cs:233
+msgid "Either --output, --format or --preset must be specified."
+msgstr "Il faut spécifier --output, --format ou --preset."
 
-#: ..\..\SettingsDialog.Designer.cs:175
-msgid "Images"
-msgstr "Images"
-
-#: ..\..\AddFolderDialog.Designer.cs:107
-msgid "Include &All Subfolders"
-msgstr "Inclure &tous les sous-dossiers"
-
-#: ..\..\Services\ResizeErrorDescriber.cs:32
-msgid "Invalid dimensions"
-msgstr "Dimensions non valides"
-
-#: ..\..\Services\ResizeErrorDescriber.cs:27
-#: ..\..\Services\ResizeErrorDescriber.cs:31
-msgid "Invalid height"
-msgstr "Hauteur non valide"
-
-#: ..\..\Program.cs:299
+#: Program.cs:239
 #, csharp-format
-msgid "Invalid height value: {0}"
-msgstr "Valeur de hauteur non valide : {0}"
+msgid "Unsupported format: {0}"
+msgstr "Format non pris en charge : {0}"
 
-#: ..\..\AddUrlDialog.cs:35 ..\..\MainWindow.cs:1461
-msgid "Invalid link"
-msgstr "Lien non valide"
-
-#: ..\..\PresetDialog.cs:136
-msgid "Invalid name"
-msgstr "Nom non valide"
-
-#: ..\..\Program.cs:303
+#: Program.cs:240
 #, csharp-format
-msgid "Invalid resize format: {0}. At least one dimension is required."
-msgstr ""
-"Format de redimensionnement non valide : {0}. Au moins une dimension est "
-"requise."
+msgid "Supported formats: {0}"
+msgstr "Formats pris en charge : {0}"
 
-#: ..\..\Program.cs:286
+#: Program.cs:268
 #, csharp-format
 msgid ""
 "Invalid resize format: {0}. Use WxH, Wx, xH, or W (e.g. 128x128, 128x, x128, "
@@ -846,351 +1173,251 @@ msgstr ""
 "Format de redimensionnement non valide : {0}. Utilisez LxH, Lx, xH ou L (ex. "
 "128x128, 128x, x128, 128)"
 
-#: ..\..\FitToSizeDialog.cs:50
-msgid "Invalid size"
-msgstr "Taille non valide"
-
-#: ..\..\AddSizeDialog.cs:33
-msgid "Invalid Size"
-msgstr "Taille non valide"
-
-#: ..\..\FitToSizeDialog.cs:68 ..\..\Services\ResizeErrorDescriber.cs:25
-#: ..\..\Services\ResizeErrorDescriber.cs:29
-msgid "Invalid width"
-msgstr "Largeur non valide"
-
-#: ..\..\Program.cs:295
+#: Program.cs:277
 #, csharp-format
 msgid "Invalid width value: {0}"
 msgstr "Valeur de largeur non valide : {0}"
 
-#: ..\..\AddFolderDialog.cs:11
-msgid "JPEG images (*.jpg, *.jpeg)"
-msgstr "Images JPEG (*.jpg, *.jpeg)"
-
-#: ..\..\PresetDialog.cs:45
-msgid "Keep proportions"
-msgstr "Garder les proportions"
-
-#: ..\..\MainWindow.cs:1575 ..\..\MainWindow.cs:1599
+#: Program.cs:281
 #, csharp-format
-msgid "Loading images ({0}/{1})..."
-msgstr "Chargement des images ({0}/{1})..."
+msgid "Invalid height value: {0}"
+msgstr "Valeur de hauteur non valide : {0}"
 
-#: ..\..\MainWindow.cs:1576
-msgid "Loading..."
-msgstr "Chargement..."
-
-#: ..\..\MainWindow.cs:835
-msgid "Looking for the best fit..."
-msgstr "Recherche du meilleur ajustement..."
-
-#: ..\..\ManagePresetsDialog.cs:28
-msgid "Manage Presets"
-msgstr "Gérer les préréglages"
-
-#: ..\..\FitToSizeDialog.Designer.cs:90
-msgid "Maximum &width (px):"
-msgstr "Largeur &maximale (px) :"
-
-#: ..\..\FitToSizeDialog.Designer.cs:65
-msgid "Maximum file size (&KB):"
-msgstr "Taille maximale du fichier (&Ko) :"
-
-#: ..\..\MainWindow.cs:786
+#: Program.cs:285
 #, csharp-format
-msgid ""
-"Multi-size ICO created successfully:\n"
-"{0}"
+msgid "Invalid resize format: {0}. At least one dimension is required."
 msgstr ""
-"ICO multi-tailles créé avec succès :\n"
-"{0}"
+"Format de redimensionnement non valide : {0}. Au moins une dimension est "
+"requise."
 
-#: ..\..\MainWindow.cs:783
-#, csharp-format
-msgid "Multi-size ICO created: {0}"
-msgstr "ICO multi-tailles créé : {0}"
-
-#: ..\..\Program.cs:188
-msgid ""
-"Name of a saved preset to convert with. --output, --format, --resize and --"
-"crop override the matching part of it."
+#: Program.cs:297
+msgid "Crop mode requires both width and height (e.g. --resize 128x128 --crop)"
 msgstr ""
-"Nom d'un préréglage enregistré à utiliser pour la conversion. --output, --"
-"format, --resize et --crop remplacent la partie correspondante."
+"Le mode recadrage nécessite la largeur et la hauteur (ex. --resize 128x128 --"
+"crop)"
 
-#: ..\..\SettingsDialog.cs:129
-msgid "Never"
-msgstr "Jamais"
-
-#: ..\..\MainWindow.cs:823 ..\..\MainWindow.cs:873
-msgid "No fit found"
-msgstr "Aucun ajustement trouvé"
-
-#: ..\..\AddFolderDialog.cs:65
-msgid "No folder selected"
-msgstr "Aucun dossier sélectionné"
-
-#: ..\..\MainWindow.cs:531
-msgid "No format selected"
-msgstr "Aucun format sélectionné"
-
-#: ..\..\SettingsDialog.cs:215
-msgid "No Formats Selected"
-msgstr "Aucun format sélectionné"
-
-#: ..\..\MainWindow.cs:415
-msgid "No images found"
-msgstr "Aucune image trouvée"
-
-#: ..\..\MainWindow.cs:708
-msgid "No images to convert. Add some images first."
-msgstr "Aucune image à convertir. Ajoutez d'abord des images."
-
-#: ..\..\AddUrlDialog.cs:26
-msgid "No link entered"
-msgstr "Aucun lien saisi"
-
-#: ..\..\MainWindow.cs:415
-msgid "No matching images found in the selected folder."
-msgstr "Aucune image correspondante trouvée dans le dossier sélectionné."
-
-#: ..\..\Utils\PresetMenuBuilder.cs:36
-msgid "No presets yet"
-msgstr "Aucun préréglage pour l'instant"
-
-#: ..\..\IcoPresetDialog.cs:126
-msgid "No Sizes"
-msgstr "Aucune taille"
-
-#: ..\..\MainWindow.cs:872
+#: Program.cs:308
 #, csharp-format
-msgid ""
-"None of the enabled formats can bring this image under {0} KB.\n"
-"Try a larger size, a smaller width, or enabling more formats in Settings."
-msgstr ""
-"Aucun des formats activés ne peut réduire cette image en dessous de {0} Ko.\n"
-"Essayez une taille plus grande, une largeur plus petite ou activez davantage "
-"de formats dans les Paramètres."
+msgid "Skipped: {0} is already in {1} format."
+msgstr "Ignoré : {0} est déjà au format {1}."
 
-#: ..\..\MainWindow.cs:708
-msgid "Nothing to convert"
-msgstr "Rien à convertir"
-
-#: ..\..\AboutDialog.Designer.cs:78
-msgid "Oire Software"
-msgstr "Oire Software"
-
-#: ..\..\SettingsDialog.cs:125
-msgid "Once a day"
-msgstr "Une fois par jour"
-
-#: ..\..\SettingsDialog.cs:128
-msgid "Once a month"
-msgstr "Une fois par mois"
-
-#: ..\..\SettingsDialog.cs:127
-msgid "Once a week"
-msgstr "Une fois par semaine"
-
-#: ..\..\SettingsDialog.Designer.cs:212
-msgid "Output &Folder:"
-msgstr "D&ossier de sortie :"
-
-#: ..\..\MainWindow.cs:560 ..\..\Program.cs:161
-msgid "Output Folder Not Found"
-msgstr "Dossier de sortie introuvable"
-
-#: ..\..\Program.cs:242
-msgid "Output path must have a file extension (e.g. .jpg, .png)"
-msgstr ""
-"Le chemin de sortie doit avoir une extension de fichier (ex. .jpg, .png)"
-
-#: ..\..\MainWindow.cs:1748
-msgid "Overwrite"
-msgstr "Remplacer"
-
-#: ..\..\Program.cs:184
-msgid "Path for the converted image (format inferred from extension)"
-msgstr "Chemin de l'image convertie (format déduit de l'extension)"
-
-#: ..\..\Program.cs:183
-msgid "Path to the source image file or a URL"
-msgstr "Chemin du fichier image source ou une URL"
-
-#: ..\..\IcoPresetDialog.cs:125
-msgid "Please add at least one size to the list."
-msgstr "Veuillez ajouter au moins une taille à la liste."
-
-#: ..\..\AddUrlDialog.cs:26
-msgid "Please enter a link."
-msgstr "Veuillez saisir un lien."
-
-#: ..\..\FitToSizeDialog.cs:49
-msgid "Please enter a maximum file size in KB (a whole number of at least 1)."
-msgstr ""
-"Veuillez saisir une taille de fichier maximale en Ko (un nombre entier d’au "
-"moins 1)."
-
-#: ..\..\PresetDialog.cs:124 ..\..\PresetDialog.cs:128
-msgid "Please enter a name for the preset."
-msgstr "Veuillez saisir un nom pour le préréglage."
-
-#: ..\..\AddSizeDialog.cs:32
+#: Program.cs:323
 #, csharp-format
-msgid "Please enter a number between {0} and {1}."
-msgstr "Veuillez saisir un nombre entre {0} et {1}."
+msgid "Conversion failed: {0}"
+msgstr "Échec de la conversion : {0}"
 
-#: ..\..\AddUrlDialog.cs:34
-msgid "Please enter a valid link starting with http:// or https://."
-msgstr "Veuillez saisir un lien valide commençant par http:// ou https://."
-
-#: ..\..\FitToSizeDialog.cs:67
+#: Services/PresetDescriber.cs:18
 #, csharp-format
-msgid "Please enter a valid maximum width (1–{0})."
-msgstr "Veuillez saisir une largeur maximale valide (1–{0})."
+msgid "{0}, crop to {1}x{2}"
+msgstr "{0}, recadrer en {1}x{2}"
 
-#: ..\..\Services\ResizeErrorDescriber.cs:32
+#: Services/PresetDescriber.cs:19
+#, csharp-format
+msgid "{0}, fit inside {1}x{2}"
+msgstr "{0}, ajuster dans {1}x{2}"
+
+#: Services/PresetDescriber.cs:20
+#, csharp-format
+msgid "{0}, width {1}"
+msgstr "{0}, largeur {1}"
+
+#: Services/PresetDescriber.cs:21
+#, csharp-format
+msgid "{0}, height {1}"
+msgstr "{0}, hauteur {1}"
+
+#: Services/PresetDescriber.cs:30
+#, csharp-format
+msgid "{0}: {1}"
+msgstr "{0} : {1}"
+
+#: Services/ResizeErrorDescriber.cs:25
+#, csharp-format
+msgid "Crop mode requires a valid width (1–{0})."
+msgstr "Le mode recadrage nécessite une largeur valide (1–{0})."
+
+#: Services/ResizeErrorDescriber.cs:27
+#, csharp-format
+msgid "Crop mode requires a valid height (1–{0})."
+msgstr "Le mode recadrage nécessite une hauteur valide (1–{0})."
+
+#: Services/ResizeErrorDescriber.cs:27 Services/ResizeErrorDescriber.cs:31
+msgid "Invalid height"
+msgstr "Hauteur non valide"
+
+#: Services/ResizeErrorDescriber.cs:29
+#, csharp-format
+msgid "The width must be a whole number from 1 to {0}, or left empty."
+msgstr "La largeur doit être un nombre entier de 1 à {0}, ou rester vide."
+
+#: Services/ResizeErrorDescriber.cs:31
+#, csharp-format
+msgid "The height must be a whole number from 1 to {0}, or left empty."
+msgstr "La hauteur doit être un nombre entier de 1 à {0}, ou rester vide."
+
+#: Services/ResizeErrorDescriber.cs:32
 #, csharp-format
 msgid "Please enter at least one valid dimension (1–{0})."
 msgstr "Veuillez saisir au moins une dimension valide (1–{0})."
 
-#: ..\..\AddFolderDialog.cs:65
-msgid "Please select a folder."
-msgstr "Veuillez sélectionner un dossier."
+#: Services/ResizeErrorDescriber.cs:32
+msgid "Invalid dimensions"
+msgstr "Dimensions non valides"
 
-#: ..\..\MainWindow.cs:531
-msgid "Please select a target format."
-msgstr "Veuillez sélectionner un format cible."
-
-#: ..\..\SettingsDialog.cs:214
-msgid "Please show at least one target format."
-msgstr "Veuillez afficher au moins un format cible."
-
-#: ..\..\ProgressDialog.cs:17 ..\..\ProgressDialog.Designer.cs:62
-msgid "Please wait..."
-msgstr "Veuillez patienter..."
-
-#: ..\..\AddFolderDialog.cs:12
-msgid "PNG images (*.png)"
-msgstr "Images PNG (*.png)"
-
-#: ..\..\IcoPresetDialog.Designer.cs:70
-msgid "Pre&set:"
-msgstr "Pré&réglage :"
-
-#: ..\..\ManagePresetsDialog.Designer.cs:60
-msgid "Pre&sets:"
-msgstr "&Préréglages :"
-
-#: ..\..\MainWindow.cs:588
-msgid "Preparing to convert..."
-msgstr "Préparation de la conversion..."
-
-#: ..\..\MainWindow.cs:1163
+#: Services/SicUIFactory.cs:41
 #, csharp-format
-msgid "Preset applied: {0}"
-msgstr "Préréglage appliqué : {0}"
+msgid ""
+"The update was downloaded to \"{0}\", but SIC! doesn't know how to run it. "
+"Please run it yourself."
+msgstr ""
+"La mise à jour a été téléchargée dans « {0} », mais SIC! ne sait pas comment "
+"l'exécuter. Veuillez l'exécuter vous-même."
 
-#: ..\..\MainWindow.cs:684
+#: Services/SicUIFactory.cs:44 Services/UpdateService.cs:111
+msgid "Your current version is up to date."
+msgstr "Votre version actuelle est à jour."
+
+#: Services/SicUIFactory.cs:46 Services/UpdateService.cs:119
+msgid "The latest available update was previously skipped."
+msgstr "La dernière mise à jour disponible a été précédemment ignorée."
+
+#: Services/SicUIFactory.cs:56
 #, csharp-format
-msgid "Processed {0} image."
-msgid_plural "Processed {0} images."
-msgstr[0] "{0} image traitée."
-msgstr[1] "{0} images traitées."
+msgid ""
+"The update could not be downloaded:\n"
+"{0}"
+msgstr ""
+"La mise à jour n'a pas pu être téléchargée :\n"
+"{0}"
 
-#: ..\..\MainWindow.cs:307
-msgid "Read User &Manual"
-msgstr "Lire le &manuel utilisateur"
-
-#: ..\..\MainWindow.Designer.cs:305 ..\..\MainWindow.cs:481
-#: ..\..\MainWindow.cs:514 ..\..\MainWindow.cs:790 ..\..\MainWindow.cs:859
-#: ..\..\MainWindow.cs:940 ..\..\MainWindow.cs:1499 ..\..\MainWindow.cs:1506
-#: ..\..\MainWindow.cs:1510
-msgid "Ready"
-msgstr "Prêt"
-
-#: ..\..\MainWindow.cs:288
-msgid "Remove &All"
-msgstr "Supprimer &tout"
-
-#: ..\..\ManagePresetsDialog.cs:107
-msgid "Remove Preset"
-msgstr "Supprimer le préréglage"
-
-#: ..\..\ManagePresetsDialog.cs:106
-#, csharp-format
-msgid "Remove the preset \"{0}\"?"
-msgstr "Supprimer le préréglage « {0} » ?"
-
-#: ..\..\MainWindow.cs:1749
-msgid "Rename"
-msgstr "Renommer"
-
-#: ..\..\MainWindow.Designer.cs:172 ..\..\PresetDialog.Designer.cs:130
-msgid "Resi&ze"
-msgstr "Redimen&sionner"
-
-#: ..\..\MainWindow.Designer.cs:181 ..\..\PresetDialog.Designer.cs:139
-msgid "Resize &Mode:"
-msgstr "&Mode de redimensionnement :"
-
-#: ..\..\Program.cs:186
-msgid "Resize dimensions as WxH, Wx, or xH (e.g. 128x128, 128x, x128)"
-msgstr "Dimensions sous forme LxH, Lx ou xH (ex. 128x128, 128x, x128)"
-
-#: ..\..\AddFolderDialog.cs:46
-msgid "Select folder containing images"
-msgstr "Sélectionner le dossier contenant les images"
-
-#: ..\..\MainWindow.cs:390
-msgid "Select images to add"
-msgstr "Sélectionner les images à ajouter"
-
-#: ..\..\SettingsDialog.cs:174
-msgid "Select output folder for converted images"
-msgstr "Sélectionner le dossier de sortie pour les images converties"
-
-#: ..\..\SettingsDialog.cs:26
+#: SettingsDialog.cs:42
 msgid "Settings"
 msgstr "Paramètres"
 
-#: ..\..\MainWindow.cs:313
-msgid "Shift+F1"
-msgstr "Maj+F1"
+#: SettingsDialog.cs:48
+msgid "&Language:"
+msgstr "&Langue :"
 
-#: ..\..\AddSizeDialog.Designer.cs:51
-msgid "Si&ze (16–512):"
-msgstr "Ta&ille (16–512) :"
+#: SettingsDialog.cs:50
+msgid "Confirm on exit with non-empty &queue"
+msgstr "&Confirmer la fermeture avec une file non vide"
 
-#: ..\..\IcoPresetDialog.Designer.cs:116
-msgid "Si&zes:"
-msgstr "Ta&illes :"
+#: SettingsDialog.cs:51
+msgid "Check for &updates on startup"
+msgstr "Rechercher les mises à &jour au démarrage"
 
-#: ..\..\AboutDialog.Designer.cs:57 ..\..\Program.cs:190
-msgid "SIC! — Simple Image Converter"
-msgstr "SIC! — Convertisseur d'images simple"
+#: SettingsDialog.cs:52
+msgid "Check for updates in the back&ground:"
+msgstr "Rechercher les mises à jour en &arrière-plan :"
 
-#: ..\..\Utils\ConfigSerializer.cs:231
+#: SettingsDialog.cs:53
+msgid "Once a day"
+msgstr "Une fois par jour"
+
+#: SettingsDialog.cs:53
+msgid "Every 3 days"
+msgstr "Tous les 3 jours"
+
+#: SettingsDialog.cs:53
+msgid "Once a week"
+msgstr "Une fois par semaine"
+
+#: SettingsDialog.cs:53
+msgid "Once a month"
+msgstr "Une fois par mois"
+
+#: SettingsDialog.cs:53
+msgid "Never"
+msgstr "Jamais"
+
+#: SettingsDialog.cs:63
+msgid "General"
+msgstr "Général"
+
+#: SettingsDialog.cs:67
+msgid "Output &Folder:"
+msgstr "D&ossier de sortie :"
+
+#: SettingsDialog.cs:70
+msgid "&Reset"
+msgstr "&Réinitialiser"
+
+#: SettingsDialog.cs:71
+msgid "&Save converted images in the same folder as the original"
+msgstr "Enregi&strer les images converties dans le même dossier que l'original"
+
+#: SettingsDialog.cs:72
+msgid "&Detect images in clipboard"
+msgstr "&Détecter les images dans le presse-papiers"
+
+#: SettingsDialog.cs:75
+msgid "&Target formats to show in the list"
+msgstr "&Formats cibles à afficher dans la liste"
+
+#: SettingsDialog.cs:87
+msgid "Images"
+msgstr "Images"
+
+#: SettingsDialog.cs:134
+msgid "System"
+msgstr "Système"
+
+#: SettingsDialog.cs:185
+msgid "Select output folder for converted images"
+msgstr "Sélectionner le dossier de sortie pour les images converties"
+
+#: SettingsDialog.cs:205
+msgid "The selected folder does not exist. Please choose an existing folder."
+msgstr ""
+"Le dossier sélectionné n'existe pas. Veuillez choisir un dossier existant."
+
+#: SettingsDialog.cs:206
+msgid "Folder Not Found"
+msgstr "Dossier introuvable"
+
+#: SettingsDialog.cs:215
+msgid "Please show at least one target format."
+msgstr "Veuillez afficher au moins un format cible."
+
+#: SettingsDialog.cs:216
+msgid "No Formats Selected"
+msgstr "Aucun format sélectionné"
+
+#: UpdateAvailableDialog.cs:18
+msgid "&Install Update"
+msgstr "&Installer la mise à jour"
+
+#: UpdateAvailableDialog.cs:19
+msgid "&Skip This Version"
+msgstr "&Passer cette version"
+
+#: UpdateAvailableDialog.cs:20
+msgid "&Remind Me Later"
+msgstr "&Me le rappeler plus tard"
+
+#: UpdateAvailableDialog.cs:21
+msgid "Release &notes:"
+msgstr "&Notes de version :"
+
+#: UpdateAvailableDialog.cs:34
+msgid "A new version of SIC! is available"
+msgstr "Une nouvelle version de SIC! est disponible"
+
+#: UpdateAvailableDialog.cs:39
 #, csharp-format
 msgid ""
-"SIC! couldn't make a copy of the file ({0}), so it was left as it is, and "
-"changes won't be saved this session."
+"SIC! {0} is available. You have {1}. Would you like to download and install "
+"it now?"
 msgstr ""
-"SIC! n'a pas pu faire de copie du fichier ({0}), il a donc été laissé tel "
-"quel, et les modifications ne seront pas enregistrées pendant cette session."
+"SIC! {0} est disponible. Vous avez {1}. Voulez-vous la télécharger et "
+"l'installer maintenant ?"
 
-#: ..\..\Utils\ConfigSerializer.cs:307
-#, csharp-format
-msgid ""
-"SIC! couldn't read the old settings file {0}: {1} It started with the "
-"default settings, and changes won't be saved this session."
+#: UpdateAvailableDialog.cs:41
+msgid "This is a critical update, so it can't be skipped."
 msgstr ""
-"SIC! n'a pas pu lire l'ancien fichier de paramètres {0} : {1} Il a démarré "
-"avec les paramètres par défaut, et les modifications ne seront pas "
-"enregistrées pendant cette session."
+"Il s'agit d'une mise à jour critique, elle ne peut donc pas être ignorée."
 
-#: ..\..\Utils\ConfigSerializer.cs:189
+#: Utils/ConfigSerializer.cs:196
 #, csharp-format
 msgid ""
 "SIC! couldn't read the settings file {0}: {1} It started with the default "
@@ -1200,134 +1427,47 @@ msgstr ""
 "les paramètres par défaut, et les modifications ne seront pas enregistrées "
 "pendant cette session."
 
-#: ..\..\Program.cs:74
-msgid "SIC! is already running. Press Alt+Tab to switch to it."
-msgstr "SIC! est déjà ouvert. Appuyez sur Alt+Tab pour y basculer."
-
-#: ..\..\MainWindow.Designer.cs:137 ..\..\MainWindow.cs:361
-msgid "Size"
-msgstr "Taille"
-
-#: ..\..\IcoPresetDialog.cs:83
-#, csharp-format
-msgid "Size {0} is already in the list."
-msgstr "La taille {0} est déjà dans la liste."
-
-#: ..\..\MainWindow.cs:1750
-msgid "Skip"
-msgstr "Ignorer"
-
-#: ..\..\MainWindow.cs:633
-msgid "Skipped"
-msgstr "Ignoré"
-
-#: ..\..\MainWindow.cs:614
-msgid "Skipped (same format)"
-msgstr "Ignoré (même format)"
-
-#: ..\..\Program.cs:326
-#, csharp-format
-msgid "Skipped: {0} is already in {1} format."
-msgstr "Ignoré : {0} est déjà au format {1}."
-
-#: ..\..\MainWindow.cs:993 ..\..\Services\UpdateService.cs:108
-#: ..\..\Services\UpdateService.cs:116 ..\..\Services\UpdateService.cs:124
-#: ..\..\Services\UpdateService.cs:136
-msgid "Software Update"
-msgstr "Mise à jour logicielle"
-
-#: ..\..\MainWindow.Designer.cs:139 ..\..\MainWindow.cs:362
-msgid "Status"
-msgstr "Statut"
-
-#: ..\..\Program.cs:258
-#, csharp-format
-msgid "Supported formats: {0}"
-msgstr "Formats pris en charge : {0}"
-
-#: ..\..\SettingsDialog.cs:75
-msgid "System"
-msgstr "Système"
-
-#: ..\..\MainWindow.Designer.cs:155 ..\..\PresetDialog.Designer.cs:112
-msgid "Target &Format:"
-msgstr "&Format cible :"
-
-#: ..\..\Program.cs:185
-msgid "Target format (e.g. jpg, png, webp). Used when --output is omitted."
-msgstr "Format cible (ex. jpg, png, webp). Utilisé lorsque --output est omis."
-
-#: ..\..\MainWindow.cs:1398
+#: Utils/ConfigSerializer.cs:238
 #, csharp-format
 msgid ""
-"The clipboard contains a link:\n"
-"{0}\n"
-"\n"
-"Download the image and add it to the queue?"
+"SIC! couldn't make a copy of the file ({0}), so it was left as it is, and "
+"changes won't be saved this session."
 msgstr ""
-"Le presse-papiers contient un lien :\n"
-"{0}\n"
-"\n"
-"Télécharger l'image et l'ajouter à la file d'attente ?"
+"SIC! n'a pas pu faire de copie du fichier ({0}), il a donc été laissé tel "
+"quel, et les modifications ne seront pas enregistrées pendant cette session."
 
-#: ..\..\MainWindow.cs:1379
+#: Utils/ConfigSerializer.cs:244
 #, csharp-format
-msgid "The clipboard contains an image file. Add it to the queue?"
-msgid_plural "The clipboard contains {0} image files. Add them to the queue?"
+msgid "A copy of the original file was saved as {0}."
+msgstr "Une copie du fichier d'origine a été enregistrée sous {0}."
+
+#: Utils/ConfigSerializer.cs:256
+#, csharp-format
+msgid "{0} setting in {1} had an invalid value and was reset to its default."
+msgid_plural ""
+"{0} settings in {1} had invalid values and were reset to their defaults."
 msgstr[0] ""
-"Le presse-papiers contient un fichier image. L'ajouter à la file d'attente ?"
+"{0} paramètre de {1} avait une valeur non valide et a été réinitialisé à sa "
+"valeur par défaut."
 msgstr[1] ""
-"Le presse-papiers contient {0} fichiers image. Les ajouter à la file "
-"d'attente ?"
+"{0} paramètres de {1} avaient des valeurs non valides et ont été "
+"réinitialisés à leurs valeurs par défaut."
 
-#: ..\..\MainWindow.cs:1392
-msgid "The clipboard contains an image. Add it to the queue?"
-msgstr "Le presse-papiers contient une image. L'ajouter à la file d'attente ?"
-
-#: ..\..\MainWindow.cs:1738
+#: Utils/ConfigSerializer.cs:264
 #, csharp-format
-msgid ""
-"The file \"{0}\" already exists.\n"
-"What would you like to do?"
-msgstr ""
-"Le fichier « {0} » existe déjà.\n"
-"Que souhaitez-vous faire ?"
+msgid "{0} preset couldn't be used and was removed."
+msgid_plural "{0} presets couldn't be used and were removed."
+msgstr[0] "{0} préréglage était inutilisable et a été supprimé."
+msgstr[1] "{0} préréglages étaient inutilisables et ont été supprimés."
 
-#: ..\..\Services\ResizeErrorDescriber.cs:31
+#: Utils/ConfigSerializer.cs:268
 #, csharp-format
-msgid "The height must be a whole number from 1 to {0}, or left empty."
-msgstr "La hauteur doit être un nombre entier de 1 à {0}, ou rester vide."
+msgid "{0} preset in {1} couldn't be used and was removed."
+msgid_plural "{0} presets in {1} couldn't be used and were removed."
+msgstr[0] "{0} préréglage de {1} était inutilisable et a été supprimé."
+msgstr[1] "{0} préréglages de {1} étaient inutilisables et ont été supprimés."
 
-#: ..\..\Services\UpdateService.cs:115
-msgid "The latest available update was previously skipped."
-msgstr "La dernière mise à jour disponible a été précédemment ignorée."
-
-#: ..\..\MainWindow.cs:1503
-msgid "The link does not point to a supported image."
-msgstr "Le lien ne pointe pas vers une image prise en charge."
-
-#: ..\..\MainWindow.cs:559 ..\..\Program.cs:160
-#, csharp-format
-msgid ""
-"The output folder \"{0}\" no longer exists. The default folder will be used."
-msgstr ""
-"Le dossier de sortie « {0} » n'existe plus. Le dossier par défaut sera "
-"utilisé."
-
-#: ..\..\MainWindow.cs:1460
-msgid ""
-"The pasted text is not a valid link.\n"
-"Links must start with http:// or https://."
-msgstr ""
-"Le texte collé n'est pas un lien valide.\n"
-"Les liens doivent commencer par http:// ou https://."
-
-#: ..\..\SettingsDialog.cs:203
-msgid "The selected folder does not exist. Please choose an existing folder."
-msgstr ""
-"Le dossier sélectionné n'existe pas. Veuillez choisir un dossier existant."
-
-#: ..\..\Utils\ConfigSerializer.cs:280
+#: Utils/ConfigSerializer.cs:287
 #, csharp-format
 msgid ""
 "The settings file {0} is damaged, and SIC! couldn't make a copy of it: {1} "
@@ -1339,7 +1479,7 @@ msgstr ""
 "fichier, et les modifications ne seront pas enregistrées pendant cette "
 "session."
 
-#: ..\..\Utils\ConfigSerializer.cs:286
+#: Utils/ConfigSerializer.cs:293
 #, csharp-format
 msgid ""
 "The settings file {0} is damaged, so SIC! started with the default settings. "
@@ -1349,99 +1489,58 @@ msgstr ""
 "paramètres par défaut. Une copie du fichier endommagé a été enregistrée sous "
 "{1}."
 
-#: ..\..\MainWindow.cs:979
-msgid "The user manual file could not be found."
-msgstr "Le fichier du manuel utilisateur est introuvable."
-
-#: ..\..\Services\ResizeErrorDescriber.cs:29
+#: Utils/ConfigSerializer.cs:314
 #, csharp-format
-msgid "The width must be a whole number from 1 to {0}, or left empty."
-msgstr "La largeur doit être un nombre entier de 1 à {0}, ou rester vide."
+msgid ""
+"SIC! couldn't read the old settings file {0}: {1} It started with the "
+"default settings, and changes won't be saved this session."
+msgstr ""
+"SIC! n'a pas pu lire l'ancien fichier de paramètres {0} : {1} Il a démarré "
+"avec les paramètres par défaut, et les modifications ne seront pas "
+"enregistrées pendant cette session."
 
-#: ..\..\MainWindow.cs:1304
-msgid "There are images in the queue. Are you sure you want to exit?"
-msgstr "Il y a des images dans la file. Voulez-vous vraiment quitter ?"
-
-#: ..\..\Program.cs:225
-msgid "There are no saved presets."
-msgstr "Aucun préréglage enregistré."
-
-#: ..\..\AddFolderDialog.cs:16
-msgid "TIFF images (*.tif, *.tiff)"
-msgstr "Images TIFF (*.tif, *.tiff)"
-
-#: ..\..\MainWindow.cs:992 ..\..\Services\UpdateService.cs:123
-#: ..\..\Services\UpdateService.cs:135
-msgid "Unable to check for updates. Please try again later."
-msgstr "Impossible de vérifier les mises à jour. Veuillez réessayer plus tard."
-
-#: ..\..\Utils\ConfigSerializer.cs:549
+#: Utils/ConfigSerializer.cs:557
 #, csharp-format
 msgid "Unable to save configuration: {0}"
 msgstr "Impossible d'enregistrer la configuration : {0}"
 
-#: ..\..\Program.cs:102
-msgid "Unable to start the program up. Please contact the developer."
-msgstr ""
-"Impossible de démarrer le programme. Veuillez contacter le développeur."
+#: Utils/PresetMenuBuilder.cs:23
+msgid "&Presets"
+msgstr "&Préréglages"
 
-#: ..\..\Program.cs:223
+#: Utils/PresetMenuBuilder.cs:44
+msgid "No presets yet"
+msgstr "Aucun préréglage pour l'instant"
+
+#: Utils/PresetMenuBuilder.cs:52
+msgid "&Add Preset..."
+msgstr "&Ajouter un préréglage..."
+
+#: Utils/PresetMenuBuilder.cs:53
+msgid "&Manage Presets..."
+msgstr "&Gérer les préréglages..."
+
+#: Utils/ReleaseNotes.cs:31
 #, csharp-format
-msgid "Unknown preset: {0}"
-msgstr "Préréglage inconnu : {0}"
+msgid "SIC! {0}"
+msgstr "SIC! {0}"
 
-#: ..\..\Program.cs:257
-#, csharp-format
-msgid "Unsupported format: {0}"
-msgstr "Format non pris en charge : {0}"
+#: Utils/ReleaseNotes.cs:34
+msgid "No release notes were published with this update."
+msgstr "Aucune note de version n'a été publiée avec cette mise à jour."
 
-#: ..\..\Program.cs:187
-msgid "Use crop mode (scale to cover, then center-crop to exact dimensions)"
-msgstr ""
-"Mode recadrage (mise à l'échelle pour couvrir, puis recadrage centré aux "
-"dimensions exactes)"
+#~ msgid "Oire Software"
+#~ msgstr "Oire Software"
 
-#: ..\..\MainWindow.cs:979
-msgid "User Manual"
-msgstr "Manuel utilisateur"
+#~ msgid "Please wait..."
+#~ msgstr "Veuillez patienter..."
 
-#: ..\..\AboutDialog.Designer.cs:68
-msgid "Version"
-msgstr "Version"
-
-#: ..\..\AboutDialog.cs:17
-#, csharp-format
-msgid "Version {0}"
-msgstr "Version {0}"
-
-#: ..\..\Program.cs:167
-#, csharp-format
-msgid ""
-"Warning! The output folder \"{0}\" no longer exists. Using default folder."
-msgstr ""
-"Attention ! Le dossier de sortie « {0} » n'existe plus. Utilisation du "
-"dossier par défaut."
-
-#: ..\..\AddFolderDialog.cs:13
-msgid "WebP images (*.webp)"
-msgstr "Images WebP (*.webp)"
-
-#: ..\..\PresetDialog.Designer.cs:197
-msgid ""
-"With Keep proportions, fill in one size to scale every image to it, or both "
-"to fit images inside that box."
-msgstr ""
-"Avec « Garder les proportions », indiquez une seule taille pour y ramener "
-"chaque image, ou les deux pour faire tenir les images dans ce cadre."
-
-#: ..\..\Services\UpdateService.cs:107
-msgid "Your current version is up to date."
-msgstr "Votre version actuelle est à jour."
+#~ msgid "Version"
+#~ msgstr "Version"
 
 #, csharp-format
 #~ msgid "Unable to load configuration: {0}"
 #~ msgstr "Impossible de charger la configuration : {0}"
 
-#, fuzzy
 #~ msgid "Check for updates &every:"
 #~ msgstr "Vérifier les mises à &jour..."

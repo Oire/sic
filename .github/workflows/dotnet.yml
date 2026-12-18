@@ -24,6 +24,17 @@ jobs:
       with:
         dotnet-version: 10.0.x
 
+    # WxKit's build compiles the catalogs with msgfmt, and the language tests need them.
+    - name: Install gettext
+      shell: pwsh
+      run: |
+        $archive = Join-Path $env:RUNNER_TEMP "gettext.zip"
+        Invoke-WebRequest "https://github.com/mlocati/gettext-iconv-windows/releases/download/v1.0-v1.19/gettext1.0-iconv1.19-static-64.zip" -OutFile $archive
+        if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne "2B999BC37B56FA052FF98578E9CB188152009F634E3A66AA8FF263A016E9C466") { throw "The gettext archive is not the one pinned." }
+        $gettext = Join-Path $env:RUNNER_TEMP "gettext"
+        Expand-Archive $archive $gettext
+        Add-Content $env:GITHUB_PATH (Join-Path $gettext "bin")
+
     - name: Restore dependencies
       run: dotnet restore
 

@@ -51,7 +51,7 @@ dotnet build
 dotnet test
 ```
 
-For a single-file executable:
+For one Native AOT executable, with ImageMagick, the manual and the translations inside it:
 
 ```bash
 dotnet publish src/Sic/Sic.csproj -c Release
@@ -181,10 +181,8 @@ The `-Deploy` switch uploads release files to the hosting server via SCP. It rea
 
 ### What the installer includes
 
-- `Sic.exe` (single-file executable)
-- `Magick.Native-Q16-x64.dll`
-- `help/` (user manual, per language)
-- `locale/` (translation `.mo` files)
+- `Sic.exe`, one Native AOT executable that carries ImageMagick's native library, the user manual and the translations
+- `sic.ico`
 
 User data (`%APPDATA%\Oire\Sic`) is not bundled — it is created at runtime. On uninstall, the user is offered the option to remove it.
 
@@ -193,18 +191,20 @@ User data (`%APPDATA%\Oire\Sic`) is not bundled — it is created at runtime. On
 ```
 src/Sic/
   Program.cs                      # Entry point (GUI or CLI dispatch)
-  MainWindow.cs/.Designer.cs      # Main application window
-  SettingsDialog.cs/.Designer.cs  # Settings form
-  AboutDialog.cs/.Designer.cs    # About dialog
-  AddUrlDialog.cs/.Designer.cs   # Add image by link dialog
-  AddFolderDialog.cs/.Designer.cs # Add images from folder dialog
-  IcoPresetDialog.cs/.Designer.cs # Multi-size ICO preset picker
-  PresetDialog.cs/.Designer.cs    # Add or edit a conversion preset
-  ManagePresetsDialog.cs/.Designer.cs # List, add, edit and remove conversion presets
-  AddSizeDialog.cs/.Designer.cs   # Custom ICO size entry dialog
-  FitToSizeDialog.cs/.Designer.cs # Fit to file size: budget and max width entry
-  FitToSizeResultsDialog.cs/.Designer.cs # Fit to file size: ranked results picker
-  ProgressDialog.cs/.Designer.cs  # Progress dialog for batch operations
+  MainWindow.cs                   # Main application window
+  SettingsDialog.cs               # Settings dialog
+  AboutDialog.cs                  # About dialog
+  AddUrlDialog.cs                 # Add image by link dialog
+  AddFolderDialog.cs              # Add images from folder dialog
+  IcoPresetDialog.cs              # Multi-size ICO preset picker
+  PresetDialog.cs                 # Add or edit a conversion preset
+  ManagePresetsDialog.cs          # List, add, edit and remove conversion presets
+  AddSizeDialog.cs                # Custom ICO size entry dialog
+  FitToSizeDialog.cs              # Fit to file size: budget and max width entry
+  FitToSizeResultsDialog.cs       # Fit to file size: ranked results picker
+  ProgressDialog.cs               # Progress dialog for batch operations
+  UpdateAvailableDialog.cs        # An update's release notes, with Install, Skip and Later
+  DownloadProgressDialog.cs       # An update's download progress
   Models/
     AppConfig.cs                  # The whole of sic.json
     ConfigLoadResult.cs           # Loaded settings plus any message for the user
@@ -220,16 +220,18 @@ src/Sic/
     PresetResolver.cs             # Finds a preset by name, merges it with CLI options
     PresetValidator.cs            # Preset names and loaded presets
     ResizeValidator.cs            # Resize sizes, shared by the GUI, the CLI and presets
+    SicUIFactory.cs               # NetSparkle's windows, as SIC!'s own dialogs
     UpdateService.cs              # NetSparkle update checks
     UnsupportedImageException.cs  # Thrown when content loads but isn't a decodable image
   Utils/
-    ActivationListener.cs         # Answers a second launch in the running GUI
+    Bundled.cs                    # Unpacks the ImageMagick library and the manual Sic.exe carries
     Config.cs                     # Settings the app runs with, loaded from sic.json
     ConfigSerializer.cs           # sic.json reading, migration, recovery and atomic saving
     FileHelper.cs                 # Cloud placeholder detection, file enumeration
     LegacyConfigReader.cs         # Reads Sic.cfg files from SIC! 1.1 and earlier
-    Localization.cs               # GetText.NET wrapper
+    Localization.cs               # _() and the language, over WxKit's translations
     PresetMenuBuilder.cs          # The Convert > Presets submenu
+    ReleaseNotes.cs               # An update's release notes as plain text
     SingleInstanceGuard.cs        # One GUI per data folder
     UrlHelper.cs                  # http(s) link validation
     Enums/
