@@ -38,7 +38,7 @@
 
     <ItemGroup>
         <PackageReference Include="Magick.NET-Q16-x64" Version="15.1.2" GeneratePathProperty="true" />
-        <PackageReference Include="GitVersion.MsBuild" Version="7.0.1">
+        <PackageReference Include="GitVersion.MsBuild" Version="7.0.2">
           <PrivateAssets>all</PrivateAssets>
         </PackageReference>
         <PackageReference Include="NetSparkleUpdater.SparkleUpdater" Version="3.1.0" />
