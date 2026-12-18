@@ -44,7 +44,7 @@
         <PackageReference Include="NetSparkleUpdater.SparkleUpdater" Version="3.1.0" />
         <PackageReference Include="Serilog" Version="4.4.2" />
         <PackageReference Include="Serilog.Formatting.Compact" Version="3.1.0" />
-        <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+        <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
         <PackageReference Include="System.CommandLine" Version="3.0.1" />
         <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0" PrivateAssets="all" />
         <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101" PrivateAssets="all" />
