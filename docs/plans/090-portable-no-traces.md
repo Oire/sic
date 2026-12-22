@@ -271,7 +271,7 @@ This is a wxWidgets limitation: it has no style for `FOS_DONTADDTORECENT`. wxWid
 - [ ] After the installer appcast, run `netsparkle-generate-appcast` again with the same arguments, except `--single-file $PortableZip` and `--output-file-name appcast-portable`, with no extension, producing `appcast-portable.xml` and `appcast-portable.xml.signature` in `$OutputDir`, and check `$LASTEXITCODE`. `--file-version` is mandatory, because a ZIP has no version resource; without it the tool writes and signs an empty appcast and exits 0.
 - [ ] Fail the build unless `appcast-portable.xml` contains an `<enclosure`.
 - [ ] Keep this step after the ZIP is built and after Authenticode signing, so the Ed25519 signature covers the final ZIP.
-- [ ] Check the new `.signature` with `--verify`, which returns normally whether or not the signature is valid, so fail the build unless its output says `Signature valid`.
+- [ ] Add the translated release notes and sign again with `Add-ReleaseNotes` and `Update-AppcastSignature` from `installer/AppcastNotes.psm1` (#117), as for `appcast.xml`. The second one also fails unless `--verify` says `Signature valid`, since the tool exits with 0 either way.
 - [ ] With `-NoPortable`, skip the portable appcast, so existing portable copies aren't offered a ZIP that doesn't exist.
 - [ ] Add both portable files to the `-Deploy` upload list and to the "files to upload" summary.
 - [ ] Run the generator against a local test ZIP into a scratch folder, with throwaway keys rather than `keys/`, and confirm the enclosure points to the ZIP with `sparkle:os="windows"` and a signature, and `--verify` accepts the new `.signature`.
