@@ -30,10 +30,12 @@ internal sealed class UpdateService: IDisposable {
     /// once an update's installer is running.
     /// </summary>
     public UpdateService(Window owner) {
+        var logWriter = new SerilogSparkleLogWriter();
         _sparkle = new SparkleUpdater(App.AppcastUrl, new Ed25519Checker(SecurityMode.Strict, App.UpdatePublicKey)) {
             UIFactory = new SicUIFactory(owner),
             RelaunchAfterUpdate = false,
-            LogWriter = new SerilogSparkleLogWriter(),
+            LogWriter = logWriter,
+            AppCastGenerator = new LocalizedAppCastGenerator(() => Localization.GetCurrentCulture().Name, logWriter),
             TmpDownloadFileNameWithExtension = $"sic-update-{Guid.NewGuid()}.exe",
         };
 

@@ -8,7 +8,9 @@
 # without it). Signing needs the Artifact Signing client tools and the signing service
 # principal's variables in the environment; see "Code signing" in CLAUDE.md.
 # Also creates a portable ZIP archive (use -NoPortable to skip).
-# Optionally generates a signed appcast.xml for NetSparkle auto-updates.
+# Optionally generates a signed appcast.xml for NetSparkle auto-updates, with the release notes in
+# every language SIC! is translated into; it fails unless changelogs\<version>\<language>.md
+# exists for each of them.
 # Optionally deploys release files to the hosting server via SCP (-Deploy).
 #
 
@@ -34,6 +36,8 @@ $RepoRoot = Split-Path -Parent $ScriptDir
 $ProjectPath = Join-Path $RepoRoot "src\Sic\Sic.csproj"
 $IssPath = Join-Path $ScriptDir "sic.iss"
 $OutputDir = Join-Path $ScriptDir "Output"
+
+Import-Module (Join-Path $ScriptDir "AppcastNotes.psm1") -Force
 
 Write-Host "SIC! Installer Build Script" -ForegroundColor Green
 Write-Host "=================================" -ForegroundColor Green
@@ -231,6 +235,29 @@ foreach ($File in $RequiredFiles) {
         Write-Error "Required file not found: $FilePath"
         exit 1
     }
+}
+
+# The appcast needs the release notes in every language, so find out now, before anything is
+# signed or packed, if any are missing
+if ($Appcast) {
+    if ([string]::IsNullOrEmpty($ChangeLog)) {
+        $ChangeLog = Join-Path $RepoRoot "changelogs"
+    }
+
+    # The version Inno Setup names the installer after
+    $NotesVersion = (Get-Item (Join-Path $PublishOutputPath "sic.exe")).VersionInfo.FileVersionRaw.ToString()
+    $NotesLanguages = @(Get-ChildItem -Path (Join-Path $RepoRoot "src\Sic\locale") -Directory |
+        Where-Object { Test-Path (Join-Path $_.FullName "Sic.po") } |
+        Select-Object -ExpandProperty Name)
+
+    try {
+        $ReleaseNotes = Get-ReleaseNotes -ChangeLogPath $ChangeLog -Version $NotesVersion -Languages $NotesLanguages
+    } catch {
+        Write-Error "$_"
+        exit 1
+    }
+
+    Write-Host "Release notes for ${NotesVersion}: en, $($ReleaseNotes.Keys -join ', ')" -ForegroundColor Yellow
 }
 
 # Sign the exe before Inno Setup and the portable ZIP pick it up. With -SkipBuild it may
@@ -436,10 +463,6 @@ if ($Appcast) {
         exit 1
     }
 
-    if ([string]::IsNullOrEmpty($ChangeLog)) {
-        $ChangeLog = Join-Path $RepoRoot "changelogs"
-    }
-
     Write-Host "Download base URL: $BaseUrl" -ForegroundColor Yellow
 
     # Generate appcast
@@ -452,16 +475,9 @@ if ($Appcast) {
         "--os", "windows",
         "--base-url", $BaseUrl,
         "--file-version", $Version,
-        "--product-name", "SIC!"
+        "--product-name", "SIC!",
+        "--change-log-path", $ChangeLog
     )
-
-    if (Test-Path $ChangeLog) {
-        $AppcastArgs += @("--change-log-path", $ChangeLog)
-        Write-Host "Using changelogs from: $ChangeLog" -ForegroundColor Yellow
-    } else {
-        Write-Host "No changelogs directory found at $ChangeLog, skipping release notes" -ForegroundColor Gray
-        Write-Host "  Create per-version files like: changelogs/1.0.0.md" -ForegroundColor Gray
-    }
 
     & netsparkle-generate-appcast @AppcastArgs
 
@@ -474,6 +490,15 @@ if ($Appcast) {
     $AppcastFile = Join-Path $OutputDir "appcast.xml"
     if (!(Test-Path $AppcastFile)) {
         Write-Error "appcast.xml was not created"
+        exit 1
+    }
+
+    # Add the translated notes, and sign again, since the signature covers the file's bytes
+    try {
+        Add-ReleaseNotes -AppcastPath $AppcastFile -Notes $ReleaseNotes
+        Update-AppcastSignature -AppcastPath $AppcastFile -KeyPath $KeyPath
+    } catch {
+        Write-Error "$_"
         exit 1
     }
 
