@@ -43,6 +43,7 @@ All notable changes to SIC! (Simple Image Converter) will be documented in this 
 ### Other
 
 - SIC! can now be installed and updated through WinGet.
+- The update window shows the release notes in the language SIC! is set to, or in English when there's no translation ([#117](https://github.com/Oire/sic/issues/117)).
 - SIC! now has automated tests, run on every change: conversion, resizing, ICO output, fit to file size, the command line and the translation catalogs ([#88](https://github.com/Oire/sic/issues/88)).
 
 ## [1.1.0.22] — 2026-08-21
