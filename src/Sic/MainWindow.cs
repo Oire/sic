@@ -104,7 +104,7 @@ public sealed partial class MainWindow: Frame {
             _imageListView.InsertColumn(column, string.Empty);
         }
 
-        _imageListView.DragAcceptFiles(true);
+        _imageListView.AcceptsDroppedFiles = true;
         _previewBitmap = new StaticBitmap(_panel, null) {
             ScaleMode = ScaleMode.AspectFit,
         };
@@ -216,10 +216,6 @@ public sealed partial class MainWindow: Frame {
         // The .ico holds several sizes; the title bar takes the one wxWidgets loads first.
         Image.AddIconHandler();
         using var image = Image.FromStream(stream, BitmapType.Ico);
-        if (image is null) {
-            return;
-        }
-
         using var bitmap = new Bitmap(image);
         Icon = Icon.FromBitmap(bitmap);
     }
@@ -286,7 +282,7 @@ public sealed partial class MainWindow: Frame {
         _heightTextBox.TextChanged += HeightTextBox_TextChanged;
         _imageListView.ItemSelected += (_, _) => ImageListView_SelectedIndexChanged();
         _imageListView.ItemDeselected += (_, _) => ImageListView_SelectedIndexChanged();
-        _imageListView.DropFiles += ImageListView_DragDrop;
+        _imageListView.FilesDropped += ImageListView_DragDrop;
 
         // Preview debounce
         _previewDebounceTimer.Tick += (_, _) => UpdatePreview();
@@ -316,7 +312,7 @@ public sealed partial class MainWindow: Frame {
     private void PopulateFormatComboBox() {
         // Preserve the current pick across a refresh (e.g. after Settings narrows the list),
         // falling back to the first format when the previous one is no longer shown.
-        var previous = _formatComboBox.Selection >= 0 ? _formatComboBox.StringSelection : null;
+        var previous = _formatComboBox.SelectedIndex >= 0 ? _formatComboBox.SelectedItem : null;
 
         _formatComboBox.Clear();
         var formats = ImageConverter.GetDropdownFormats(Config.General.GetEnabledFormatKeys(), _sessionFormats);
@@ -324,15 +320,15 @@ public sealed partial class MainWindow: Frame {
             _formatComboBox.Append(format);
         }
 
-        if (_formatComboBox.Count == 0) {
+        if (_formatComboBox.Items.Count == 0) {
             return;
         }
 
         var index = previous != null ? _formatComboBox.FindString(previous, caseSensitive: true) : -1;
-        _formatComboBox.Selection = index >= 0 ? index : 0;
+        _formatComboBox.SelectedIndex = index >= 0 ? index : 0;
     }
 
-    private string? SelectedFormat => _formatComboBox.Selection >= 0 ? _formatComboBox.StringSelection : null;
+    private string? SelectedFormat => _formatComboBox.SelectedIndex >= 0 ? _formatComboBox.SelectedItem : null;
 
     private void UpdateMenuState() {
         var hasItems = _imageItems.Count > 0;
@@ -375,14 +371,7 @@ public sealed partial class MainWindow: Frame {
     }
 
     /// <summary>The selected rows, in order.</summary>
-    private List<int> SelectedRows() {
-        var rows = new List<int>();
-        for (var row = _imageListView.FirstSelected; row >= 0; row = _imageListView.GetNextSelected(row)) {
-            rows.Add((int)row);
-        }
-
-        return rows;
-    }
+    private List<int> SelectedRows() => [.. _imageListView.SelectedIndices];
 
     /// <summary>Selects and focuses one row, and scrolls it into view.</summary>
     private void SelectRow(int row) {
@@ -552,7 +541,7 @@ public sealed partial class MainWindow: Frame {
     /// </summary>
     private int FocusedOrFirstSelectedIndex() {
         var focused = _imageListView.FocusedItem;
-        return focused >= 0 && _imageListView.IsSelected(focused) ? (int)focused : (int)_imageListView.FirstSelected;
+        return focused >= 0 && _imageListView.IsSelected(focused) ? focused : _imageListView.SelectedIndices.FirstOrDefault(-1);
     }
 
     private void RemoveMenuItem_Click() {
@@ -1238,7 +1227,7 @@ public sealed partial class MainWindow: Frame {
                 PopulateFormatComboBox();
             }
 
-            _formatComboBox.Selection = _formatComboBox.FindString(preset.Format, caseSensitive: true);
+            _formatComboBox.SelectedIndex = _formatComboBox.FindString(preset.Format, caseSensitive: true);
             _resizeCheckBox.IsChecked = preset.Resizes;
             SetResizeControlsEnabled(preset.Resizes);
             if (preset.ResizeMode == ResizeMode.Crop) {
@@ -1347,11 +1336,6 @@ public sealed partial class MainWindow: Frame {
                 _selectedItem, Math.Max(area.Width, 1), Math.Max(area.Height, 1),
                 resizeWidth, resizeHeight, resizeMode);
             using var image = Image.FromStream(new MemoryStream(preview), BitmapType.Bmp);
-            if (image is null) {
-                ClearPreview();
-                return;
-            }
-
             _previewBitmap.Bitmap = new Bitmap(image);
         } catch (Exception ex) {
             Log.Warning("Failed to generate preview for {FileName}: {Error}", _selectedItem.FileName, ex.Message);
@@ -1417,8 +1401,8 @@ public sealed partial class MainWindow: Frame {
 
     private void MainWindow_FormClosing(object? sender, CloseEventArgs e) {
         // An update asks before its installer starts, and then closes without a veto.
-        if (e.CanVeto && !ConfirmExit()) {
-            e.Veto();
+        if (e.CanCancel && !ConfirmExit()) {
+            e.Cancel = true;
             return;
         }
 
@@ -1512,7 +1496,14 @@ public sealed partial class MainWindow: Frame {
         }
 
         using var png = new MemoryStream();
-        return image.SaveFile(png, BitmapType.Png) ? png.ToArray() : null;
+        try {
+            image.Save(png, BitmapType.Png);
+        } catch (IOException ex) {
+            Log.Warning("Failed to read the clipboard's image: {Error}", ex.Message);
+            return null;
+        }
+
+        return png.ToArray();
     }
 
     private static List<string> ClipboardImageFiles() => (WxKit.Clipboard.GetFiles() ?? [])

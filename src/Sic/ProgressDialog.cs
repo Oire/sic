@@ -29,8 +29,8 @@ internal sealed class ProgressDialog: Dialog {
         _cancelOperationButton.Click += (_, _) => Cancel();
         // Escape and the close box cancel too, rather than hiding the dialog mid-task.
         Closing += (_, e) => {
-            if (e.CanVeto) {
-                e.Veto();
+            if (e.CanCancel) {
+                e.Cancel = true;
             }
 
             Cancel();
