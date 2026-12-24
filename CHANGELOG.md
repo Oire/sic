@@ -26,6 +26,7 @@ All notable changes to SIC! (Simple Image Converter) will be documented in this 
 ### Fixes
 
 - The main window now shows the SIC! icon in its title bar and in Alt+Tab instead of the generic Windows Forms one.
+- When images are still in the queue, choosing **Install** for an update now asks about them before the installer starts. **No** keeps SIC! open, and the update can still be installed from the same window. As when you exit, **Confirm on exit with non-empty queue** in Settings turns the question off.
 - Converting an image with one side of 256 px or more and the other smaller, such as 300x200, to ICO now stores it as PNG with the right dimensions. It used to come out as an uncompressed bitmap of about 250 KB with the wrong width recorded in the file.
 - Icons added by link, such as a site's `favicon.ico`, are now accepted. SIC! used to reject them as not an image, although it opened the same icon from a file.
 - Converting an image larger than 512 px to ICO now fails with a clear message about the 512x512 px limit instead of an internal error, and every size of a multi-size icon is checked, not only the first.

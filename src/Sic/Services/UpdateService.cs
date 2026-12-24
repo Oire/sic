@@ -27,9 +27,10 @@ internal sealed class UpdateService: IDisposable {
 
     /// <summary>
     /// Sets up the updater, whose windows open over <paramref name="owner"/>, and which closes it
-    /// once an update's installer is running.
+    /// once an update's installer is running. <paramref name="confirmExit"/> says whether SIC! may
+    /// close, and is asked when the user chooses Install, before the installer starts.
     /// </summary>
-    public UpdateService(Window owner) {
+    public UpdateService(Window owner, Func<bool> confirmExit) {
         var logWriter = new SerilogSparkleLogWriter();
         _sparkle = new SparkleUpdater(App.AppcastUrl, new Ed25519Checker(SecurityMode.Strict, App.UpdatePublicKey)) {
             UIFactory = new SicUIFactory(owner),
@@ -39,7 +40,25 @@ internal sealed class UpdateService: IDisposable {
             TmpDownloadFileNameWithExtension = $"sic-update-{Guid.NewGuid()}.exe",
         };
 
+        // Raised on the GUI thread, by the download window's Install button.
+        _sparkle.PreparingToExit += (_, e) => e.Cancel = !MayExit(confirmExit);
+
         Log.Information("UpdateService: Initialized with appcast URL {Url}", App.AppcastUrl);
+    }
+
+    /// <summary>
+    /// Asks <paramref name="confirmExit"/>, taking a failure for a no: NetSparkle would take it for
+    /// a yes, and closing would lose the queue.
+    /// </summary>
+    internal static bool MayExit(Func<bool> confirmExit) {
+        try {
+            var mayExit = confirmExit();
+            Log.Information("UpdateService: May SIC! close to install the update: {MayExit}", mayExit);
+            return mayExit;
+        } catch (Exception ex) {
+            Log.Error(ex, "UpdateService: Failed to ask whether SIC! may close, so the update was not started");
+            return false;
+        }
     }
 
     /// <summary>

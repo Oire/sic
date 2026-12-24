@@ -249,7 +249,7 @@ public sealed partial class MainWindow: Frame {
         }
 
         try {
-            _updateService = new UpdateService(this);
+            _updateService = new UpdateService(this, ConfirmExit);
         } catch (Exception ex) {
             Log.Error(ex, "Failed to initialize update service");
             return;
@@ -1416,23 +1416,28 @@ public sealed partial class MainWindow: Frame {
     }
 
     private void MainWindow_FormClosing(object? sender, CloseEventArgs e) {
-        if (_imageItems.Count > 0 && Config.General.ConfirmExitWithQueue && e.CanVeto) {
-            var result = DialogHelper.Show(
-                _("There are images in the queue. Are you sure you want to exit?"),
-                _("Confirm Exit"),
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question, this);
-
-            if (result == DialogResult.No) {
-                e.Veto();
-                return;
-            }
+        // An update asks before its installer starts, and then closes without a veto.
+        if (e.CanVeto && !ConfirmExit()) {
+            e.Veto();
+            return;
         }
 
         _previewDebounceTimer.Dispose();
         _updateService?.Dispose();
         e.Skip();
     }
+
+    /// <summary>
+    /// Whether SIC! may close: asks when images are in the queue, unless Settings say not to.
+    /// </summary>
+    private bool ConfirmExit() =>
+        _imageItems.Count == 0
+        || !Config.General.ConfirmExitWithQueue
+        || DialogHelper.Show(
+            _("There are images in the queue. Are you sure you want to exit?"),
+            _("Confirm Exit"),
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question, this) == DialogResult.Yes;
 
     private void MainWindow_Activated(object? sender, ActivateEventArgs e) {
         e.Skip();
