@@ -43,7 +43,7 @@ There are no e2e tests. The real update flow is checked by hand; see Post-comple
 - Dialogs: `src/Sic/MainWindow.cs` (the file dialog in the Add Images handler), `src/Sic/AddFolderDialog.cs`, `src/Sic/SettingsDialog.cs`
 - Magick: `src/Sic/Services/ImageConverter.cs`
 - Release: `installer/build-installer.ps1`, `installer/sic.iss`
-- Docs: `README.md`, `CHANGELOG.md`, `changelogs/1.2.0.0.md`, `CLAUDE.md`, `src/Sic/help/{en,de,es,fr,he,ru,uk}/manual.html`
+- Docs: `README.md`, `CHANGELOG.md`, `changelogs/1.2.0.md`, `CLAUDE.md`, `src/Sic/help/{en,de,es,fr,he,ru,uk}/manual.html`
 - Translations: `src/Sic/locale/{de,es,fr,he,ru,uk}/Sic.po`, updated through `dotnet build src/Sic/Sic.csproj -t:WxKitUpdateCatalogs`
 
 ### What was checked
@@ -203,7 +203,7 @@ Checked against the 3.1.0 source:
 - Modify: `src/Sic/help/{en,de,es,fr,he,ru,uk}/manual.html`
 - Modify: `README.md`
 - Modify: `CHANGELOG.md`
-- Modify: `changelogs/1.2.0.0.md`
+- Modify: `changelogs/1.2.0.md`
 - Modify: `CLAUDE.md`
 
 #### Steps
@@ -211,7 +211,7 @@ Checked against the 3.1.0 source:
 - [ ] All seven manuals: rewrite the portable mode text, which now says it runs "without leaving traces on the system". Say instead that SIC! keeps everything in its own folder, and that Windows keeps its own records, such as a list of programs that have run, which no app controls. Any correction after the Process Monitor check goes in Post-completion.
 - [ ] All seven manuals, in Software updates: a portable copy opens the download page. To update it, download the portable ZIP, close SIC!, replace `Sic.exe` with the one from the ZIP, and keep the `userdata` folder.
 - [ ] All seven manuals, in the same place: a portable copy older than 1.2 offers the installer, which would add a second copy to the computer, so download the ZIP by hand.
-- [ ] `README.md`, `CHANGELOG.md` and `changelogs/1.2.0.0.md`: describe the same.
+- [ ] `README.md`, `CHANGELOG.md` and `changelogs/1.2.0.md`: describe the same.
 - [ ] `CLAUDE.md`: state the rule that portable mode must not write outside its folder or to the registry, and document `updater.json`, the second appcast, the portable update window, `Bundled`'s fallback, and `build-installer.ps1`'s new output. The appcast names and addresses must stay once 1.2 is released.
 - [ ] validation commands pass
 

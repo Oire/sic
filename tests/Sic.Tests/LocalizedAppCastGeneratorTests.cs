@@ -68,16 +68,16 @@ public sealed class LocalizedAppCastGeneratorTests: IDisposable {
         var file = Path.Combine(_folder, "appcast.xml");
         File.WriteAllText(file, AppCastWith(""));
         const string german = "1. Größe & 1 < 2 ]]> Ende\n   - Zwei\n   - my_file_name, *.png";
-        WriteNotes("1.2.0.0.md", "- English");
-        WriteNotes("1.2.0.0/de.md", german.Replace("\n", "\r\n") + "\r\n");
-        WriteNotes("1.2.0.0/he.md", "- עברית");
+        WriteNotes("1.2.0.md", "- English notes\r\n");
+        WriteNotes("1.2.0/de.md", german.Replace("\n", "\r\n") + "\r\n");
+        WriteNotes("1.2.0/he.md", "- עברית");
 
         var (exitCode, output) = RunNotesScript(file);
 
         exitCode.Should().Be(0, output);
         File.ReadAllBytes(file)[0].Should().Be((byte)'<', "the file has no BOM");
         var plain = Only(new XMLAppCastGenerator().DeserializeAppCastFromFile(file));
-        plain.Description.Should().Be("- English");
+        plain.Description.Should().Be("- English notes");
         foreach (var (language, notes) in new[] { ("de", german), ("he", "- עברית") }) {
             var item = Only(new LocalizedAppCastGenerator(() => language).DeserializeAppCastFromFile(file));
             item.Description.Should().Be(notes);
@@ -88,12 +88,29 @@ public sealed class LocalizedAppCastGeneratorTests: IDisposable {
     }
 
     [Fact]
+    public void ReleaseScript_PrefersTheNotesOfTheFullVersion() {
+        var file = Path.Combine(_folder, "appcast.xml");
+        File.WriteAllText(file, AppCastWith("").Replace("<description>- English</description>", "", StringComparison.Ordinal));
+        foreach (var (name, text) in new[] { ("1.2.0", "- Release"), ("1.2.0.39", "- Build") }) {
+            WriteNotes($"{name}.md", text);
+            WriteNotes($"{name}/de.md", text);
+            WriteNotes($"{name}/he.md", text);
+        }
+
+        var (exitCode, output) = RunNotesScript(file);
+
+        exitCode.Should().Be(0, output);
+        Only(new LocalizedAppCastGenerator(() => "en-US").DeserializeAppCastFromFile(file)).Description.Should().Be("- Build");
+        Only(new LocalizedAppCastGenerator(() => "de").DeserializeAppCastFromFile(file)).Description.Should().Be("- Build");
+    }
+
+    [Fact]
     public void ReleaseScript_RefusesMissingOrEmptyNotes() {
         var file = Path.Combine(_folder, "appcast.xml");
         var original = AppCastWith("");
         File.WriteAllText(file, original);
-        WriteNotes("1.2.0.0.md", "- English");
-        WriteNotes("1.2.0.0/de.md", " \n");
+        WriteNotes("1.2.0.md", "- English");
+        WriteNotes("1.2.0/de.md", " \n");
 
         var (exitCode, output) = RunNotesScript(file);
 
@@ -115,9 +132,9 @@ public sealed class LocalizedAppCastGeneratorTests: IDisposable {
         var file = Path.Combine(_folder, "appcast.xml");
         var original = AppCastWith("");
         File.WriteAllText(file, original);
-        WriteNotes("1.2.0.0.md", "- English");
-        WriteNotes("1.2.0.0/de.md", german);
-        WriteNotes("1.2.0.0/he.md", "- עברית");
+        WriteNotes("1.2.0.md", "- English");
+        WriteNotes("1.2.0/de.md", german);
+        WriteNotes("1.2.0/he.md", "- עברית");
 
         var (exitCode, output) = RunNotesScript(file);
 
@@ -158,7 +175,7 @@ public sealed class LocalizedAppCastGeneratorTests: IDisposable {
             $ErrorActionPreference = "Stop"
             try {
                 Import-Module $Module
-                $Notes = Get-ReleaseNotes -ChangeLogPath $Folder -Version "1.2.0.0" -Languages "de", "he"
+                $Notes = Get-ReleaseNotes -ChangeLogPath $Folder -Version "1.2.0.39" -Languages "de", "he"
                 Add-ReleaseNotes -AppcastPath $Appcast -Notes $Notes
             } catch {
                 [Console]::Out.WriteLine("$_")
