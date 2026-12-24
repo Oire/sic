@@ -13,8 +13,9 @@ $XmlNamespace = "http://www.w3.org/XML/1998/namespace"
 
 # SIC! shows the notes as they are, so bold, code marks, links, headings and tags are mistakes.
 # Bullets and numbers are allowed: they read well as text, and 1.1, which renders Markdown, makes
-# lists of them.
-$MarkupPattern = '(?m)\*\*|__|`|\]\(|^\s*#{1,6}\s|</?[a-zA-Z!]'
+# lists of them. Issue numbers and web addresses lead nowhere in plain text: they belong in
+# CHANGELOG.md.
+$MarkupPattern = '(?m)\*\*|__|`|\]\(|^\s*#{1,6}\s|</?[a-zA-Z!]|(?<!\w)#\d|https?://'
 
 # Reads changelogs\<version>\<language>.md for every language, and throws, naming every file at
 # fault, unless each of them and the English changelogs\<version>.md exists, isn't empty and is
@@ -53,7 +54,7 @@ function Get-ReleaseNotes {
     }
 
     if ($Marked.Count -gt 0) {
-        throw "Release notes must be plain text, without Markdown or HTML: $($Marked -join ', ')"
+        throw "Release notes must be plain text, without Markdown, HTML, issue numbers or web addresses: $($Marked -join ', ')"
     }
 
     return $Notes

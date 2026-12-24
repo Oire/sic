@@ -109,6 +109,8 @@ public sealed class LocalizedAppCastGeneratorTests: IDisposable {
     [InlineData("- [#24](https://github.com/Oire/sic/issues/24)")]
     [InlineData("- Eins\n\n## Neu")]
     [InlineData("- <b>Fett</b>")]
+    [InlineData("- Neu (#24)")]
+    [InlineData("- Siehe https://oire.org")]
     public void ReleaseScript_RefusesMarkup(string german) {
         var file = Path.Combine(_folder, "appcast.xml");
         var original = AppCastWith("");
