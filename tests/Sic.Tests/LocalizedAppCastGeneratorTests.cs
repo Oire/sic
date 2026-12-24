@@ -67,7 +67,7 @@ public sealed class LocalizedAppCastGeneratorTests: IDisposable {
     public void NotesFromTheReleaseScript_AreRead() {
         var file = Path.Combine(_folder, "appcast.xml");
         File.WriteAllText(file, AppCastWith(""));
-        const string german = "- **Größe** & <b> ]]> Ende\n- Zwei";
+        const string german = "1. Größe & 1 < 2 ]]> Ende\n   - Zwei\n   - my_file_name, *.png";
         WriteNotes("1.2.0.0.md", "- English");
         WriteNotes("1.2.0.0/de.md", german.Replace("\n", "\r\n") + "\r\n");
         WriteNotes("1.2.0.0/he.md", "- עברית");
@@ -99,6 +99,28 @@ public sealed class LocalizedAppCastGeneratorTests: IDisposable {
 
         exitCode.Should().NotBe(0);
         output.Should().Contain("de.md").And.Contain("he.md");
+        File.ReadAllText(file).Should().Be(original);
+    }
+
+    [Theory]
+    [InlineData("- **Fett**")]
+    [InlineData("- __Fett__")]
+    [InlineData("- `sic.exe`")]
+    [InlineData("- [#24](https://github.com/Oire/sic/issues/24)")]
+    [InlineData("- Eins\n\n## Neu")]
+    [InlineData("- <b>Fett</b>")]
+    public void ReleaseScript_RefusesMarkup(string german) {
+        var file = Path.Combine(_folder, "appcast.xml");
+        var original = AppCastWith("");
+        File.WriteAllText(file, original);
+        WriteNotes("1.2.0.0.md", "- English");
+        WriteNotes("1.2.0.0/de.md", german);
+        WriteNotes("1.2.0.0/he.md", "- עברית");
+
+        var (exitCode, output) = RunNotesScript(file);
+
+        exitCode.Should().NotBe(0);
+        output.Should().Contain("de.md").And.NotContain("he.md");
         File.ReadAllText(file).Should().Be(original);
     }
 
