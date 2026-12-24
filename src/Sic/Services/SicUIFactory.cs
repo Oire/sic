@@ -58,7 +58,7 @@ internal sealed class SicUIFactory(Window owner): IUIFactory {
 
     /// <summary>
     /// Closes SIC! once the installer is running, which waits for it to exit. Nothing can keep it
-    /// open: the queue is not asked about, as the user already chose to install.
+    /// open: <see cref="UpdateService"/> asked about the queue before the installer started.
     /// </summary>
     public void Shutdown() => OnGui(() => {
         Log.Information("SicUIFactory: Closing for the update's installer");

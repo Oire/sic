@@ -121,8 +121,18 @@ internal sealed class DownloadProgressDialog: Dialog {
         _liveRegion.Announce(_header.Label + " " + message);
     }
 
-    /// <summary>Lets the user choose Install, or not while SIC! gets ready to close.</summary>
-    public void SetInstallEnabled(bool enabled) => _installButton.IsEnabled = enabled;
+    /// <summary>
+    /// Lets the user choose Install, or not while SIC! gets ready to close. Disabling the button
+    /// takes the focus from it, so it gets the focus back when SIC! stays open.
+    /// </summary>
+    public void SetInstallEnabled(bool enabled) {
+        var returned = enabled && !_installButton.IsEnabled && _installButton.IsShown;
+        _installButton.IsEnabled = enabled;
+        if (returned) {
+            Raise();
+            _installButton.SetFocus();
+        }
+    }
 
     /// <summary>Closes the window without an answer, as NetSparkle does once it has one.</summary>
     public void CloseQuietly() {
