@@ -145,7 +145,7 @@ internal sealed class PresetDialog: Dialog {
 
         var preset = new ConversionPreset {
             Name = name,
-            Format = _formatComboBox.SelectedIndex >= 0 ? _formatComboBox.SelectedItem : ImageConverter.GetSupportedFormats()[0],
+            Format = _formatComboBox.SelectedItem ?? ImageConverter.GetSupportedFormats()[0],
             Width = width,
             Height = height,
         };

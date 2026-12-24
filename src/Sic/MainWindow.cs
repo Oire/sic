@@ -312,7 +312,7 @@ public sealed partial class MainWindow: Frame {
     private void PopulateFormatComboBox() {
         // Preserve the current pick across a refresh (e.g. after Settings narrows the list),
         // falling back to the first format when the previous one is no longer shown.
-        var previous = _formatComboBox.SelectedIndex >= 0 ? _formatComboBox.SelectedItem : null;
+        var previous = _formatComboBox.SelectedItem;
 
         _formatComboBox.Clear();
         var formats = ImageConverter.GetDropdownFormats(Config.General.GetEnabledFormatKeys(), _sessionFormats);
@@ -328,7 +328,7 @@ public sealed partial class MainWindow: Frame {
         _formatComboBox.SelectedIndex = index >= 0 ? index : 0;
     }
 
-    private string? SelectedFormat => _formatComboBox.SelectedIndex >= 0 ? _formatComboBox.SelectedItem : null;
+    private string? SelectedFormat => _formatComboBox.SelectedItem;
 
     private void UpdateMenuState() {
         var hasItems = _imageItems.Count > 0;
