@@ -16,8 +16,8 @@ namespace Oire.Sic.Services;
 /// <param name="getLanguage">Gives the interface language's culture name. Asked on every read, since Settings can change it.</param>
 /// <param name="logger">Where NetSparkle's own generator logs.</param>
 internal sealed class LocalizedAppCastGenerator(Func<string> getLanguage, NetSparkleUpdater.Interfaces.ILogger? logger = null): IAppCastGenerator {
-    /// <summary>The namespace of the notes elements, the same as in <c>installer/AppcastNotes.psm1</c>.</summary>
-    public const string NotesNamespace = "https://sic.oire.dev/xml-namespaces/appcast";
+    /// <summary>The namespace of the notes elements, shared by all Oire apps, the same as in <c>installer/AppcastNotes.psm1</c>.</summary>
+    public const string NotesNamespace = "https://oire.dev/xml-namespaces/appcast";
 
     private static readonly XName NotesElement = XName.Get("notes", NotesNamespace);
     private static readonly XName LanguageAttribute = XNamespace.Xml + "lang";

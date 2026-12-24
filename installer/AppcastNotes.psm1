@@ -7,12 +7,18 @@
 # LocalizedAppCastGenerator; copies older than 1.2 ignore them and read <description>, in English.
 #
 
-# The same as LocalizedAppCastGenerator.NotesNamespace
-$NotesNamespace = "https://sic.oire.dev/xml-namespaces/appcast"
+# Shared by all Oire apps, and the same as LocalizedAppCastGenerator.NotesNamespace
+$NotesNamespace = "https://oire.dev/xml-namespaces/appcast"
 $XmlNamespace = "http://www.w3.org/XML/1998/namespace"
 
+# SIC! shows the notes as they are, so bold, code marks, links, headings and tags are mistakes.
+# Bullets and numbers are allowed: they read well as text, and 1.1, which renders Markdown, makes
+# lists of them.
+$MarkupPattern = '(?m)\*\*|__|`|\]\(|^\s*#{1,6}\s|</?[a-zA-Z!]'
+
 # Reads changelogs\<version>\<language>.md for every language, and throws, naming every file at
-# fault, unless each of them and the English changelogs\<version>.md exists and isn't empty.
+# fault, unless each of them and the English changelogs\<version>.md exists, isn't empty and is
+# plain text.
 function Get-ReleaseNotes {
     param(
         [Parameter(Mandatory)][string]$ChangeLogPath,
@@ -22,6 +28,7 @@ function Get-ReleaseNotes {
 
     $Notes = [ordered]@{}
     $Missing = @()
+    $Marked = @()
     $Files = [ordered]@{ "en" = Join-Path $ChangeLogPath "$Version.md" }
 
     foreach ($Language in $Languages) {
@@ -34,6 +41,8 @@ function Get-ReleaseNotes {
 
         if ([string]::IsNullOrWhiteSpace($Text)) {
             $Missing += $File
+        } elseif ($Text -match $MarkupPattern) {
+            $Marked += "$File ($($Matches[0].Trim()))"
         } elseif ($Language -ne "en") {
             $Notes[$Language] = $Text.Replace("`r`n", "`n").Trim()
         }
@@ -41,6 +50,10 @@ function Get-ReleaseNotes {
 
     if ($Missing.Count -gt 0) {
         throw "Release notes missing or empty: $($Missing -join ', ')"
+    }
+
+    if ($Marked.Count -gt 0) {
+        throw "Release notes must be plain text, without Markdown or HTML: $($Marked -join ', ')"
     }
 
     return $Notes
