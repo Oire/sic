@@ -52,7 +52,7 @@
 
     <!-- The UI is WxKit's, from nuget.org, which brings wxWidgets with it for each runtime. -->
     <ItemGroup>
-        <PackageReference Include="WxKit" Version="0.2.0-preview.5" />
+        <PackageReference Include="WxKit" Version="0.2.0" />
     </ItemGroup>
 
     <PropertyGroup>

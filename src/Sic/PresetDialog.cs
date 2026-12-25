@@ -111,11 +111,11 @@ internal sealed class PresetDialog: Dialog {
 
     private void LoadPreset(ConversionPreset? initial) {
         var formatIndex = initial is null ? -1 : _formatComboBox.FindString(initial.Format, caseSensitive: true);
-        _formatComboBox.Selection = formatIndex >= 0 ? formatIndex : 0;
+        _formatComboBox.SelectedIndex = formatIndex >= 0 ? formatIndex : 0;
 
         _nameTextBox.Value = initial?.Name ?? "";
         _resizeCheckBox.IsChecked = initial?.Resizes ?? false;
-        _resizeModeComboBox.Selection = initial?.ResizeMode == ResizeMode.Crop ? CropIndex : KeepProportionsIndex;
+        _resizeModeComboBox.SelectedIndex = initial?.ResizeMode == ResizeMode.Crop ? CropIndex : KeepProportionsIndex;
         _widthTextBox.Value = initial?.Width?.ToString(CultureInfo.InvariantCulture) ?? "";
         _heightTextBox.Value = initial?.Height?.ToString(CultureInfo.InvariantCulture) ?? "";
 
@@ -145,7 +145,7 @@ internal sealed class PresetDialog: Dialog {
 
         var preset = new ConversionPreset {
             Name = name,
-            Format = _formatComboBox.Selection >= 0 ? _formatComboBox.StringSelection : ImageConverter.GetSupportedFormats()[0],
+            Format = _formatComboBox.SelectedItem ?? ImageConverter.GetSupportedFormats()[0],
             Width = width,
             Height = height,
         };
@@ -192,7 +192,7 @@ internal sealed class PresetDialog: Dialog {
             return true;
         }
 
-        mode = _resizeModeComboBox.Selection == CropIndex ? ResizeMode.Crop : ResizeMode.KeepProportions;
+        mode = _resizeModeComboBox.SelectedIndex == CropIndex ? ResizeMode.Crop : ResizeMode.KeepProportions;
         var error = ResizeValidator.Validate(_widthTextBox.Value, _heightTextBox.Value, mode, out width, out height);
 
         if (error == ResizeError.None) {

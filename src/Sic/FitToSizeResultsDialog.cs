@@ -13,7 +13,7 @@ internal sealed class FitToSizeResultsDialog: Dialog {
     /// <summary>The proposal the user chose, valid only after the dialog returns <see cref="StandardId.Ok"/>.</summary>
     public SizeFitProposal? SelectedProposal {
         get {
-            var index = _resultsListBox.Selection;
+            var index = _resultsListBox.SelectedIndex;
             return index >= 0 && index < _proposals.Count ? _proposals[index] : null;
         }
     }
@@ -42,9 +42,9 @@ internal sealed class FitToSizeResultsDialog: Dialog {
         Fit();
         CenterOnParent();
 
-        if (_resultsListBox.Count > 0) {
+        if (_resultsListBox.Items.Count > 0) {
             // The proposals arrive ranked best-first, so the recommended one sits at the top.
-            _resultsListBox.Selection = 0;
+            _resultsListBox.SelectedIndex = 0;
         }
 
         // Enter and a double click on a result convert to it, as the Convert button does.

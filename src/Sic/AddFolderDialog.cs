@@ -26,7 +26,7 @@ internal sealed class AddFolderDialog: Dialog {
     private readonly CheckBox _includeSubfoldersCheckBox;
 
     public string SelectedFolder => _folderTextBox.Value;
-    public string[] SelectedExtensions => _filters[Math.Max(_filterComboBox.Selection, 0)].Extensions;
+    public string[] SelectedExtensions => _filters[Math.Max(_filterComboBox.SelectedIndex, 0)].Extensions;
     public bool IncludeSubfolders => _includeSubfoldersCheckBox.IsChecked;
 
     public AddFolderDialog(Window parent) : base(parent, _("Add Folder")) {
@@ -38,7 +38,7 @@ internal sealed class AddFolderDialog: Dialog {
         var browseButton = new Button(this, _("&Browse..."));
         var filterLabel = new StaticText(this, _("Fi&lter:"));
         _filterComboBox = new Choice(this, _filters.Select(filter => filter.Label));
-        _filterComboBox.Selection = 0;
+        _filterComboBox.SelectedIndex = 0;
         _includeSubfoldersCheckBox = new CheckBox(this, _("Include &All Subfolders"));
         var okButton = new Button(this, _("&OK"), StandardId.Ok);
         var cancelButton = new Button(this, _("&Cancel"), StandardId.Cancel);

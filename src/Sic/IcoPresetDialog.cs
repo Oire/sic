@@ -94,7 +94,7 @@ internal sealed class IcoPresetDialog: Dialog {
         UpdateRemoveButton();
     }
 
-    private void UpdateRemoveButton() => _removeSizeButton.IsEnabled = _customRadioButton.IsChecked && _sizesListBox.Selection >= 0;
+    private void UpdateRemoveButton() => _removeSizeButton.IsEnabled = _customRadioButton.IsChecked && _sizesListBox.SelectedIndex >= 0;
 
     private void PresetRadioButton_Selected(object? sender, CommandEventArgs e) {
         if (_faviconRadioButton.IsChecked) {
@@ -105,7 +105,7 @@ internal sealed class IcoPresetDialog: Dialog {
             // When switching to Custom, populate with the previously selected preset as a starting point
             _customSizes.Clear();
 
-            foreach (var item in _sizesListBox.Strings) {
+            foreach (var item in _sizesListBox.Items) {
                 if (uint.TryParse(item, out var size)) {
                     _customSizes.Add(size);
                 }
@@ -146,25 +146,25 @@ internal sealed class IcoPresetDialog: Dialog {
 
         var index = _sizesListBox.FindString(size.ToString(), caseSensitive: true);
         if (index >= 0) {
-            _sizesListBox.Selection = index;
+            _sizesListBox.SelectedIndex = index;
         }
 
         UpdateRemoveButton();
     }
 
     private void RemoveSizeButton_Click(object? sender, CommandEventArgs e) {
-        var index = _sizesListBox.Selection;
+        var index = _sizesListBox.SelectedIndex;
         if (index < 0) {
             return;
         }
 
-        if (uint.TryParse(_sizesListBox.GetString(index), out var size)) {
+        if (uint.TryParse(_sizesListBox.Items[index], out var size)) {
             _customSizes.Remove(size);
         }
 
         RefreshSizesList();
-        if (_sizesListBox.Count > 0) {
-            _sizesListBox.Selection = Math.Min(index, _sizesListBox.Count - 1);
+        if (_sizesListBox.Items.Count > 0) {
+            _sizesListBox.SelectedIndex = Math.Min(index, _sizesListBox.Items.Count - 1);
         }
 
         UpdateRemoveButton();

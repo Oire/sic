@@ -128,7 +128,7 @@ internal sealed class SettingsDialog: Dialog {
         _checkUpdatesOnStartupCheckBox.IsChecked = Config.General.CheckForUpdatesOnStartup;
         _detectClipboardCheckBox.IsChecked = Config.General.DetectClipboardData;
         var interval = Array.IndexOf(UpdateIntervals, Config.General.UpdateCheckInterval);
-        _updateIntervalComboBox.Selection = interval >= 0 ? interval : 0;
+        _updateIntervalComboBox.SelectedIndex = interval >= 0 ? interval : 0;
 
         // "System" always first — uses the OS language
         AddLanguage(_("System"), App.SystemLanguageName);
@@ -153,7 +153,7 @@ internal sealed class SettingsDialog: Dialog {
         }
 
         var index = _languageCodes.IndexOf(Config.General.Language);
-        _languageComboBox.Selection = index >= 0 ? index : 0;
+        _languageComboBox.SelectedIndex = index >= 0 ? index : 0;
     }
 
     private void AddLanguage(string displayName, string code) {
@@ -215,7 +215,7 @@ internal sealed class SettingsDialog: Dialog {
                 _("Please show at least one target format."),
                 _("No Formats Selected"),
                 MessageBoxButtons.OK, MessageBoxIcon.Warning, this);
-            _tabControl.Selection = 1;
+            _tabControl.SelectedIndex = 1;
             _formatCheckBoxes.FirstOrDefault()?.SetFocus();
             return;
         }
@@ -227,13 +227,13 @@ internal sealed class SettingsDialog: Dialog {
         Config.General.ConfirmExitWithQueue = _confirmExitCheckBox.IsChecked;
         Config.General.CheckForUpdatesOnStartup = _checkUpdatesOnStartupCheckBox.IsChecked;
         Config.General.DetectClipboardData = _detectClipboardCheckBox.IsChecked;
-        Config.General.UpdateCheckInterval = UpdateIntervals[Math.Max(_updateIntervalComboBox.Selection, 0)];
+        Config.General.UpdateCheckInterval = UpdateIntervals[Math.Max(_updateIntervalComboBox.SelectedIndex, 0)];
 
         // Store empty when every format is ticked, so any format added in a future version is
         // shown automatically instead of being silently filtered out by a stale saved list.
         var allSelected = selectedFormats.Count == _formatCheckBoxes.Count;
         Config.General.EnabledFormats = allSelected ? [] : selectedFormats;
-        var language = _languageComboBox.Selection;
+        var language = _languageComboBox.SelectedIndex;
         Config.General.Language = language >= 0 ? _languageCodes[language] : App.SystemLanguageName;
 
         UpdatePeriodicCheckChanged = Config.General.UpdateCheckInterval != oldUpdateInterval;

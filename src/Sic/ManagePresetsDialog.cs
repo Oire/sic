@@ -79,7 +79,7 @@ internal sealed class ManagePresetsDialog: Dialog {
 
     /// <summary>Enter edits the selected preset and Delete removes it, as in other Windows lists.</summary>
     private void PresetsListBox_KeyDown(object? sender, KeyEventArgs e) {
-        if (Window.FindFocus() != _presetsListBox || _presetsListBox.Selection < 0 || e.HasAnyModifiers) {
+        if (Window.FindFocus() != _presetsListBox || _presetsListBox.SelectedIndex < 0 || e.HasAnyModifiers) {
             e.Skip();
             return;
         }
@@ -111,7 +111,7 @@ internal sealed class ManagePresetsDialog: Dialog {
     }
 
     private void EditPreset() {
-        var index = _presetsListBox.Selection;
+        var index = _presetsListBox.SelectedIndex;
 
         if (index < 0 || index >= _presets.Count) {
             return;
@@ -132,7 +132,7 @@ internal sealed class ManagePresetsDialog: Dialog {
     }
 
     private void RemovePreset() {
-        var index = _presetsListBox.Selection;
+        var index = _presetsListBox.SelectedIndex;
 
         if (index < 0 || index >= _presets.Count) {
             return;
@@ -162,15 +162,15 @@ internal sealed class ManagePresetsDialog: Dialog {
         _presetsListBox.Clear();
         _presetsListBox.Append(_presets.Select(PresetDescriber.DescribeWithName));
 
-        if (selectIndex >= 0 && selectIndex < _presetsListBox.Count) {
-            _presetsListBox.Selection = selectIndex;
+        if (selectIndex >= 0 && selectIndex < _presetsListBox.Items.Count) {
+            _presetsListBox.SelectedIndex = selectIndex;
         }
 
         UpdateButtonState();
     }
 
     private void UpdateButtonState() {
-        var hasSelection = _presetsListBox.Selection >= 0;
+        var hasSelection = _presetsListBox.SelectedIndex >= 0;
         _editButton.IsEnabled = hasSelection;
         _removeButton.IsEnabled = hasSelection;
     }
@@ -180,7 +180,7 @@ internal sealed class ManagePresetsDialog: Dialog {
     /// empty list has nothing to land on.
     /// </summary>
     private void FocusList() {
-        if (_presetsListBox.Count > 0) {
+        if (_presetsListBox.Items.Count > 0) {
             _presetsListBox.SetFocus();
         } else {
             _addButton.SetFocus();
