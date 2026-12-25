@@ -257,7 +257,7 @@ if ($Appcast) {
         exit 1
     }
 
-    Write-Host "Release notes for ${NotesVersion}: en, $($ReleaseNotes.Keys -join ', ')" -ForegroundColor Yellow
+    Write-Host "Release notes for ${NotesVersion}: $($ReleaseNotes.Keys -join ', ')" -ForegroundColor Yellow
 }
 
 # Sign the exe before Inno Setup and the portable ZIP pick it up. With -SkipBuild it may
@@ -475,8 +475,7 @@ if ($Appcast) {
         "--os", "windows",
         "--base-url", $BaseUrl,
         "--file-version", $Version,
-        "--product-name", "SIC!",
-        "--change-log-path", $ChangeLog
+        "--product-name", "SIC!"
     )
 
     & netsparkle-generate-appcast @AppcastArgs
@@ -493,7 +492,7 @@ if ($Appcast) {
         exit 1
     }
 
-    # Add the translated notes, and sign again, since the signature covers the file's bytes
+    # Add the notes in every language, and sign again, since the signature covers the file's bytes
     try {
         Add-ReleaseNotes -AppcastPath $AppcastFile -Notes $ReleaseNotes
         Update-AppcastSignature -AppcastPath $AppcastFile -KeyPath $KeyPath

@@ -17,7 +17,7 @@ All notable changes to SIC! (Simple Image Converter) will be documented in this 
 - The publisher shown in Windows' list of installed apps is now **Oire Software**, the company's name as registered and as the signature gives it.
 - **Settings in JSON**: settings are now stored in `sic.json` instead of `Sic.cfg`, in the same folder ([#89](https://github.com/Oire/sic/issues/89)). The first start of this version moves your settings over automatically and keeps the old file as `Sic.cfg.bak`; to go back to 1.1 with your old settings, rename it back to `Sic.cfg`. A value SIC! can't use is reset to its default on its own, keeping every other setting, and a damaged file is kept as `sic.json.bad` and reported rather than silently replaced. If the file can't be read at all, SIC! says so and leaves it untouched, and changes made in that session aren't saved.
 - **One window at a time**: starting SIC! while it's already running brings the open window forward, or the dialog open in it, instead of opening a second window that could overwrite the first one's settings ([#89](https://github.com/Oire/sic/issues/89)). If Windows doesn't let it come forward, SIC! says it's already running and that Alt+Tab switches to it. Copies with their own settings, such as portable copies in different folders or a portable and an installed copy, still run side by side, and the command line still runs while the window is open.
-- **No .NET needed**: SIC! is now one self-contained `sic.exe` that no longer needs the .NET 10 Desktop Runtime ([#115](https://github.com/Oire/sic/pull/115)), so the installer no longer downloads and installs it, and a portable copy runs as it is on any 64-bit Windows 10 or 11. If you installed .NET 10 only for SIC!, you can remove it.
+- **No .NET needed**: SIC!'s windows moved from Windows Forms to WxKit ([#115](https://github.com/Oire/sic/pull/115) by [Quin Gillespie](https://github.com/trypsynth)), so every control is now a native Windows one, and SIC! is one self-contained `sic.exe`. It no longer needs the .NET 10 Desktop Runtime, so the installer no longer downloads and installs it, and a portable copy runs as it is on any 64-bit Windows 10 or 11. If you installed .NET 10 only for SIC!, you can remove it.
 - Menu shortcut labels now use the key names of your language, such as `Strg+N` in German or `Maj` in French, matching the manual. The keys themselves are unchanged.
 - The **Edit** and **Convert** menus are no longer unavailable as a whole while the queue is empty; their items that need images are unavailable on their own, so **Convert > Presets** always works.
 - A mistyped size in the main window, such as `30o` in **Width**, now gets its own message and moves the focus to that field, whatever the other field holds. It used to be ignored, or to bring up the general "at least one valid dimension" message.
@@ -43,6 +43,7 @@ All notable changes to SIC! (Simple Image Converter) will be documented in this 
 ### Other
 
 - SIC! can now be installed and updated through WinGet.
+- The update window shows the release notes in the language SIC! is set to, or in English when there's no translation ([#117](https://github.com/Oire/sic/issues/117)).
 - SIC! now has automated tests, run on every change: conversion, resizing, ICO output, fit to file size, the command line and the translation catalogs ([#88](https://github.com/Oire/sic/issues/88)).
 
 ## [1.1.0.22] — 2026-08-21
@@ -88,7 +89,7 @@ All notable changes to SIC! (Simple Image Converter) will be documented in this 
 
 ### Bug Fixes
 
-- Fix NVDA not announcing empty images list on focus ([#31](https://github.com/Oire/sic/pull/31)) by [Quinn Gillespie](https://github.com/trypsynth)
+- Fix NVDA not announcing empty images list on focus ([#31](https://github.com/Oire/sic/pull/31)) by [Quin Gillespie](https://github.com/trypsynth)
 
 ## [1.0.0.23] — 2026-03-08
 

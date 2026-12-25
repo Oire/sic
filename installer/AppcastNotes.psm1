@@ -13,12 +13,14 @@ $XmlNamespace = "http://www.w3.org/XML/1998/namespace"
 
 # SIC! shows the notes as they are, so bold, code marks, links, headings and tags are mistakes.
 # Bullets and numbers are allowed: they read well as text, and 1.1, which renders Markdown, makes
-# lists of them.
-$MarkupPattern = '(?m)\*\*|__|`|\]\(|^\s*#{1,6}\s|</?[a-zA-Z!]'
+# lists of them. Issue numbers and web addresses lead nowhere in plain text: they belong in
+# CHANGELOG.md.
+$MarkupPattern = '(?m)\*\*|__|`|\]\(|^\s*#{1,6}\s|</?[a-zA-Z!]|(?<!\w)#\d|https?://'
 
-# Reads changelogs\<version>\<language>.md for every language, and throws, naming every file at
-# fault, unless each of them and the English changelogs\<version>.md exists, isn't empty and is
-# plain text.
+# Reads the English changelogs\<version>.md and changelogs\<version>\<language>.md for every
+# language, and throws, naming every file at fault, unless each exists, isn't empty and is plain
+# text. The files are named for the release, 1.2.0, since a build's fourth number is known only once
+# it's built. Notes named for the full version, 1.2.0.39, win over them.
 function Get-ReleaseNotes {
     param(
         [Parameter(Mandatory)][string]$ChangeLogPath,
@@ -29,10 +31,16 @@ function Get-ReleaseNotes {
     $Notes = [ordered]@{}
     $Missing = @()
     $Marked = @()
-    $Files = [ordered]@{ "en" = Join-Path $ChangeLogPath "$Version.md" }
+    $Name = $Version
+
+    if (-not (Test-Path -LiteralPath (Join-Path $ChangeLogPath "$Name.md") -PathType Leaf)) {
+        $Name = ($Version -split "\.")[0..2] -join "."
+    }
+
+    $Files = [ordered]@{ "en" = Join-Path $ChangeLogPath "$Name.md" }
 
     foreach ($Language in $Languages) {
-        $Files[$Language] = Join-Path (Join-Path $ChangeLogPath $Version) "$Language.md"
+        $Files[$Language] = Join-Path (Join-Path $ChangeLogPath $Name) "$Language.md"
     }
 
     foreach ($Language in $Files.Keys) {
@@ -43,7 +51,7 @@ function Get-ReleaseNotes {
             $Missing += $File
         } elseif ($Text -match $MarkupPattern) {
             $Marked += "$File ($($Matches[0].Trim()))"
-        } elseif ($Language -ne "en") {
+        } else {
             $Notes[$Language] = $Text.Replace("`r`n", "`n").Trim()
         }
     }
@@ -53,13 +61,14 @@ function Get-ReleaseNotes {
     }
 
     if ($Marked.Count -gt 0) {
-        throw "Release notes must be plain text, without Markdown or HTML: $($Marked -join ', ')"
+        throw "Release notes must be plain text, without Markdown, HTML, issue numbers or web addresses: $($Marked -join ', ')"
     }
 
     return $Notes
 }
 
-# Adds <oire:notes xml:lang="..."> for each language to the appcast's only item.
+# Puts the English notes in the <description> of the appcast's only item, and adds
+# <oire:notes xml:lang="..."> for each other language.
 function Add-ReleaseNotes {
     param(
         [Parameter(Mandatory)][string]$AppcastPath,
@@ -76,18 +85,26 @@ function Add-ReleaseNotes {
     }
 
     foreach ($Language in $Notes.Keys) {
-        $Element = $Document.CreateElement("oire", "notes", $NotesNamespace)
-        $Attribute = $Document.CreateAttribute("xml", "lang", $XmlNamespace)
-        $Attribute.Value = $Language
-        [void]$Element.Attributes.Append($Attribute)
+        if ($Language -eq "en") {
+            $Element = $Items[0].SelectSingleNode("description")
+
+            if ($null -eq $Element) {
+                $Element = $Items[0].AppendChild($Document.CreateElement("description"))
+            }
+
+            $Element.RemoveAll()
+        } else {
+            $Element = $Items[0].AppendChild($Document.CreateElement("oire", "notes", $NotesNamespace))
+            $Attribute = $Document.CreateAttribute("xml", "lang", $XmlNamespace)
+            $Attribute.Value = $Language
+            [void]$Element.Attributes.Append($Attribute)
+        }
 
         # CDATA can't hold "]]>", so it is split across two sections
         $Text = $Notes[$Language].Replace("]]>", "]]`0>")
         foreach ($Part in $Text.Split([char]0)) {
             [void]$Element.AppendChild($Document.CreateCDataSection($Part))
         }
-
-        [void]$Items[0].AppendChild($Element)
     }
 
     $Settings = New-Object System.Xml.XmlWriterSettings
@@ -108,7 +125,8 @@ function Add-ReleaseNotes {
     $Namespaces.AddNamespace("oire", $NotesNamespace)
 
     foreach ($Language in $Notes.Keys) {
-        $Element = $Written.SelectSingleNode("/rss/channel/item/oire:notes[@xml:lang='$Language']", $Namespaces)
+        $Path = if ($Language -eq "en") { "description" } else { "oire:notes[@xml:lang='$Language']" }
+        $Element = $Written.SelectSingleNode("/rss/channel/item/$Path", $Namespaces)
 
         if ($null -eq $Element -or $Element.InnerText -cne $Notes[$Language]) {
             throw "The '$Language' release notes did not survive being written to $AppcastPath"
